@@ -19,8 +19,10 @@ vercel.json                     Vercel runs tools/build.mjs on every push and se
 The site is hosted on Vercel, linked to this GitHub repo: every push to the default branch rebuilds
 and redeploys. A failed build (validation error) leaves the previous version live.
 
-If the user says they pushed new material, or asks to "build what's new", look in `materials/` for
-files that have no matching page in `src/` yet and build each one as below.
+If the user says they pushed new material, or asks to "build what's new", look for slide files
+anywhere in the repo (they may push a folder like `Big Data/` instead of `materials/`) that have no
+matching page in `src/` yet, build each one as below, then `git mv` the file into
+`materials/<course>/` named like its page (`03-five-vs (Lec_02).pdf`) so it's clear what is done.
 
 ## When the user sends a lecture
 
