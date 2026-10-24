@@ -100,6 +100,7 @@ figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
 .q-text{font-weight:700;margin-bottom:10px}
 .opts{display:grid;gap:8px}
 .opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt:disabled{cursor:default}
 .opt.picked{outline:2px solid var(--accent)}
@@ -1225,6 +1226,40 @@ function typeset(){
     renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
   }
 }
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run. */
+const BIDI_RUN=/[^\u0600-\u06FF\s](?:[^\u0600-\u06FF]*[^\u0600-\u06FF\s])?/g;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  const skip="pre,code,.en,bdi,script,style,svg,.katex";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    /[A-Za-z]/.test(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    n.data.replace(BIDI_RUN,(m,off)=>{
+      if(!/[A-Za-z]/.test(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if("([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if(")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!/[A-Za-z]/.test(m.slice(a,b))) return m;
+      frag.append(n.data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.textContent=m.slice(a,b); frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(n.data.slice(last)); n.replaceWith(frag);
+  });
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
 
 function renderAll(keepScroll){
   const y=window.scrollY, t=T(), m=L(LECTURE.meta);
