@@ -433,6 +433,10 @@ function wrapTables(){
     tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
   });
 }
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
 function typeset(){
   if(LECTURE.math&&window.renderMathInElement){
     renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
@@ -455,7 +459,7 @@ function renderAll(keepScroll){
   renderIntro();
   partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
   bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
-  wrapTables(); typeset(); observe();
+  wrapTables(); loadAssets(); typeset(); observe();
   if(keepScroll) window.scrollTo(0,y);
 }
 

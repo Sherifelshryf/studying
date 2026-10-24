@@ -109,15 +109,20 @@ function validate(L, file) {
 }
 
 /* ---------- build ---------- */
+/* Each image is embedded once, in an ASSETS map; the page swaps src="asset:x" for it at render time,
+   so an image used in both the ar and en parts isn't stored twice. */
 function inlineAssets(code, file) {
   const dir = path.join(path.dirname(file), "assets");
-  return code.replace(/asset:([\w./-]+)/g, (m, name) => {
+  const assets = {};
+  const out = code.replace(/src=(["'])asset:([\w./-]+)\1/g, (m, q, name) => {
     const p = path.join(dir, name);
     if (!fs.existsSync(p)) throw new Error(`${path.relative(ROOT, file)}: asset not found: ${path.relative(ROOT, p)}`);
     const mime = MIME[path.extname(p).toLowerCase()];
     if (!mime) throw new Error(`unsupported asset type: ${name}`);
-    return `data:${mime};base64,${fs.readFileSync(p).toString("base64")}`;
+    assets[name] ??= `data:${mime};base64,${fs.readFileSync(p).toString("base64")}`;
+    return `data-asset=${q}${name}${q}`;
   });
+  return out + `\nconst ASSETS=${JSON.stringify(assets)};`;
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
