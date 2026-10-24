@@ -15,7 +15,7 @@ main{max-width:1000px;margin:0 auto;padding:32px 16px 60px}
 h1{font-size:1.8rem;margin:0 0 4px}
 .lead{color:var(--muted);margin:0 0 28px}
 h2{font-size:1.15rem;margin:28px 0 12px}
-h2 small{font-family:'Tajawal',sans-serif;color:var(--muted);font-weight:400}
+h3{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text)}
 .card:hover{border-color:var(--accent)}
@@ -25,6 +25,7 @@ h2 small{font-family:'Tajawal',sans-serif;color:var(--muted);font-weight:400}
 .sub,.meta,.prog{font-size:.84rem;color:var(--muted)}
 .bar{height:4px;background:var(--surface-2);border-radius:99px;margin-top:10px;overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:var(--ok)}
+.card:not([data-key]) .bar{display:none}
 .empty{color:var(--muted)}
 </style>
 </head>
@@ -33,17 +34,17 @@ h2 small{font-family:'Tajawal',sans-serif;color:var(--muted);font-weight:400}
 <h1>Study Guides</h1>
 <p class="lead">One page per lecture: short parts, a check question after each, a final quiz and a review sheet.</p>
 <section><h2>Machine Learning</h2>
+
 <div class="grid"><a class="card" href="lectures/machine-learning/01-introduction.html" data-key="machine-learning/01" data-n="15">
   <span class="num">1</span>
   <span class="t">Machine Learning · Lecture 1</span>
-  <span class="sub">Introduction · Fall 2025 · study guide</span>
-  <span class="meta">15 parts · 12-question quiz · AR / EN</span>
+  <span class="sub">Introduction · Fall 2025 · study guide</span><span class="meta">15 parts · 12-question quiz · AR / EN</span>
   <span class="bar"><span></span></span><span class="prog"></span>
 </a></div></section>
 </main>
 <script>
 try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
-document.querySelectorAll(".card").forEach(c=>{
+document.querySelectorAll(".card[data-key]").forEach(c=>{
   let u=0; try{u=parseInt(localStorage.getItem(c.dataset.key)||"0",10)||0;}catch(e){}
   const n=+c.dataset.n; if(!u) return;
   c.querySelector(".bar span").style.width=Math.min(100,u/n*100)+"%";

@@ -46,6 +46,12 @@ for (const file of pages) {
     continue;
   }
 
+  if (await page.evaluate(() => typeof LECTURE === "undefined")) {
+    errors.forEach(e => fail(file, `JS error: ${e}`));
+    console.log(`- ${rel}: hand-made page, only checked for JS errors`);
+    await ctx.close();
+    continue;
+  }
   const info = await page.evaluate(() => ({ langs: LANGS, n: NPARTS, parts: LECTURE.parts[LANGS[0]].map(p => p.q.correct), final: (LECTURE.final?.[LANGS[0]] || []).map(q => q.correct) }));
   if (await page.locator("section.part.locked").count() !== info.n - 1) fail(file, "fresh page should show every part except the first as locked");
   if (shots) await page.screenshot({ path: path.join(shots, rel.replace(/[\\/]/g, "_") + "-start.png") });

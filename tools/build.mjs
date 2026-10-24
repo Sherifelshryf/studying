@@ -151,30 +151,43 @@ for (const file of sources) {
 }
 
 /* ---------- index.html ---------- */
+/* Lists every page in lectures/: the ones built from src/, plus any ready-made .html dropped
+   in by hand (titled from its <title>). Grouped by course folder, then lectures / sections / labs. */
+const KINDS = [["lecture", "Lectures"], ["section", "Sections"], ["lab", "Labs"]];
+const kindOf = (file, L) => L?.kind || (/^(s|sec|section)[-_ ]?\d/i.test(file) ? "section" : /^(l|lab)[-_ ]?\d/i.test(file) ? "lab" : "lecture");
+const pretty = dir => dir.split(/[-_]/).map(w => w.length <= 3 && w === w.toUpperCase() ? w : w[0].toUpperCase() + w.slice(1)).join(" ");
 if (!checkOnly && !failed) {
-  const courses = new Map();
-  for (const b of built) {
-    const c = b.outRel.split(path.sep)[0];
-    if (!courses.has(c)) courses.set(c, { name: b.L.course, items: [] });
-    courses.get(c).items.push(b);
-  }
   const name = (n, l) => (n && typeof n === "object" ? n[l] || n.en || n.ar : n) || "";
-  const sections = [...courses.entries()].map(([dir, c]) => {
-    const items = c.items.sort((a, b) => (a.L.number ?? 0) - (b.L.number ?? 0) || a.outRel.localeCompare(b.outRel));
-    const title = name(c.name, "en") || dir;
-    const ar = name(c.name, "ar");
-    return `<section><h2>${esc(title)}${ar && ar !== title ? ` <small>${esc(ar)}</small>` : ""}</h2>
-<div class="grid">${items.map(({ L, outRel }) => {
-      const langs = Object.keys(L.parts), n = L.parts[langs[0]].length, nf = L.final?.[langs[0]]?.length || 0;
-      const t = L.meta.en?.title || L.meta[langs[0]].title, sub = L.meta.en?.sub || L.meta[langs[0]].sub || "";
-      return `<a class="card" href="lectures/${outRel.split(path.sep).join("/")}" data-key="${esc(L.key)}" data-n="${n}">
-  <span class="num">${esc(L.number ?? "")}</span>
-  <span class="t">${esc(t)}</span>
-  <span class="sub">${esc(sub)}</span>
-  <span class="meta">${n} parts${nf ? ` · ${nf}-question quiz` : ""}${langs.length > 1 ? " · AR / EN" : ""}</span>
+  const courses = new Map();
+  const course = dir => { if (!courses.has(dir)) courses.set(dir, { name: "", items: [] }); return courses.get(dir); };
+  for (const { L, outRel } of built) {
+    const [dir, file] = outRel.split(path.sep);
+    const c = course(dir); c.name ||= name(L.course, "en");
+    const langs = Object.keys(L.parts), n = L.parts[langs[0]].length, nf = L.final?.[langs[0]]?.length || 0;
+    c.items.push({ href: `lectures/${dir}/${file}`, kind: kindOf(file, L), number: L.number, file,
+      title: L.meta.en?.title || L.meta[langs[0]].title, sub: L.meta.en?.sub || L.meta[langs[0]].sub || "",
+      meta: `${n} parts${nf ? ` · ${nf}-question quiz` : ""}${langs.length > 1 ? " · AR / EN" : ""}`, key: L.key, n });
+  }
+  const builtSet = new Set(built.map(b => b.outRel.split(path.sep).join("/")));
+  const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".html") ? [path.join(d, e.name)] : []) : [];
+  for (const f of walk(OUT)) {
+    const rel = path.relative(OUT, f).split(path.sep).join("/");
+    if (builtSet.has(rel)) continue;
+    const parts = rel.split("/"), file = parts.at(-1), dir = parts.length > 1 ? parts[0] : "other";
+    const t = (fs.readFileSync(f, "utf8").match(/<title>([^<]*)<\/title>/i)?.[1] || file.replace(/\.html$/, "")).trim();
+    course(dir).items.push({ href: `lectures/${rel}`, kind: kindOf(file), number: +(file.match(/\d+/)?.[0] ?? NaN), file, title: t, sub: "", meta: "" });
+  }
+  const sections = [...courses.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([dir, c]) => {
+    const groups = KINDS.map(([k, label]) => [label, c.items.filter(i => i.kind === k)
+      .sort((a, b) => ((a.number || 0) - (b.number || 0)) || a.file.localeCompare(b.file))]).filter(g => g[1].length);
+    return `<section><h2>${esc(c.name || pretty(dir))}</h2>
+${groups.map(([label, items]) => `${groups.length > 1 || label !== "Lectures" ? `<h3>${label}</h3>` : ""}
+<div class="grid">${items.map(i => `<a class="card" href="${esc(i.href)}"${i.key ? ` data-key="${esc(i.key)}" data-n="${i.n}"` : ""}>
+  <span class="num">${Number.isFinite(i.number) ? esc(i.number) : ""}</span>
+  <span class="t">${esc(i.title)}</span>
+  ${i.sub ? `<span class="sub">${esc(i.sub)}</span>` : ""}${i.meta ? `<span class="meta">${esc(i.meta)}</span>` : ""}
   <span class="bar"><span></span></span><span class="prog"></span>
-</a>`;
-    }).join("\n")}</div></section>`;
+</a>`).join("\n")}</div>`).join("\n")}</section>`;
   }).join("\n");
   const index = `<!DOCTYPE html>
 <html lang="en">
@@ -193,7 +206,7 @@ main{max-width:1000px;margin:0 auto;padding:32px 16px 60px}
 h1{font-size:1.8rem;margin:0 0 4px}
 .lead{color:var(--muted);margin:0 0 28px}
 h2{font-size:1.15rem;margin:28px 0 12px}
-h2 small{font-family:'Tajawal',sans-serif;color:var(--muted);font-weight:400}
+h3{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--text)}
 .card:hover{border-color:var(--accent)}
@@ -203,6 +216,7 @@ h2 small{font-family:'Tajawal',sans-serif;color:var(--muted);font-weight:400}
 .sub,.meta,.prog{font-size:.84rem;color:var(--muted)}
 .bar{height:4px;background:var(--surface-2);border-radius:99px;margin-top:10px;overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:var(--ok)}
+.card:not([data-key]) .bar{display:none}
 .empty{color:var(--muted)}
 </style>
 </head>
@@ -214,7 +228,7 @@ ${sections || '<p class="empty">No lectures yet.</p>'}
 </main>
 <script>
 try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
-document.querySelectorAll(".card").forEach(c=>{
+document.querySelectorAll(".card[data-key]").forEach(c=>{
   let u=0; try{u=parseInt(localStorage.getItem(c.dataset.key)||"0",10)||0;}catch(e){}
   const n=+c.dataset.n; if(!u) return;
   c.querySelector(".bar span").style.width=Math.min(100,u/n*100)+"%";
@@ -225,7 +239,8 @@ document.querySelectorAll(".card").forEach(c=>{
 </html>
 `;
   fs.writeFileSync(path.join(ROOT, "index.html"), index);
-  console.log(`✓ index.html (${built.length} lecture${built.length === 1 ? "" : "s"})`);
+  const total = [...courses.values()].reduce((a, c) => a + c.items.length, 0);
+  console.log(`✓ index.html (${total} page${total === 1 ? "" : "s"})`);
 }
 if (!sources.length) console.log("No lectures in src/ yet.");
 process.exit(failed ? 1 : 0);

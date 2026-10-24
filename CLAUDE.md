@@ -11,8 +11,16 @@ engine/template.html            shared page engine: CSS, layout, quiz logic (edi
 tools/build.mjs                 validates src/ and writes lectures/**.html + index.html
 tools/check.mjs                 opens each built page in Chromium and plays it through
 lectures/<course>/<NN>-<slug>.html   built, self-contained pages (commit them)
-index.html                      list of all lectures, with each one's saved progress
+index.html                      list of all pages, grouped by course → lectures / sections / labs
+materials/<course>/             raw slides the user pushed (PDF, pptx, images); not deployed
+vercel.json                     Vercel runs tools/build.mjs on every push and serves dist/
 ```
+
+The site is hosted on Vercel, linked to this GitHub repo: every push to the default branch rebuilds
+and redeploys. A failed build (validation error) leaves the previous version live.
+
+If the user says they pushed new material, or asks to "build what's new", look in `materials/` for
+files that have no matching page in `src/` yet and build each one as below.
 
 ## When the user sends a lecture
 
@@ -24,7 +32,8 @@ index.html                      list of all lectures, with each one's saved prog
    - Photos / screenshots: read them directly. Unreadable bits: ask, don't guess.
    - A "section" or lab is handled the same way as a lecture.
 2. **Place it.** Course folder = short English kebab-case name (`machine-learning`, `operating-systems`).
-   File = two-digit number + slug (`02-knn.js`; a section/lab is `s02-numpy.js`). If the course already
+   File = two-digit number + slug: lecture `02-knn.js`, section `s02-numpy.js`, lab `lab02-pandas.js`
+   (the prefix decides the group on the index page; `kind:"lecture"|"section"|"lab"` overrides it). If the course already
    has lectures, read the previous lecture's src file first so parts can link back to it.
    If course name or lecture number is unclear from the material, ask once.
 3. **Plan the parts.** One part per idea, in slide order; usually 8 to 18 parts. Every slide's content
@@ -33,7 +42,7 @@ index.html                      list of all lectures, with each one's saved prog
    `node tools/build.mjs` and fix every error (read the warnings too).
 5. **Test it:** `node tools/check.mjs lectures/<course>/<file>.html --shots=<scratchpad>/shots` and look
    at the screenshots (desktop, both phone languages).
-6. **Commit and push**, then send the built `.html` to the user with SendUserFile (it is a single
+6. **Commit and push** (that deploys it), then send the built `.html` to the user with SendUserFile (it is a single
    self-contained file that opens offline) and say in two or three lines what the lecture covers.
 
 ## How to write it
@@ -124,4 +133,6 @@ Building blocks available inside `body` (all styled for light and dark mode, RTL
 ## Changing the look or behaviour
 
 Edit `engine/template.html` only, then `node tools/build.mjs && node tools/check.mjs`; every lecture
-picks up the change. Never hand-edit files in `lectures/` or `index.html`; they are overwritten.
+picks up the change. Never hand-edit pages built from `src/` or `index.html`; they are overwritten.
+A ready-made `.html` page dropped straight into `lectures/<course>/` (no src file) is kept as is and
+listed on the index under its `<title>`.

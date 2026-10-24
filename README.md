@@ -19,5 +19,12 @@ node tools/build.mjs     # validate and build lectures/ + index.html
 node tools/check.mjs     # play every page through in Chromium
 ```
 
-To read the pages from any device, turn on GitHub Pages for this repo (Settings → Pages → deploy from
-branch, root folder).
+## Hosting
+
+The site deploys to Vercel from this repo: every push rebuilds `index.html` and `lectures/` and
+publishes them. Ways to add things:
+
+- Raw slides for Claude to turn into a page: push them to `materials/<course>/`, then ask Claude to
+  build what's new.
+- A content file: `src/<course>/<NN>-<slug>.js` (sections `s01-…`, labs `lab01-…`). Vercel builds it.
+- A finished HTML page: drop it into `lectures/<course>/`. It is listed on the index by its `<title>`.
