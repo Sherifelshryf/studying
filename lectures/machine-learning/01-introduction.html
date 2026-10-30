@@ -101,6 +101,8 @@ figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
 .opts{display:grid;gap:8px}
 .opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
 .q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt:disabled{cursor:default}
 .opt.picked{outline:2px solid var(--accent)}
