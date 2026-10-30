@@ -30,7 +30,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
 html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
-.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
 .en{font-weight:500;color:var(--accent)}
 code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
 pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
@@ -555,7 +555,7 @@ comment
  q:{text:"x = 10، y = 5. بعد <code>x %= y</code>، x كام؟",opts:["2","0","5","15"],correct:1,why:"x %= y → x = x % y → 10 % 5 = 0."}},
 
 {id:"p9",title:"Comparison و Logical و الـ Conditional Operator",
- idea:"== بيقارن القيمة بس، و === القيمة والنوع (5 === \"5\" false). != و !== عكسهم. و && (and) و || (or) و ! (not) للمنطق. والـ ternary: variable = condition ? value1 : value2.",
+ idea:"<code>==</code> بيقارن القيمة بس، و <code>===</code> القيمة والنوع (<code>5 === \"5\"</code> بـ false). و <code>!=</code> و <code>!==</code> عكسهم. و <code>&amp;&amp;</code> (and) و <code>||</code> (or) و <code>!</code> (not) للمنطق. والـ ternary: <code>variable = condition ? value1 : value2</code>.",
  body:`<h3>Comparison operators</h3>
  <p>Comparison operators are used in logical statements to determine equality or difference between variables or values. Given that <strong>x=5</strong>:</p>
  <table><tr><th>Operator</th><th>Description</th><th>Comparing</th><th>Returns</th></tr>

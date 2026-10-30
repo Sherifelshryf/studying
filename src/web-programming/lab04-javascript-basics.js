@@ -370,7 +370,7 @@ comment
  q:{text:"x = 10، y = 5. بعد <code>x %= y</code>، x كام؟",opts:["2","0","5","15"],correct:1,why:"x %= y → x = x % y → 10 % 5 = 0."}},
 
 {id:"p9",title:"Comparison و Logical و الـ Conditional Operator",
- idea:"== بيقارن القيمة بس، و === القيمة والنوع (5 === \"5\" false). != و !== عكسهم. و && (and) و || (or) و ! (not) للمنطق. والـ ternary: variable = condition ? value1 : value2.",
+ idea:"<code>==</code> بيقارن القيمة بس، و <code>===</code> القيمة والنوع (<code>5 === \"5\"</code> بـ false). و <code>!=</code> و <code>!==</code> عكسهم. و <code>&amp;&amp;</code> (and) و <code>||</code> (or) و <code>!</code> (not) للمنطق. والـ ternary: <code>variable = condition ? value1 : value2</code>.",
  body:`<h3>Comparison operators</h3>
  <p>Comparison operators are used in logical statements to determine equality or difference between variables or values. Given that <strong>x=5</strong>:</p>
  <table><tr><th>Operator</th><th>Description</th><th>Comparing</th><th>Returns</th></tr>
