@@ -277,7 +277,7 @@ const AR=[
  <h3>الميزة الكبيرة: Parallel Processing</h3>
  <p>الشغل بيتقسم على nodes كتير وكل node بتشتغل على جزء في نفس الوقت، فالـ MapReduce مبني على <span class="en">Divide and Conquer</span>، والوقت بيقل جداً. والرسمة بتقارن: الطريقة التقليدية <span class="en">Moving data to the Processing Unit</span>، وطريقة MapReduce <span class="en">Moving Processing Unit to the data</span>.</p>`,
  example:"عايز تعد أصوات انتخابات في ١٠ لجان. بدل ما تشيل كل الصناديق لمكان واحد (نقل الداتا)، كل لجنة تعد صناديقها (Map، على الداتا في مكانها)، وبعدين ترفع النتيجة بس (رقم صغير) للجنة العامة اللي تجمع (Reduce).",
- mistake:"افتكار إن Reduce بتطلّع رقم واحد بس. هي بتطلّع أزواج <key,value> برضه (A,2 و B,3...). وخطأ تاني: نسيان إن الـ input نفسه للـ Map بيبقى <key,value> مش نص خام.",
+ mistake:"افتكار إن Reduce بتطلّع رقم واحد بس. هي بتطلّع أزواج &lt;key,value&gt; برضه (A,2 و B,3...). وخطأ تاني: نسيان إن الـ input نفسه للـ Map بيبقى &lt;key,value&gt; مش نص خام.",
  linkback:"ده تفصيل الحل التالت من جزء Hadoop: MapReduce بيعالج كل جزء من HDFS في الـ node اللي هو عليها.",
  q:{text:"في مثال عدّ الكلمات (XBB, CBA, XAC)، الـ Reduce هيطلّع إيه للحرف B؟",opts:["B,1","B,2","B,3","B,4"],correct:2,why:"B موجود مرتين في XBB ومرة في CBA، يعني 3. وده الناتج في السلايد: B,3."}},
 
@@ -575,7 +575,7 @@ const EN=[
  <h3>The big advantage: Parallel Processing</h3>
  <p>The job is divided among many nodes and each works on its part simultaneously, so MapReduce is based on <span class="en">Divide and Conquer</span> and the time drops enormously. The figure compares the traditional approach, <span class="en">Moving data to the Processing Unit</span>, with the MapReduce approach, <span class="en">Moving Processing Unit to the data</span>.</p>`,
  example:"You need to count election votes in ten polling stations. Instead of hauling every ballot box to one place (moving the data), each station counts its own boxes (Map, on the data where it is) and sends up only the result, a small number, to the central committee that adds them (Reduce).",
- mistake:"Thinking Reduce outputs a single number. It also outputs <key,value> pairs (A,2, B,3, …). Another one: forgetting that the input to Map is itself <key,value> pairs, not raw text.",
+ mistake:"Thinking Reduce outputs a single number. It also outputs &lt;key,value&gt; pairs (A,2, B,3, …). Another one: forgetting that the input to Map is itself &lt;key,value&gt; pairs, not raw text.",
  linkback:"This is the detail of the third solution in the Hadoop part: MapReduce processes each piece of HDFS on the node where it lives.",
  q:{text:"In the word-count example (XBB, CBA, XAC), what does Reduce output for the letter B?",opts:["B,1","B,2","B,3","B,4"],correct:2,why:"B appears twice in XBB and once in CBA, so 3. That is the slide's output: B,3."}},
 

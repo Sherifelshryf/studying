@@ -445,7 +445,7 @@ Text before break&lt;br&gt; &lt;br&gt; &lt;br&gt;Text after break</code></pre>
  q:{text:"عايز اللينك يفتح في تاب جديد. تكتب:",opts:["target=\"_self\"","target=\"_blank\"","href=\"_new\"","alt=\"_blank\""],correct:1,why:"_blank — Opens the document in a new window or tab. و _self هو الـ default."}},
 
 {id:"p10",title:"Formatting Elements",
- idea:"9 tags لعرض أنواع خاصة من النص: <b> bold، <strong> important، <i> italic، <mark> marked، <small> smaller، <del> deleted، <ins> inserted، <sub> subscript، <sup> superscript.",
+ idea:"9 tags لعرض أنواع خاصة من النص: &lt;b&gt; bold، &lt;strong&gt; important، &lt;i&gt; italic، &lt;mark&gt; marked، &lt;small&gt; smaller، &lt;del&gt; deleted، &lt;ins&gt; inserted، &lt;sub&gt; subscript، &lt;sup&gt; superscript.",
  body:`<p>Formatting elements were designed to display special types of text:</p>
  <table><tr><th>Tag</th><th>Meaning</th><th>Shows as</th></tr>
  <tr><td><code>&lt;b&gt;</code></td><td>Bold text</td><td><b>sample</b></td></tr>
@@ -567,7 +567,7 @@ Text before break&lt;br&gt; &lt;br&gt; &lt;br&gt;Text after break</code></pre>
  q:{text:"لما تدوس Submit، الـ browser بيبعت إيه للـ action URL؟",opts:["الـ id بتاع كل input","أزواج name=value لكل input","الـ label text","الـ HTML كله"],correct:1,why:"Each &lt;input&gt; has a name; on Submit the browser sends name=value pairs to the action URL."}},
 
 {id:"p14",title:"Block و Inline Elements",
- idea:"الـ block element بيبدأ في سطر جديد، وبياخد العرض كله، وحواليه margin (زي &lt;p&gt; و &lt;div&gt;). الـ inline element مش بيبدأ سطر جديد وبياخد العرض اللي محتاجه بس (زي <span> و &lt;a&gt;).",
+ idea:"الـ block element بيبدأ في سطر جديد، وبياخد العرض كله، وحواليه margin (زي &lt;p&gt; و &lt;div&gt;). الـ inline element مش بيبدأ سطر جديد وبياخد العرض اللي محتاجه بس (زي &lt;span&gt; و &lt;a&gt;).",
  body:`<table><tr><th>Block-level Elements</th><th>Inline Elements</th></tr>
  <tr><td>A block-level element <strong>always starts on a new line</strong>, and the browsers automatically add some space (a margin) before and after the element.</td><td>An inline element <strong>does not start on a new line</strong>.</td></tr>
  <tr><td>A block-level element always takes up the <strong>full width</strong> available (stretches out to the left and right as far as it can).</td><td>An inline element only takes up <strong>as much width as necessary</strong>.</td></tr>
@@ -859,7 +859,7 @@ Text before break&lt;br&gt; &lt;br&gt; &lt;br&gt;Text after break</code></pre>
  q:{text:"You want the link to open in a new tab. You write:",opts:["target=\"_self\"","target=\"_blank\"","href=\"_new\"","alt=\"_blank\""],correct:1,why:"_blank — opens the document in a new window or tab. _self is the default."}},
 
 {id:"p10",title:"Formatting elements",
- idea:"Nine tags for special kinds of text: <b> bold, <strong> important, <i> italic, <mark> marked, <small> smaller, <del> deleted, <ins> inserted, <sub> subscript, <sup> superscript.",
+ idea:"Nine tags for special kinds of text: &lt;b&gt; bold, &lt;strong&gt; important, &lt;i&gt; italic, &lt;mark&gt; marked, &lt;small&gt; smaller, &lt;del&gt; deleted, &lt;ins&gt; inserted, &lt;sub&gt; subscript, &lt;sup&gt; superscript.",
  body:`<p>Formatting elements were designed to display special types of text:</p>
  <table><tr><th>Tag</th><th>Meaning</th><th>Shows as</th></tr>
  <tr><td><code>&lt;b&gt;</code></td><td>Bold text</td><td><b>sample</b></td></tr>
@@ -981,7 +981,7 @@ Text before break&lt;br&gt; &lt;br&gt; &lt;br&gt;Text after break</code></pre>
  q:{text:"When you press Submit, what does the browser send to the action URL?",opts:["Each input's id","name=value pairs for each input","The label text","The whole HTML"],correct:1,why:"Each &lt;input&gt; has a name; on Submit the browser sends name=value pairs to the action URL."}},
 
 {id:"p14",title:"Block and inline elements",
- idea:"A block element starts on a new line, takes the full width and has a margin around it (like &lt;p&gt; and &lt;div&gt;). An inline element doesn't start a new line and takes only the width it needs (like <span> and &lt;a&gt;).",
+ idea:"A block element starts on a new line, takes the full width and has a margin around it (like &lt;p&gt; and &lt;div&gt;). An inline element doesn't start a new line and takes only the width it needs (like &lt;span&gt; and &lt;a&gt;).",
  body:`<table><tr><th>Block-level Elements</th><th>Inline Elements</th></tr>
  <tr><td>A block-level element <strong>always starts on a new line</strong>, and browsers automatically add some space (a margin) before and after it.</td><td>An inline element <strong>does not start on a new line</strong>.</td></tr>
  <tr><td>A block-level element always takes up the <strong>full width</strong> available (stretches out left and right as far as it can).</td><td>An inline element only takes up <strong>as much width as necessary</strong>.</td></tr>
@@ -1068,7 +1068,7 @@ drills:{
    {t:"&lt;div id=\"post\"&gt; (one blog post)",a:"article",why:"&lt;div id=\"post\"&gt; → &lt;article&gt;."},
    {t:"&lt;div id=\"footer\"&gt; (copyright at the bottom)",a:"footer",why:"&lt;div id=\"footer\"&gt; → &lt;footer&gt;."},
    {t:"A side column with \"related articles\"",a:"aside",why:"aside sits beside the article in the slide's figure."}]},
- fmt:{choices:[{v:"strong",label:"<strong>"},{v:"mark",label:"<mark>"},{v:"del",label:"<del>"},{v:"ins",label:"<ins>"},{v:"sub",label:"<sub>"},{v:"sup",label:"<sup>"}],
+ fmt:{choices:[{v:"strong",label:"&lt;strong&gt;"},{v:"mark",label:"&lt;mark&gt;"},{v:"del",label:"&lt;del&gt;"},{v:"ins",label:"&lt;ins&gt;"},{v:"sub",label:"&lt;sub&gt;"},{v:"sup",label:"&lt;sup&gt;"}],
   ar:[
    {t:"الـ 2 في H₂O",a:"sub",why:"Subscript text: تحت السطر."},
    {t:"الـ 3 في 10³",a:"sup",why:"Superscript text: فوق السطر."},
