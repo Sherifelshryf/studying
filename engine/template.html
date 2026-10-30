@@ -465,8 +465,8 @@ function fixBidi(root){
         while(a<b&&" .,:;!?".includes(m[a])) a++;
         while(b>a&&" .,:;!?".includes(m[b-1])) b--;
         const r=m.slice(a,b), o=r[0], c=r[r.length-1];
-        if("([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
-        if(")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
       }
       if(!/[A-Za-z]/.test(m.slice(a,b))) return m;
       frag.append(n.data.slice(last,off+a));
