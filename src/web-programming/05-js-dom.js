@@ -308,7 +308,7 @@ const AR=[
  q:{text:"في تقسيمة السلايد، <code>if (stock &gt; 0) { buy(); }</code> تبع أنهي طبقة؟",opts:["HTML: structure","CSS: presentation","JavaScript: behavior","Java: compilation"],correct:2,why:"JavaScript = behavior: What it does, and when. الشرط والفعل logic، مش شكل ولا محتوى."}},
 
 {id:"p2",title:"الـ JavaScript بتتحط فين",
- idea:"3 أماكن: Inline جوه attribute زي onclick (سريع بس صعب تصلّحه، ابعد عنه)، Internal في &lt;script&gt; جوه الصفحة (لحاجات صغيرة)، و External في ملف .js بـ &lt;script src&gt; (المُفضّل، وده اللي هنستخدمه طول الترم). وحط الـ &lt;script&gt; قبل &lt;/body&gt; أو استخدم defer عشان الـ HTML يتحمّل الأول.",
+ idea:"3 أماكن: Inline جوه attribute زي onclick (سريع بس صعب تصلّحه، ابعد عنه)، Internal في &lt;script&gt; جوه الصفحة (لحاجات صغيرة)، و External في ملف <code>.js</code> بـ &lt;script src&gt; (المُفضّل، وده اللي هنستخدمه طول الترم). وحط الـ &lt;script&gt; قبل &lt;/body&gt; أو استخدم defer عشان الـ HTML يتحمّل الأول.",
  body:`<table><tr><th>النوع</th><th>مثال السلايد</th><th>بيأثر على</th><th>الحكم</th></tr>
  <tr><td><strong>1. Inline</strong></td><td><code>&lt;button onclick="go()"&gt;</code></td><td>one element</td><td>quick, but hard to maintain: ابعد عنه، زي الـ inline CSS بالظبط</td></tr>
  <tr><td><strong>2. Internal</strong></td><td><code>&lt;script&gt; console.log('hi'); &lt;/script&gt;</code></td><td>one page</td><td>كويس لـ snippets صغيرة خاصة بالصفحة دي</td></tr>
@@ -324,7 +324,7 @@ const AR=[
  q:{text:"سكريبت في الـ &lt;head&gt; (من غير defer) بيعمل <code>document.querySelector(\"#email\")</code>، والـ input تحت في الـ body. هيحصل إيه؟",opts:["هيلاقيه عادي","هيرجّع null لأن الـ HTML لسه ما اتحمّلش","الـ browser هيأجّل السكريبت لوحده","Syntax error"],correct:1,why:"الـ HTML لسه ما اتقريش لحد الـ input، فمفيش element. الحل: قبل &lt;/body&gt; أو defer."}},
 
 {id:"p3",title:"الـ Console: أول أداة",
- idea:"console.log() بيطبع قيمة في الـ Console بتاع DevTools، وده أداة الـ debugging الأساسية من النهارده. اطبع variables ونتايج functions ورسايل progress عشان تشوف الكود بيعمل إيه بالظبط. وتقدر تكتب JavaScript في الـ Console مباشرة من غير ملف.",
+ idea:"<code>console.log()</code> بيطبع قيمة في الـ Console بتاع DevTools، وده أداة الـ debugging الأساسية من النهارده. اطبع variables ونتايج functions ورسايل progress عشان تشوف الكود بيعمل إيه بالظبط. وتقدر تكتب JavaScript في الـ Console مباشرة من غير ملف.",
  body:`<ul><li><code>console.log()</code> prints a value to the browser's <strong>DevTools Console</strong>: your primary debugging tool from today onward.</li>
  <li>استخدمه كتير وانت بتتعلم: اطبع الـ variables ونتايج الـ functions ورسايل الـ progress عشان تشوف الكود بيعمل إيه بالظبط.</li>
  <li>الـ Console panel كمان بيخليك تكتب JavaScript وتشغّلها مباشرة من غير ملف خالص: ممتاز للتجارب السريعة.</li>
@@ -464,7 +464,7 @@ const AR=[
  q:{text:"<code>for (let i = 0; i &lt; 10; i += 2)</code> كام لفة؟",opts:["10","5","6","4"],correct:1,why:"i = 0، 2، 4، 6، 8؛ لما i = 10 الشرط i &lt; 10 false. يعني 5 لفات."}},
 
 {id:"p10",title:"الـ Functions: Declaration و Expression و Arrow",
- idea:"function name(parameters) { } بتعرّف function، و name(arguments) بتناديها. الـ declarations بتتعملها hoisting فتقدر تناديها قبل مكانها. الـ function expression (function محطوطة في variable) مش hoisted فلازم تتعرّف قبل الاستخدام. والـ arrow (=>) كتابة أقصر، ولو expression واحد ممكن تشيل { } و return (implicit return).",
+ idea:"function <code>name(parameters)</code> { } بتعرّف function، و <code>name(arguments)</code> بتناديها. الـ declarations بتتعملها hoisting فتقدر تناديها قبل مكانها. الـ function expression (function محطوطة في variable) مش hoisted فلازم تتعرّف قبل الاستخدام. والـ arrow (=>) كتابة أقصر، ولو expression واحد ممكن تشيل { } و return (implicit return).",
  body:`<h3>Function Declarations</h3>
  <ul><li>A function groups reusable code under a name, run whenever you 'call' it.</li>
  <li><code>function name(parameters) { ... }</code> defines a function; <code>name(arguments)</code> calls it.</li>
@@ -487,7 +487,7 @@ const AR=[
  q:{text:"<code>const double = (n) =&gt; n * 2;</code> قيمة <code>double(7)</code>:",opts:["undefined، لأن مفيش return","14","n * 2","error"],correct:1,why:"single-expression arrow function: الـ return ضمني (implicit return)، فبترجّع 14."}},
 
 {id:"p11",title:"Parameters و Arguments و Return",
- idea:"الـ parameters هي الأسماء في تعريف الـ function (a و b)، والـ arguments هي القيم الحقيقية وقت النداء (3 و 4). return بيرجّع قيمة لمكان النداء؛ من غيره الـ function بترجّع undefined. وأشهر bug: console.log جوه الـ function بدل return، فالنتيجة \"بتختفي\".",
+ idea:"الـ parameters هي الأسماء في تعريف الـ function (a و b)، والـ arguments هي القيم الحقيقية وقت النداء (3 و 4). return بيرجّع قيمة لمكان النداء؛ من غيره الـ function بترجّع undefined. وأشهر bug: <code>console.log</code> جوه الـ function بدل return، فالنتيجة \"بتختفي\".",
  body:`<ul><li><strong>Parameters</strong> are the named placeholders in a function's definition; <strong>arguments</strong> are the actual values passed in when calling it.</li>
  <li><strong>return</strong> sends a value back out of the function to wherever it was called: من غيره الـ function بترجّع <code>undefined</code> ضمنياً.</li>
  <li>الـ function ممكن تاخد parameters كتير، وترجّع قيمة واحدة بالظبط (بس القيمة دي ممكن تكون array أو object).</li>
@@ -562,7 +562,7 @@ const AR=[
  q:{text:"عايز تعرض اسم المستخدم اللي كتبه في الفورم جوه <code>&lt;p id=\"hi\"&gt;</code>. الأأمن:",opts:["hi.innerHTML = name","hi.textContent = name","hi.outerHTML = name","hi.style = name"],correct:1,why:"textContent: plain text, safely، فأي tags في الاسم بتتعرض كحروف ومش بتتنفذ."}},
 
 {id:"p15",title:"تغيير الـ Styles والـ Classes",
- idea:"element.style.propertyName بيحط CSS property واحدة inline، كويس لتغيير سريع. element.classList.add / remove / toggle بيضيف أو يشيل أو يقلب class، وده الأسلوب المفضّل: الـ styling يفضل في CSS والسلوك في JavaScript (separation of concerns).",
+ idea:"<code>element.style.propertyName</code> بيحط CSS property واحدة inline، كويس لتغيير سريع. <code>element.classList.add</code> / remove / toggle بيضيف أو يشيل أو يقلب class، وده الأسلوب المفضّل: الـ styling يفضل في CSS والسلوك في JavaScript (separation of concerns).",
  body:`<ul><li><strong>element.style.propertyName</strong> sets one inline CSS property directly from JavaScript: fine for quick, one-off changes.</li>
  <li><strong>element.classList.add("name") / .remove("name") / .toggle("name")</strong> add, remove, or flip a CSS class: <strong>the preferred approach</strong> لمعظم الـ interactivity الحقيقية.</li>
  <li>الـ toggle بتاع الـ classes بيخلي الـ styling logic في CSS (مكانه الطبيعي) والـ behavior logic في JavaScript: a clean separation of concerns.</li>
@@ -582,7 +582,7 @@ const AR=[
  q:{text:"عايز الـ menu يفتح ويقفل مع كل click على نفس الزرار. أنضف سطر:",opts:["menu.style.display = \"block\"","menu.classList.add(\"open\")","menu.classList.toggle(\"open\")","menu.innerHTML = \"open\""],correct:2,why:"toggle flips the class: كل click بيقلبها، والشكل بتاع .open في CSS."}},
 
 {id:"p16",title:"الـ Events و addEventListener",
- idea:"الـ event حاجة بتحصل في الـ browser: click، ضغطة زرار، submit، الصفحة خلصت تحميل. والـ event-driven programming معناه إن الكود بيستنى ويرد على الأحداث بدل ما يشتغل من فوق لتحت ويقف. element.addEventListener(\"eventType\", function) بيربط handler، وده أحسن من onclick في الـ HTML.",
+ idea:"الـ event حاجة بتحصل في الـ browser: click، ضغطة زرار، submit، الصفحة خلصت تحميل. والـ event-driven programming معناه إن الكود بيستنى ويرد على الأحداث بدل ما يشتغل من فوق لتحت ويقف. <code>element.addEventListener(\"eventType\", function)</code> بيربط handler، وده أحسن من onclick في الـ HTML.",
  body:`<h3>What Are Events? (CORE CONCEPT)</h3>
  <ul><li>An <strong>event</strong> is something that happens in the browser: a click, a key press, a form submission, the page finishing loading.</li>
  <li><strong>Event-driven programming</strong> means your code reacts to these occurrences rather than running top-to-bottom once and stopping.</li>
@@ -604,7 +604,7 @@ const AR=[
  q:{text:"ليه addEventListener أحسن من <code>onclick=\"...\"</code> في الـ HTML؟",opts:["أسرع في التنفيذ","بيفصل السلوك عن الـ structure، وبيسمح بأكتر من listener","onclick مش شغال في browsers جديدة","addEventListener مش محتاج function"],correct:1,why:"it keeps behavior separate from structure، و You can attach multiple listeners to the same element."}},
 
 {id:"p17",title:"الـ Event Object و preventDefault",
- idea:"كل handler بياخد event object بيوصف اللي حصل. event.target هو الـ element اللي الحدث حصل عليه بالظبط. و event.preventDefault() بيوقّف السلوك الافتراضي للـ browser، وده أساسي في الفورم لأن الافتراضي reload للصفحة؛ هننادي preventDefault في كل submit عشان نعمل الـ validation بتاعتنا الأول.",
+ idea:"كل handler بياخد event object بيوصف اللي حصل. <code>event.target</code> هو الـ element اللي الحدث حصل عليه بالظبط. و <code>event.preventDefault()</code> بيوقّف السلوك الافتراضي للـ browser، وده أساسي في الفورم لأن الافتراضي reload للصفحة؛ هننادي preventDefault في كل submit عشان نعمل الـ validation بتاعتنا الأول.",
  body:`<ul><li>Every event handler automatically receives an <strong>event object</strong> describing what happened.</li>
  <li><strong>event.target</strong> refers to the exact element the event occurred on: مفيد لما handler واحد بيغطي عناصر كتير.</li>
  <li><strong>event.preventDefault()</strong> stops the browser's default behavior for that event: critical for forms، لأن الافتراضي reload أو navigation للصفحة فوراً.</li>

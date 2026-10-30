@@ -228,7 +228,7 @@ const AR=[
  q:{text:"\"JavaScript is an interpreted language\" معناها:",opts:["لازم compile قبل التشغيل","السكريبتات بتتنفذ من غير compilation مسبق","محتاجة license","بتشتغل على السيرفر بس"],correct:1,why:"scripts execute without preliminary compilation."}},
 
 {id:"p2",title:"ربط الـ JavaScript بالصفحة",
- idea:"&lt;script&gt; بيحط JS في الـ head أو الـ body، أو تحطها في ملف خارجي .js تربطه بـ src. الملف الخارجي مينفعش يكون فيه &lt;script&gt;&lt;/script&gt; tags، ومفيد لكود بيتستخدم في كذا صفحة.",
+ idea:"&lt;script&gt; بيحط JS في الـ head أو الـ body، أو تحطها في ملف خارجي <code>.js</code> تربطه بـ src. الملف الخارجي مينفعش يكون فيه &lt;script&gt;&lt;/script&gt; tags، ومفيد لكود بيتستخدم في كذا صفحة.",
  body:`<ul><li>The HTML <code>&lt;script&gt;</code> tag is used to insert a JavaScript into the <strong>head</strong> section of an HTML page.</li>
  <li>JavaScript can be put in the <code>&lt;body&gt;</code> section of an HTML page.</li>
  <li>JavaScript can also be placed in <strong>external files</strong>.</li>
@@ -245,7 +245,7 @@ const AR=[
  q:{text:"إزاي تربط ملف JavaScript خارجي؟",opts:["&lt;link href=\"test.js\"&gt;","&lt;script src=\"test.js\"&gt;&lt;/script&gt;","&lt;js file=\"test.js\"&gt;","&lt;style src=\"test.js\"&gt;"],correct:1,why:"point to the .js file in the \"src\" attribute of the &lt;script&gt; tag."}},
 
 {id:"p3",title:"الـ Output في JavaScript، وتغيير الـ HTML",
- idea:"4 طرق للـ output: innerHTML أو innerText (تكتب جوه element)، document.write() (تكتب في الصفحة)، window.alert() (alert box)، console.log() (الـ console). و JS تقدر تغيّر محتوى الـ HTML وقيم الـ attributes (زي src بتاع صورة).",
+ idea:"4 طرق للـ output: innerHTML أو innerText (تكتب جوه element)، <code>document.write()</code> (تكتب في الصفحة)، <code>window.alert()</code> (alert box)، <code>console.log()</code> (الـ console). و JS تقدر تغيّر محتوى الـ HTML وقيم الـ attributes (زي src بتاع صورة).",
  body:`<table><tr><th>Method</th><th>بيكتب فين</th></tr>
  <tr><td><code>innerHTML</code> / <code>innerText</code></td><td>Writing into an HTML element</td></tr>
  <tr><td><code>document.write()</code></td><td>Writing into the HTML output</td></tr>
@@ -434,7 +434,7 @@ default: //code to be executed if n is different from case 1 and 2
  q:{text:"في مثال <code>weather = \"sunny\"</code>، هيطبع إيه؟",opts:["Bring a coat.","Bring a rain jacket.","Wear what you have on.","مفيش"],correct:2,why:"sunny مش snow ومش rain، فيروح للـ else."}},
 
 {id:"p11",title:"الـ Functions، والنداء من زرار",
- idea:"الـ functions الوحدات الأساسية في JS: function name(arguments) { code }، وبتتنفذ لما تناديها name(). ممكن تاخد parameters (calcs(6,6) = 12) وترجّع قيمة بـ return. ومن زرار: onclick=\"display()\".",
+ idea:"الـ functions الوحدات الأساسية في JS: function <code>name(arguments)</code> { code }، وبتتنفذ لما تناديها <code>name()</code>. ممكن تاخد parameters (<code>calcs(6,6)</code> = 12) وترجّع قيمة بـ return. ومن زرار: onclick=\"<code>display()</code>\".",
  body:`<p>Functions are the <strong>central working units</strong> of JavaScript. Nearly every script you'll write uses one or more functions.</p>
  ${PRE(`function Function_name(arguments) {
   //code to be executed
@@ -584,7 +584,7 @@ name();`)}
  q:{text:"<code>for (let i = 0; i &lt; 3; i++) {} console.log(i);</code> هيطبع:",opts:["3","2","undefined","ReferenceError: i is not defined"],correct:3,why:"let Have Block Scope: الـ i مش موجود برّه الـ { } بتاعة الـ loop."}},
 
 {id:"p17",title:"var مقابل let مقابل const، و const object",
- idea:"var: function-scoped، يتعاد تعيينه ويتعاد تعريفه، hoisted بـ undefined. let: block-scoped، يتعاد تعيينه بس مش يتعاد تعريفه في نفس الـ scope. const: block-scoped، لا تعيين جديد ولا تعريف جديد، ولازم initialize. بس const object تقدر تعدّل محتواه (obj1.salary=...) ومتقدرش تديله object تاني (obj1=obj2).",
+ idea:"var: function-scoped، يتعاد تعيينه ويتعاد تعريفه، hoisted بـ undefined. let: block-scoped، يتعاد تعيينه بس مش يتعاد تعريفه في نفس الـ scope. const: block-scoped، لا تعيين جديد ولا تعريف جديد، ولازم initialize. بس const object تقدر تعدّل محتواه (<code>obj1.salary</code>=...) ومتقدرش تديله object تاني (obj1=obj2).",
  body:`<table><tr><th>Feature</th><th>var</th><th>let</th><th>const</th></tr>
  <tr><td>Scope</td><td>Function-scoped</td><td>Block-scoped</td><td>Block-scoped</td></tr>
  <tr><td>Reassignment</td><td>Allowed</td><td>Allowed</td><td>Not allowed</td></tr>
