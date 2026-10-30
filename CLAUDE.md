@@ -34,8 +34,9 @@ matching page in `src/` yet, build each one as below, then `git mv` the file int
    - Photos / screenshots: read them directly. Unreadable bits: ask, don't guess.
    - A "section" or lab is handled the same way as a lecture.
 2. **Place it.** Course folder = short English kebab-case name (`machine-learning`, `operating-systems`).
-   File = two-digit number + slug: lecture `02-knn.js`, section `s02-numpy.js`, lab `lab02-pandas.js`
-   (the prefix decides the group on the index page; `kind:"lecture"|"section"|"lab"` overrides it). If the course already
+   File = two-digit number + slug: lecture `02-knn.js`, section `s02-numpy.js`, lab `lab02-pandas.js`,
+   revision `r01-midterm-review.js` (the prefix decides the group on the index page;
+   `kind:"lecture"|"section"|"lab"|"review"` overrides it). If the course already
    has lectures, read the previous lecture's src file first so parts can link back to it.
    If course name or lecture number is unclear from the material, ask once.
 3. **Plan the parts.** One part per idea, in slide order; usually 8 to 18 parts. Every slide's content

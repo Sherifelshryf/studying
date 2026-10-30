@@ -158,8 +158,8 @@ for (const file of sources) {
 /* ---------- index.html ---------- */
 /* Lists every page in lectures/: the ones built from src/, plus any ready-made .html dropped
    in by hand (titled from its <title>). Grouped by course folder, then lectures / sections / labs. */
-const KINDS = [["lecture", "Lectures"], ["section", "Sections"], ["lab", "Labs"]];
-const kindOf = (file, L) => L?.kind || (/^(s|sec|section)[-_ ]?\d/i.test(file) ? "section" : /^(l|lab)[-_ ]?\d/i.test(file) ? "lab" : "lecture");
+const KINDS = [["lecture", "Lectures"], ["section", "Sections"], ["lab", "Labs"], ["review", "Revision"]];
+const kindOf = (file, L) => L?.kind || (/^(s|sec|section)[-_ ]?\d/i.test(file) ? "section" : /^(l|lab)[-_ ]?\d/i.test(file) ? "lab" : /^(r|rev|review)[-_ ]?\d/i.test(file) ? "review" : "lecture");
 const pretty = dir => dir.split(/[-_]/).map(w => w.length <= 3 && w === w.toUpperCase() ? w : w[0].toUpperCase() + w.slice(1)).join(" ");
 if (!checkOnly && !failed) {
   const name = (n, l) => (n && typeof n === "object" ? n[l] || n.en || n.ar : n) || "";
