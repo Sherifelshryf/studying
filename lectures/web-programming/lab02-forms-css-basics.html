@@ -74,6 +74,7 @@ h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
 p{margin:.7em 0}
 ul,ol{margin:.6em 0;padding-inline-start:1.3em}
 li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
 .box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
 .box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
 .idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
@@ -106,6 +107,7 @@ figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt:disabled{cursor:default}
 .opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
 .opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
 .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
@@ -1546,7 +1548,17 @@ function typeset(){
 const BIDI_RUN=/[^\u0600-\u06FF\s](?:[^\u0600-\u06FF]*[^\u0600-\u06FF\s])?/g;
 function fixBidi(root){
   if(document.documentElement.dir!=="rtl"||!root) return;
-  const skip="pre,code,.en,bdi,script,style,svg,.katex";
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    if(en&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
     /[A-Za-z]/.test(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
