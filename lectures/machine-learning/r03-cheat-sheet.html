@@ -37,7 +37,7 @@ th{font-size:.95em}
 @page{size:A4 portrait;margin:7mm}
 @media print{
   :root{--ink:#000;--muted:#444;--line:#bbb;--code:#eceef1;--bg:#fff}
-  body{font-size:9.3pt;line-height:1.34}
+  body{font-size:10pt;line-height:1.36}
   .page{max-width:none;padding:0}
   .dl,.noprint{display:none}
   .cols{column-count:3;column-gap:3.2mm}
@@ -52,7 +52,7 @@ th{font-size:.95em}
 </head>
 <body>
 <div class="page">
-<div class="top"><h1>Machine Learning · Midterm Cheat Sheet</h1><span>Lectures 1–5 + Labs 1–3 · always show the table, the formula, then the numbers</span></div>
+<div class="top"><h1>Machine Learning · Midterm Cheat Sheet</h1><span>Lectures 1–5 (labs not in the exam) · always show the table, the formula, then the numbers</span></div>
 <a class="dl noprint" href="ML-midterm-cheat-sheet.pdf" download>Download the PDF (A4)</a> <a class="noprint small" href="../../index.html">← All pages</a>
 
 <div class="cols">
@@ -67,42 +67,28 @@ th{font-size:.95em}
 <table><tr><td><b>Supervised</b></td><td>labeled · classification (category) / regression (number)</td></tr><tr><td><b>Unsupervised</b></td><td>unlabeled · clustering, grouping</td></tr><tr><td><b>Reinforcement</b></td><td>no dataset · environment + reward / penalty</td></tr></table>
 <p>Logistic regression = <b>classification</b>. ML: you hand-craft features; DL: the network extracts them. Projects loop: model decays → retrain.</p></div>
 
-<!-- ================= LAB 1 ================= -->
-<div class="wk w2">LAB 1 · Data preparation</div>
-<div class="b h2c"><h3>Look at the data</h3>
-<p>Collect → <b>Prepare</b> → Train → Evaluate → Improve. <code>pd.read_csv(f, delimiter=';')</code> · <code>df=data.copy()</code> · <code>sample shape info columns nunique describe().T value_counts(normalize=True)</code>. describe shows impossible values (ap_hi −150…16020).</p></div>
-<div class="b h2c"><h3>Missing &amp; duplicates</h3>
-<p><code>df.isna().sum()</code> → <code>dropna</code> or impute (<code>fillna</code>, <code>SimpleImputer</code>). <code>df.duplicated().sum()</code>, <code>df.drop_duplicates()</code>.</p>
-<table><tr><td><b>Mean</b></td><td>continuous normal · outlier-sensitive</td></tr><tr><td><b>Median</b></td><td>skewed / ordinal · robust</td></tr><tr><td><b>Mode</b></td><td>categorical (most_frequent)</td></tr></table>
-<p>Median: odd → (n+1)/2-th; even → mean of n/2, n/2+1. Right skew: <b>mode &lt; median &lt; mean</b>.</p></div>
-<div class="b h2c"><h3>Outliers</h3>
-<p>1D: <b>IQR</b> = Q3 − Q1, outside [Q1 − 1.5·IQR, Q3 + 1.5·IQR]; <b>Z</b> = (x − μ)/σ, |z| &gt; 3 (68 / 95 / 99.7%). Multi-D: no clusters → <b>Isolation Forest</b>; clusters → <b>LOF</b>, <b>DBSCAN</b> (Core / Border / <b>Noise</b>). Treat: Remove, Transform, Impute, Ignore, Cap. log (right skew), sqrt (gentler), <b>Box-Cox</b> (&gt; 0 only), <b>Yeo-Johnson</b> (0 and negatives).</p></div>
-
-<!-- ================= LECTURE 2 + LAB 2 ================= -->
-<div class="wk w3">LEC 2 + LAB 2 · KNN &amp; evaluation</div>
+<!-- ================= LECTURE 2 ================= -->
+<div class="wk w3">LEC 2 · KNN &amp; evaluation</div>
 <div class="b h3c"><h3>Pipeline &amp; features</h3>
 <p>Collection → Preprocessing (clean, transform, split train/val/test) → Feature engineering (PCA, LDA, selection) → Model selection → Training → Evaluation → Deployment &amp; monitoring. Features: numerical (<b>continuous</b> / <b>discrete</b>), categorical (<b>nominal</b> no order / <b>ordinal</b> order), text, image, time-series. <b>Overfitting</b> = memorises noise; <b>underfitting</b> = too little learned; goal = generalisation.</p></div>
 <div class="b h3c"><h3>KNN</h3>
-<p><b>Non-parametric, instance-based, lazy.</b> Choose K → distances → nearest K → <b>vote</b> (class) / <b>average</b> (regression). K odd, found experimentally (1, 3, 5…, lowest test error). K = 1 jagged; larger K smoother. Normalise: (X − min)/(max − min).</p>
-<table><tr><td>Euclidean</td><td>√Σ(x − y)²</td></tr><tr><td>Manhattan</td><td>Σ|x − y|</td></tr><tr><td>Minkowski</td><td>(Σ|x − y|^p)^(1/p): p 1 Manhattan ◇, 2 Euclidean ○, ∞ Chebyshev = max □</td></tr><tr><td>Hamming</td><td>categorical: differing values</td></tr></table>
-<p><code>KNeighborsClassifier(n_neighbors=5, weights='uniform', p=2, metric='minkowski')</code> · <code>train_test_split(X, y, test_size=0.3, random_state=44)</code> · <code>score</code> = accuracy (classifier) / R² (regressor). Iris 0.971 / 0.978; housing R² 0.435 / 0.146 (unscaled). <code>NearestNeighbors().fit(X).kneighbors(p)</code> → distances, indices.</p></div>
+<p><b>Non-parametric, instance-based, lazy.</b> Choose K → distances → nearest K → <b>majority vote</b>. K odd, found experimentally (1, 3, 5…, lowest test error). K = 1 jagged; larger K smoother. Normalise: (X − min)/(max − min).</p>
+<table><tr><td>Euclidean</td><td>√Σ(x − y)²</td></tr><tr><td>Manhattan</td><td>Σ|x − y|</td></tr><tr><td>Minkowski</td><td>(Σ|x − y|^q)^(1/q): q = 1 Manhattan, q = 2 Euclidean</td></tr><tr><td>Hamming</td><td>categorical: differing values</td></tr></table></div>
 <div class="b h3c"><h3>Metrics</h3>
 <table><tr><td>Accuracy</td><td>(TP + TN) / all · misleads if imbalanced</td></tr><tr><td>Precision</td><td>TP / (TP + FP)</td></tr><tr><td>Recall</td><td>TP / (TP + FN)</td></tr><tr><td>F1</td><td>2PR / (P + R)</td></tr><tr><td>Macro-F1</td><td>mean of per-class F1</td></tr></table>
 <p>FP = said +, was −. FN = said −, was +. Disease: FN worse. Spam: FP worse.</p></div>
 
-<!-- ================= LECTURE 3 + LAB 3 ================= -->
-<div class="wk w4">LEC 3 + LAB 3 · Trees &amp; random forest</div>
+<!-- ================= LECTURE 3 ================= -->
+<div class="wk w4">LEC 3 · Trees &amp; random forest</div>
 <div class="b h4c"><h3>Tree basics</h3>
 <p>Non-parametric, <b>divide-and-conquer</b>, greedy top-down recursive. Root (all data) / internal (feature test) / leaf (class or value). Split choice: Random, Least-Values, Most-Values, <b>Max-Gain (ID3)</b> → purest children. Stop: all attributes used on the path, or leaf all one label.</p></div>
-<div class="b h4c"><h3>Entropy, gain, Gini</h3>
-<p><b>H = −Σ p log₂ p</b>. <b>Gain(S, A) = H(S) − Σ |Sv|/|S| · H(Sv)</b> (weighted!). <b>Gini = 1 − Σ p²</b> (CART).</p>
-<table><tr><th>split</th><th>H</th><th>Gini</th></tr><tr><td>4/0</td><td>0</td><td>0</td></tr><tr><td>1/1</td><td>1</td><td>0.5</td></tr><tr><td>3/2</td><td>0.971</td><td>0.48</td></tr><tr><td>2/1</td><td>0.918</td><td>0.444</td></tr><tr><td>3/1</td><td>0.811</td><td>0.375</td></tr><tr><td>4/1</td><td>0.722</td><td>0.32</td></tr><tr><td>9/5</td><td>0.940</td><td>0.459</td></tr></table></div>
+<div class="b h4c"><h3>Entropy &amp; gain</h3>
+<p><b>H = −Σ p log₂ p</b>. <b>Gain(S, A) = H(S) − Σ |Sv|/|S| · H(Sv)</b> (weighted!).</p>
+<table><tr><th>split</th><th>H</th></tr><tr><td>4/0</td><td>0</td></tr><tr><td>1/1</td><td>1</td></tr><tr><td>3/2</td><td>0.971</td></tr><tr><td>2/1</td><td>0.918</td></tr><tr><td>3/1</td><td>0.811</td></tr><tr><td>4/1</td><td>0.722</td></tr><tr><td>9/5</td><td>0.940</td></tr></table></div>
 <div class="b h4c"><h3>Play Tennis (9+, 5−)</h3>
 <p>Gains: <b>Outlook 0.246</b>, Humidity 0.151, Wind 0.048, Temp 0.029. Outlook: Sunny 2+/3− (0.971), Overcast 4+/0− (0), Rain 3+/2− (0.971) → 0.694. Sunny: Humidity .97 (High No, Normal Yes). Overcast: Yes. Rain: Wind (Strong No, Weak Yes).</p></div>
 <div class="b h4c"><h3>Limitations &amp; ensembles</h3>
 <p>Overfitting (high variance; noise: same x different y, bad values, wrong label) · instability · bias to many-level features · greedy / local optima · not smooth (rectangles). <b>Bagging</b> = bootstrap <b>with replacement</b> + independent models + vote / average. <b>Boosting</b> = sequential (AdaBoost, XGBoost). <b>Random forest</b>: K random points → tree → N trees → predict each → vote (class) / average (regression).</p></div>
-<div class="b h4c"><h3>sklearn trees</h3>
-<p>Train: hyperparameters (max_depth, min_samples_split, criterion) → best feature/threshold → stop → save. Test: root → leaf; class = most common, regression = average. Classifier criterion <code>gini</code> (default) / <code>entropy</code> / <code>log_loss</code>. Regressor <code>squared_error</code> (default) / <code>friedman_mse</code> / <code>absolute_error</code> / <code>poisson</code>. LabelEncoder = alphabetical (Overcast 0, Rain 1, Sunny 2). plot_tree: gini, samples, value = [No, Yes]; binary splits → deeper than ID3. Weekend: Parents Yes → Cinema; No → Weather (Sunny Tennis, Rainy Stay In, Windy → Money).</p></div>
 
 <!-- ================= LECTURE 4 ================= -->
 <div class="wk w6">LEC 4 · Naive Bayes</div>
@@ -141,7 +127,7 @@ th{font-size:.95em}
 <!-- ================= TRAPS ================= -->
 <div class="wk wt">TOP TRAPS</div>
 <div class="b htc"><div class="t">
-<p>Label is not a dimension · logistic regression = classification · KNN: odd K, scale first · P vs R denominators (TP + FP / TP + FN) · accuracy lies on imbalanced data · expected entropy is <b>weighted</b> · recompute gains inside each branch · ID3 = Max-Gain, not Most-Values · Gini 50/50 = 0.5, entropy = 1 · bootstrap = with replacement · RF regression = average · NB likelihood ÷ class count, keep the prior · Laplace: denominator + number of values · J ÷ <b>2m</b> · θ1 update × x · update θ0, θ1 together · J rising → smaller α · SGD is noisy.</p></div></div>
+<p>Label is not a dimension · logistic regression = classification · KNN: odd K, scale first · P vs R denominators (TP + FP / TP + FN) · accuracy lies on imbalanced data · expected entropy is <b>weighted</b> · recompute gains inside each branch · ID3 = Max-Gain, not Most-Values · bootstrap = with replacement · RF regression = average · NB likelihood ÷ class count, keep the prior · Laplace: denominator + number of values · J ÷ <b>2m</b> · θ1 update × x · update θ0, θ1 together · J rising → smaller α · SGD is noisy.</p></div></div>
 
 </div>
 </div>
