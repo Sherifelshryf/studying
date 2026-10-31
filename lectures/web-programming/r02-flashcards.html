@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Programming - Midterm Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#c00000;--accent-soft:#fbe9e9;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{position:absolute;top:10px;right:14px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600;padding-right:56px}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Midterm Flashcards &amp; Quiz<small>CSC3101 Web &amp; Network Programming · Weeks 1–5 + Labs 1–4</small></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {1:"Week 1 · Web foundations",2:"Week 2 · HTML I",3:"Week 3 · HTML II",4:"Week 4 · CSS",5:"Week 5 · JavaScript"};
+
+const CARDS = [
+/* ---------------- Week 1 ---------------- */
+[1,"Internet vs Web: what's the difference?","**Internet** = a global network of networks using the **TCP/IP** protocol suite. It's infrastructure, not a service; nobody owns it (late 1960s).\n**Web** = a service running **on top of** the Internet: web servers delivering content over **HTTP/HTTPS** (1989–1991). Email, FTP and streaming also use the Internet."],
+[1,"Name the four network layers, top to bottom, with examples.","**Application**: HTTP, SMTP, FTP, DNS (the services you use)\n**Transport**: TCP, UDP (reliable delivery and ordering)\n**Internet**: IP (addressing and routing)\n**Network Access**: Ethernet, Wi-Fi (physical/link hardware)"],
+[1,"Which layer is each in: DNS, TCP, IP, Wi-Fi?","DNS → **Application** · TCP → **Transport** · IP → **Internet** · Wi-Fi → **Network Access**"],
+[1,"What is a protocol, and why do computers need shared ones?","A set of rules for exchanging data: message format, field order, error signalling. Shared protocols give **interoperability**: devices from different companies can talk (every browser and server speaks HTTP over TCP/IP)."],
+[1,"What is a packet? What do routers do? Who reassembles packets?","A **packet** = a piece of data + addressing info. Packets can take different paths. **Routers** read the destination IP and forward each packet one hop closer. **TCP** reassembles them in order at the destination."],
+[1,"Full names: HTTP, DNS, SMTP, FTP, TCP, IP","HyperText Transfer Protocol · Domain Name System · Simple Mail Transfer Protocol · File Transfer Protocol · Transmission Control Protocol · Internet Protocol"],
+[1,"What does DNS do?","Translates a domain name like {{example.com}} into an **IP address** (the Internet's \"phone book\"). It's step 2 when you type a URL."],
+[1,"Web client vs web browser vs web server","**Web client**: any machine/program that requests information. **Browser**: the software users run (Chrome, Firefox, Safari, Edge). **Web server**: software that listens for requests and serves pages (Apache, Nginx, Node.js)."],
+[1,"URI vs URL vs URN","**URI** = umbrella term for any identifier. **URL** = a URI that also says **how/where to fetch** it ({{https://example.com/page.html}}). **URN** = identifies by **name only** ({{urn:isbn:0451450523}})."],
+[1,"Name the parts of: https://www.example.com:443/courses/lab1.html?week=1#notes","scheme {{https}} · host {{www.example.com}} · port {{443}} · path {{/courses/lab1.html}} · query {{?week=1}} · fragment {{#notes}}"],
+[1,"In a URL, what are the query and the fragment?","**Query** (after {{?}}): extra parameters, e.g. {{?week=1}}. **Fragment** (after {{#}}): a spot inside the page, e.g. {{#notes}}."],
+[1,"The 5 steps from typing a URL to seeing the page","1 You type the URL · 2 Browser asks **DNS** for the IP · 3 Browser connects and sends an **HTTP request** · 4 Server processes it and sends an **HTTP response** (e.g. 200 OK + HTML) · 5 Browser renders the page"],
+[1,"What's inside an HTTP request? What does a response start with?","Request: a **method** (GET), a **path**, the version, **headers** (Host, User-Agent, Accept) and sometimes a **body**.\nResponse: starts with a **status line**, e.g. {{HTTP/1.1 200 OK}}, then headers (Content-Type), then the body (HTML)."],
+[1,"Status codes 200, 404, 500, 401/403","**200** OK, content returned · **404** Not Found · **500** server error · **401/403** not authorized / forbidden"],
+[1,"Website vs web application","**Website**: static or lightly dynamic content, mostly front-end (blogs, news, company pages).\n**Web application**: interactive, data-driven, needs front-end + back-end + database (Gmail, online banking, e-commerce)."],
+[1,"The course stack: front-end, back-end, database","Front-end (in the browser): **HTML, CSS, JavaScript** · Back-end (server): **Node.js + Express** · Database: **MongoDB**"],
+[1,"What do {{<!DOCTYPE html>}} and {{lang=\"en\"}} do?","DOCTYPE: use modern **HTML5** rules. {{lang=\"en\"}}: declares the page language for accessibility tools (screen readers)."],
+[1,"{{<head>}} vs {{<body>}}","Everything **visible** lives in {{<body>}}. {{<head>}} describes the page (title, meta charset) and is **never rendered** directly."],
+[1,"Opening index.html as file:// vs through Live Server (http://)?","file://: the browser just reads a file; **no server, no HTTP**. Live Server: served over **http://** by a local server, so the real request/response happens (visible in DevTools → Network as a request with **status 200**), and it auto-reloads on save."],
+[1,"Course grading breakdown","Attendance 10 · Weekly Sheets 5 · Quizzes 10 · **Midterm 20** · Capstone Project 15 · **Final Exam 40** (total 100)"],
+[1,"Two Week 1 traps","\"Internet\" is **not** \"Web\". HTML is **not executed** like a programming language: it's markup the browser interprets."],
+[1,"One server, many clients?","Yes: a **client** requests, a **server** listens, processes and responds, and one server can answer **thousands** of clients at once."],
+
+/* ---------------- Week 2 ---------------- */
+[2,"What does HTML stand for, and what kind of language is it?","**HyperText Markup Language**. A **markup** language that describes the **structure and meaning** of content, not its appearance. Not a programming language: no variables, loops or logic."],
+[2,"The browser's rendering pipeline, in order","**Parse** HTML top to bottom → build the **DOM** tree → combine with **CSS** to compute **layout** → **paint** pixels"],
+[2,"Anatomy of an element: {{<a href=\"about.html\">About us</a>}}","Opening tag {{<a ...>}} · attribute **name** {{href}} = attribute **value** {{\"about.html\"}} · content {{About us}} · closing tag {{</a>}}. Attributes go in the **opening** tag as {{name=\"value\"}}."],
+[2,"What is a void element? Give 5.","An element that never wraps content and has **no closing tag**: {{<br>}} {{<hr>}} {{<img>}} {{<meta>}} {{<input>}}"],
+[2,"Are tag names case-sensitive?","No, but write them in **lowercase** by convention."],
+[2,"What are semantic elements? Name 5 and 3 benefits.","Tags that describe a section's **role**: {{<header>}} {{<nav>}} {{<main>}} {{<article>}} {{<footer>}} (also {{<section>}}, {{<aside>}}).\nBenefits: **accessibility** (screen readers jump to nav/main), **SEO**, **readability**. HTML**5** introduced them."],
+[2,"What is \"div soup\", and the rule of thumb?","A page built from meaningless {{<div>}}s ({{<div class=\"nav\">}}...). Rule: reach for a **semantic element first**; use {{<div>}} only when nothing more specific fits."],
+[2,"Heading rules (h1–h6)","**Exactly one {{<h1>}}** per page (the main topic). Choose levels by their place in the **outline, never by font size** (that's CSS). **Don't skip** levels (h1 → h4)."],
+[2,"{{<p>}} vs {{<br>}} vs {{<hr>}}","{{<p>}} paragraph (browser adds spacing) · {{<br>}} line break **inside** the same paragraph (use sparingly) · {{<hr>}} thematic break: a **topic shift**"],
+[2,"You type 5 spaces and 3 line breaks between words in HTML. What shows?","**One space.** HTML collapses extra whitespace; spacing comes from tags and CSS."],
+[2,"{{<strong>}}, {{<em>}}, {{<mark>}}, {{<sub>}}, {{<sup>}}","strong = **strong importance** (bold) · em = **stressed emphasis** (italic) · mark = highlight · sub/sup = subscript/superscript (H{{<sub>}}2{{</sub>}}O)"],
+[2,"Block-level vs inline: definitions and examples","**Block**: starts on a new line, full width: {{p}} {{h1–h6}} {{div}} {{ul}} {{section}}\n**Inline**: flows within text, only as wide as its content: {{strong}} {{em}} {{a}} {{span}} {{img}}"],
+[2,"Entities for: < > & non-breaking space ©","{{&lt;}} {{&gt;}} {{&amp;}} {{&nbsp;}} {{&copy;}}"],
+[2,"{{<ul>}} vs {{<ol>}}? What's the item element?","{{<ul>}} bullets: **order doesn't matter**. {{<ol>}} numbers: **order matters** (steps, rankings). Both use {{<li>}}. ({{<dt>}} belongs to a description list {{<dl>}}.)"],
+[2,"First marker of {{<ol start=\"3\" type=\"A\">}}?","**C.** start=\"3\" begins at the 3rd item, type=\"A\" uses capital letters. type can be 1, A, a, I, i."],
+[2,"Where does a nested list go?","**Inside an {{<li>}}**, not directly inside the outer {{<ul>}}. Indentation is for humans only. Keep nesting to 2–3 levels."],
+[2,"What can an {{<a href>}} point to?","Another page, a section of the same page ({{href=\"#contact\"}} → element with {{id=\"contact\"}}), an email ({{mailto:}}) or a phone number. A link can also wrap an image or block content."],
+[2,"Relative vs absolute URL: which for your own site, and why?","**Relative** ({{about.html}}, {{../images/logo.png}}): path from the current file, **keeps working if you move the site or change the domain** → use inside your site. **Absolute** ({{https://...}}): full address, works from anywhere → use for external sites. {{mailto:}} is **not** relative."],
+[2,"What goes with {{target=\"_blank\"}}? What does {{title}} do?","{{target=\"_blank\"}} opens a new tab (use sparingly) and should come with {{rel=\"noopener noreferrer\"}} for security. {{title}} adds a hover **tooltip**."],
+[2,"Which two attributes does {{<img>}} need? Why width/height?","{{src}} (path/URL) and {{alt}} (alternative text). {{width}}/{{height}} let the browser **reserve space** and prevent **layout shift**; real sizing is done in CSS."],
+[2,"What makes good alt text? What about decorative images?","Describe **content and purpose** in context, about **125 characters** or fewer. Never just \"image\", the filename, or keyword stuffing. Purely decorative: {{alt=\"\"}} (present but empty)."],
+[2,"Why is alt=\"image\" on every image a problem?","A screen reader says \"image, image, image\": a blind user can't tell images apart and loses the information. If an image fails, sighted users also see only \"image\"."],
+[2,"JPEG vs PNG vs SVG vs WebP","**JPEG**: photos (lossy, small) · **PNG**: transparency (lossless, larger) · **SVG**: logos/icons (vector, scales with no quality loss) · **WebP**: modern, often smaller than both"],
+[2,"HTML's advantages and limits","Advantages: universal support, simple syntax, great for accessibility/SEO when semantic, the foundation for CSS and JS.\nLimits: **unstyled** (no colours, fonts, layout → CSS) and **static** (can't react to clicks or validate input → JavaScript)."],
+[2,"What does {{<meta>}} hold? Three examples.","Page metadata: {{charset}} (encoding, UTF-8), {{description}} (search summary), {{viewport}} (mobile scaling)."],
+[2,"id vs class (Lab 1)","{{id}}: **one unique** element per page. {{class}}: a **group** of elements; reusable; an element can have several."],
+[2,"How do you write an HTML comment?","{{<!-- comment -->}}: the browser ignores it."],
+
+/* ---------------- Week 3 ---------------- */
+[3,"The rule of nesting","Close tags in the **reverse order** you opened them. {{<p><strong>Hi</strong></p>}} is valid; {{<p><strong>Hi</p></strong>}} is **invalid** (crossed). Browsers silently \"fix\" it, which **hides bugs**."],
+[3,"Which is invalid: {{<span><p>text</p></span>}} or {{<p><span>text</span></p>}}?","{{<span><p>…</p></span>}}: a **block** element can't go inside an **inline** element. Inline inside block is fine."],
+[3,"{{<div>}} vs {{<span>}}","{{<div>}}: generic **block** container, groups sections (card, sidebar), causes line breaks. {{<span>}}: generic **inline** container, a few words inside a block, never breaks the line. Neither has meaning or visual effect of its own; power comes from CSS/JS."],
+[3,"To group a heading + paragraph for styling, use div or span?","**{{<div>}}** (or {{<section>}}/{{<article>}} if one fits). Never {{<span>}}: it's inline and can't contain block elements."],
+[3,"When should you use a table? What's the test?","Only for **genuinely tabular data** (schedule, price list, grades), **never for page layout** (use Flexbox/Grid). Test: does it still make sense read **row by row** by a screen reader?"],
+[3,"{{table}}, {{tr}}, {{td}}, {{th}}","table = container · tr = row · td = data cell · th = **header cell** (bold and centred by default, semantically a header)"],
+[3,"{{<thead>}}, {{<tbody>}}, {{<tfoot>}}, {{<caption>}}","Group header rows / main rows / footer (summary) rows: look the same, but give clarity and easier styling. {{<caption>}} = the table's **title**, read **first** by screen readers."],
+[3,"What does {{scope}} do on a {{<th>}}?","{{scope=\"col\"}}: header for all cells **below** it. {{scope=\"row\"}}: header for the rest of its **row**. Without it, screen readers read values with no context."],
+[3,"colspan vs rowspan","{{colspan=\"n\"}}: cell spans **n columns** (across). {{rowspan=\"n\"}}: cell spans **n rows** (down)."],
+[3,"Table counting rule","Every row must add up to the **same number of columns**. The row after a {{rowspan=\"2\"}} cell has **one fewer** cell; a {{colspan=\"2\"}} cell counts as two."],
+[3,"What do {{action}} and {{method}} on a {{<form>}} mean?","{{action}} = the **URL** the data is sent to. {{method}} = the **HTTP method**, GET or POST. In the labs {{action=\"#\"}} just reloads the page."],
+[3,"Name 7 input types and their use","text (one line) · email (checks @) · password (masked) · number (spinner, min/max) · checkbox (independent yes/no) · radio (one from a group) · date (date picker). Also file."],
+[3,"{{name}} vs {{id}} on an input","**name** = the **key** the value is sent to the server under (no name → **not sent**). **id** = identifies the element; links it to its {{<label for>}} (and CSS/JS)."],
+[3,"How is a label linked to its input?","{{<label for=\"email\">}} matches {{<input id=\"email\">}}. Clicking the label focuses (or toggles) the input."],
+[3,"Why isn't a placeholder a label?","It **disappears while typing** and many assistive technologies **ignore** it. Every input needs a real {{<label>}}."],
+[3,"Checkbox vs radio. How do radios become one group?","Checkboxes: **independent**, any number. Radios: pick **exactly one**; radios with the **same name** are mutually exclusive."],
+[3,"What's needed for {{<input type=\"file\">}} to work?","The form must set {{enctype=\"multipart/form-data\"}}, or the file contents aren't sent. {{accept=\".pdf,.docx\"}} limits the offered types."],
+[3,"{{<textarea>}} rows/cols, and {{<select>}}/{{<option>}}","rows/cols only **suggest an initial size**; they don't limit typing. Every {{<option>}} lives inside {{<select>}}; its {{value}} is what's sent."],
+[3,"Built-in validation attributes (no JavaScript)","{{required}} (blocks submit until filled) · {{pattern=\"regex\"}} (format) · {{minlength}}/{{maxlength}} (text length) · {{min}}/{{max}} (number range)"],
+[3,"What does {{pattern=\"[0-9]{10}\"}} mean, and why add {{title}}?","Exactly **10 digits**. {{title=\"Enter 10 digits\"}} explains the format when validation fails; the default message is vague."],
+[3,"{{<fieldset>}} and {{<legend>}}","fieldset **groups** related controls; legend is the group's caption, **read before** the group (e.g. \"Contact Method\" before Email/Phone radios)."],
+[3,"What happens when a form is submitted?","The browser gathers every **named** field and sends name=value pairs to the {{action}} URL using the {{method}}."],
+[3,"GET vs POST","**GET**: data in the **URL** as a query string, visible in address bar and history: non-sensitive, read-only (search).\n**POST**: data in the **request body**: sensitive or data-changing (login, contact form)."],
+[3,"Which method for a login form, and why?","**POST**: the password goes in the request body, not the URL, address bar or history."],
+[3,"Week 3 traps","Tables for layout · placeholder instead of a label · forgotten {{name}} attributes · radios with different names"],
+
+/* ---------------- Week 4 ---------------- */
+[4,"What is CSS? What does \"cascading\" mean?","Cascading Style Sheets: controls **presentation**. **Declarative** (describe the look, not steps); neither markup nor programming. Cascading = the rules that decide **which style wins**."],
+[4,"Three ways to add CSS. Which is recommended?","**Inline** ({{style}} attribute): avoid · **Internal** ({{<style>}} in head): single page · **External** (.css file via {{<link rel=\"stylesheet\" href=\"styles.css\">}}): **recommended**, reusable, cacheable"],
+[4,"CSS rule syntax and comment syntax","{{selector { property: value; }}} · comments: {{/* ... */}}"],
+[4,"Element, class, ID selectors","{{p}} every p · {{.highlight}} every element with class=\"highlight\" (**use most**, reusable) · {{#site-header}} the one element with that id (unique)"],
+[4,"Grouping vs descendant selector","Grouping (comma): {{h1, h2, h3 { }}} same rule for several. Descendant (space): {{nav a}} = every {{a}} anywhere inside {{nav}}."],
+[4,"Pseudo-classes :hover, :focus, :active, :visited, :first-child","hover = pointer over · focus = selected/keyboard · active = while pressed · visited = visited links · first-child = first child of its parent"],
+[4,"How is specificity scored? Who wins?","Score **(ID, class/attribute/pseudo-class, element)**, compare left to right, highest wins. An **ID beats any number of classes**; inline beats all; on an exact **tie, the later rule** wins."],
+[4,"Specificity of: {{p}}, {{.intro}}, {{#main}}, {{p#main.intro}}, {{nav a}}","0-0-1 · 0-1-0 · 1-0-0 · 1-1-1 · 0-0-2"],
+[4,"{{p{color:black}}} and {{.intro{color:navy}}} on {{<p class=\"intro\">}}?","**Navy**: .intro (0-1-0) beats p (0-0-1), regardless of order."],
+[4,"Why avoid {{!important}} and overusing IDs?","They score so high that later overrides become painful. Prefer **classes**."],
+[4,"Box model layers, inside out","**Content → Padding** (inside the border) **→ Border** (the edge) **→ Margin** (outside, separates neighbours)"],
+[4,"{{margin: 24px 0}} and {{padding: 10px 20px 30px 40px}}","margin: 24px top & bottom, 0 left & right. padding (4 values, clockwise): top 10, right 20, bottom 30, left 40. One value = all four sides."],
+[4,"What is margin collapse?","Vertical margins of adjacent block elements can **collapse**: the **larger** one is used instead of adding them."],
+[4,"{{width:300px; padding:20px; border:5px solid}} with default box-sizing: real width?","**350px** (300 + 2×20 + 2×5). Default content-box adds padding and border on top."],
+[4,"What does {{box-sizing: border-box}} do? Where do you put it?","width/height **include** padding and border, so the element is the size you set. Put it **first** in every stylesheet: {{*, *::before, *::after { box-sizing: border-box; }}}"],
+[4,"display: block vs inline vs inline-block (and none)","block: new line, full width · inline: flows in text, **ignores width/height** · inline-block: flows inline but **respects** width/height · none: removed from the page ({{visibility: hidden}} hides but keeps the space)"],
+[4,"font-family, font-size units, line-height","font-family: a list ending in a **generic family** ({{\"Segoe UI\", Arial, sans-serif}}) · px is absolute, rem/em relative · {{line-height: 1.6}} has a big effect on readability"],
+[4,"Four colour formats","Named {{crimson}} · Hex {{#C00000}} (most common) · {{rgb(192, 0, 0)}} · {{rgba(192, 0, 0, 0.5)}} (alpha 0–1 = transparency)"],
+[4,"Fade only a background, keeping text readable?","Use {{rgba()}} on {{background-color}}. {{opacity}} fades the **whole element including text** and children."],
+[4,"What does background-color fill?","Content + **padding** (not the margin)."],
+[4,"What does {{display: flex}} do?","Makes the element a **flex container**; its **direct children** become flex items, laid out in a **row** by default."],
+[4,"Main axis vs cross axis","Main = direction of layout (horizontal with {{flex-direction: row}}, the default). Cross = perpendicular. {{flex-direction: column}} **swaps** them."],
+[4,"justify-content vs align-items","{{justify-content}} aligns on the **main** axis · {{align-items}} on the **cross** axis (needs a container height to show)."],
+[4,"flex-wrap and gap","{{flex-wrap: wrap}} lets items flow onto new lines. {{gap}} spaces items without margin headaches."],
+[4,"The 3 standard Flexbox patterns","Navbar: {{display:flex; justify-content: space-between}} · Wrapping cards: {{display:flex; flex-wrap: wrap; gap: 16px}} · Centre both ways: {{display:flex; justify-content:center; align-items:center}}"],
+[4,"Grid: what do {{fr}}, {{repeat(3, 1fr)}} and {{200px 1fr}} mean?","{{fr}} = a share of the **remaining** space. {{repeat(3, 1fr)}} = {{1fr 1fr 1fr}}, three equal columns. {{200px 1fr}} = fixed sidebar + flexible main. {{gap}} spaces rows and columns."],
+[4,"Flexbox vs Grid","Flexbox = **1D** (one row or column: nav bars, button groups, card rows). Grid = **2D** (rows and columns: page layouts, dashboards, galleries). Pros use both."],
+[4,"What is mobile-first?","Base styles for **small screens**, then add complexity for larger screens with **{{min-width}}** media queries."],
+[4,"What happens without the viewport meta tag?","Phones render at a fake desktop width (~980px) and zoom out: tiny text, and media queries don't work as intended. Add {{<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">}} to every head."],
+[4,"Media query for \"at least 900px wide\"?","{{@media (min-width: 900px) { ... }}} (max-width means \"at most\")."],
+[4,"Responsive image rule","{{img { max-width: 100%; height: auto; }}}: no overflow on small screens, aspect ratio kept."],
+[4,"Centre a fixed-width box horizontally (Lab 3)","{{width: 300px; margin: 0 auto;}}: auto splits the free space equally on both sides."],
+[4,"Week 4 traps","Overusing IDs · mixing padding and margin · fixed pixel widths · testing only one screen size · opacity to fade only a background. Debug with DevTools computed styles and the box model."],
+
+/* ---------------- Week 5 ---------------- */
+[5,"What is JavaScript? Is it related to Java?","A scripting language adding **interactivity and logic**: the third pillar (HTML structure, CSS presentation, JS behaviour). **Unrelated to Java.** **Interpreted**: the browser runs it directly, no compile step."],
+[5,"Three places for JavaScript. Which is recommended?","Inline ({{onclick=\"...\"}}): avoid · Internal ({{<script>}} block): small snippets · External ({{<script src=\"app.js\"><\/script>}}): **recommended**. An external .js file must not contain {{<script>}} tags."],
+[5,"Why put the script just before {{</body>}} or use {{defer}}?","So the **HTML is loaded first**; otherwise {{querySelector}} may return {{null}} because the element doesn't exist yet."],
+[5,"let vs const vs var","{{let}} can be reassigned · {{const}} cannot; **use it by default** · {{var}} old, confusing (function) scoping: avoid. Names are case-sensitive, camelCase ({{firstName}})."],
+[5,"Five primitive types from the lecture","String ({{\"hi\"}}, {{'hi'}}, backticks) · Number (integers and decimals share one type) · Boolean (true/false) · {{undefined}} (declared, not assigned) · {{null}} (intentionally empty)"],
+[5,"undefined vs null","{{let x;}} → x is **undefined** (declared, never assigned). {{let y = null;}} → **intentionally** no value."],
+[5,"Template literals","Backtick strings with {{${...}}}: {{`Hi ${name}, you are ${age}`}}. Cleaner than + and allow multi-line strings. With normal quotes, {{${name}}} prints literally."],
+[5,"Arrays vs objects (and JSON)","Arrays are **ordered**, indexed from **0** ({{skills[0]}}). Objects have **named properties** ({{student.name}}). **JSON is text**; a JS object is a live value."],
+[5,"{{\"5\" == 5}} and {{\"5\" === 5}}?","{{==}} (loose) converts types → **true**. {{===}} (strict) compares value AND type → **false**. Always use {{===}} and {{!==}}."],
+[5,"&&, ||, !","{{&&}} AND: true only if both are true · {{||}} OR: true if at least one is true · {{!}} NOT: flips"],
+[5,"How does if / else if / else pick a branch?","Conditions are checked top to bottom; the **first true** one runs and the rest are skipped. Always use curly braces."],
+[5,"Testing a grade function (A ≥ 90, B ≥ 80): which values?","The **boundary**: **90** must give A, **89** must give B. Writing {{> 90}} instead of {{>= 90}} would push 90 down to B."],
+[5,"What happens if a switch case has no break?","Execution **falls through** into the next case(s) until a break. Not an error. {{default}} runs when no case matches."],
+[5,"switch or if/else?","switch: one variable vs **many specific values** (a day name). if/else: **general conditions** (grade >= 90)."],
+[5,"The three parts of a for loop","{{for (init; condition; update)}}: init runs **once**; condition checked **before** each iteration; update runs **after** each iteration."],
+[5,"Off-by-one error and infinite loop","Off-by-one: one iteration too many/few ({{< 5}} vs {{<= 5}}): trace the first and last iteration. Infinite loop: the condition variable is **never updated** toward false (forgot {{count++}})."],
+[5,"while vs do...while (Lab 4)","while checks first: if false at the start, the body **never runs**. do...while runs the body **once** first, then checks."],
+[5,"Parameter vs argument","Parameter = the placeholder name in the definition ({{function greet(name)}}). Argument = the actual value passed in ({{greet(\"Ada\")}})."],
+[5,"Function declaration vs expression vs arrow","Declaration {{function f(){}}} is **hoisted** (callable earlier in the file). Expression {{const f = function(){}}} and arrow {{const f = () => {}}} are **not** hoisted."],
+[5,"What is an implicit return?","A single-expression arrow function returns its value without braces or {{return}}: {{const square = (n) => n * n;}} → square(5) is 25."],
+[5,"return vs console.log inside a function","{{return}} sends a value **back to the caller**. {{console.log}} only **displays** it. A function without return gives back **undefined** (not 0)."],
+[5,"Block scope vs global scope","{{let}}/{{const}} inside a function or {{{ }}} block are visible **only there** (ReferenceError outside). Top-level variables are **global**. Keep variables as local as possible."],
+[5,"var vs let in a loop (Lab 4): {{for (var i=0;i<5;i++){}}} then print i?","With {{var}}: prints **5** (var is function-scoped, so i survives the loop). With {{let}}: **ReferenceError: i is not defined** (block-scoped)."],
+[5,"Redeclaring: {{var x=1; var x;}} vs {{let x=1; let x=2;}} (same scope)","var: allowed, **keeps its value** (1). let: **SyntaxError**, already declared."],
+[5,"const object: {{obj.salary = '1500$'}} vs {{obj = otherObj}}","Changing a property is **allowed**. Reassigning the const is a **TypeError** (Assignment to constant variable)."],
+[5,"{{y = 5; x = y++}} vs {{y = 5; x = ++y}} (Lab 4)","{{x = y++}}: x = **5**, y = 6 (old value, then increment). {{x = ++y}}: x = **6**, y = 6 (increment first)."],
+[5,"{{typeof}} of 5, \"5\", true, [1,2], undefined variable (Lab 4)","number · string · boolean · **object** (arrays are objects) · undefined"],
+[5,"What is the DOM?","The in-memory **tree** the browser builds from the HTML. JS can read and modify it **live**, and the page re-renders instantly."],
+[5,"getElementById vs querySelector vs querySelectorAll","getElementById(\"id\"): the **one** element with that id · querySelector(\"css\"): the **first** match of any CSS selector · querySelectorAll(\"css\"): **all** matches as a list you can loop over"],
+[5,"textContent vs innerHTML","**textContent**: plain text, never parsed as HTML, **safe**: the default, especially with user input. **innerHTML**: parses HTML; with untrusted input it allows **script injection (XSS)**; only for markup you control."],
+[5,"element.style vs classList","{{el.style.display = \"block\"}}: one inline style, quick changes. {{el.classList.add/remove/toggle(\"error\")}}: **preferred**, styling stays in CSS, behaviour in JS."],
+[5,"{{classList.toggle(\"invalid\", false)}}?","With a 2nd argument, toggle **forces** the state: false → **removes** (or leaves off), true → adds."],
+[5,"addEventListener, and common event types","{{el.addEventListener(\"click\", function () {...})}} attaches a handler. Types: click, submit, **input** (every keystroke), change (after the value changes and focus leaves), keydown, mouseover. Prefer it over inline onclick."],
+[5,"event.target and event.preventDefault()","target = the **exact element** the event happened on. preventDefault() stops the default behaviour: for a form submit, the **page reload**, so your validation runs first. (stopPropagation only stops bubbling.)"],
+[5,"Why re-validate inside the submit handler if you already validate on input?","A user can submit **without ever triggering the input event** (paste then submit instantly). Submit-time validation is the final gate."],
+[5,"Output methods in JS (Lab 4)","{{innerHTML}}/{{innerText}} (into an element) · {{document.write()}} (into the page) · {{window.alert()}} (alert box) · {{console.log()}} (console)"],
+[5,"AJAX, readyState and status (Lab 4)","AJAX = **Asynchronous JavaScript And XML**: not a language; XMLHttpRequest + JS/DOM, data without reloading. {{readyState}} 4 = request finished, response ready; {{status}} 200 = OK."],
+[5,"Week 5 traps","console.log instead of return · {{==}} instead of {{===}} · forgetting {{preventDefault()}} · innerHTML with user input · missing break · infinite while loop"]
+];
+
+/* Quiz: [week, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+[1,"Which is a service that runs ON TOP of the Internet?",["The World Wide Web","TCP/IP","IP addressing","Ethernet cabling"],"The Web (HTTP) is a service; TCP/IP, IP and Ethernet are the network infrastructure."],
+[1,"In which layer does DNS live?",["Application","Transport","Internet","Network Access"],"DNS, HTTP, SMTP and FTP are Application-layer services."],
+[1,"Which protocol reassembles packets in the correct order?",["TCP","IP","DNS","HTTP"],"TCP gives reliable, ordered delivery. IP addresses and routes packets."],
+[1,"In https://shop.com:443/cart.html?item=7#pay, what is item=7?",["The query","The fragment","The path","The port"],"? starts the query. #pay is the fragment, /cart.html the path, 443 the port."],
+[1,"Which is a URN, not a URL?",["urn:isbn:0451450523","https://example.com/page.html","ftp://files.example.com","http://localhost:5500"],"A URN names a resource but doesn't say how or where to fetch it."],
+[1,"What is step 2 after you type a URL?",["The browser asks DNS to translate the domain into an IP","The server sends 200 OK","The browser paints the page","The server queries the database"],"Type URL → DNS lookup → HTTP request → server response → render."],
+[1,"An HTTP response begins with HTTP/1.1 200 OK. What does 200 mean?",["The request succeeded and content is returned","Page not found","Server error","Not authorized"],"404 = not found, 500 = server error, 401/403 = not authorized."],
+[1,"Gmail and online banking are examples of:",["Web applications","Static websites","Protocols","Web servers"],"Interactive, data-driven, needing front-end + back-end + database."],
+[1,"Which element holds the page title and character encoding?",["<head>","<body>","<html>","<meta-data>"],"<head> describes the page and is never rendered; <meta-data> doesn't exist."],
+[1,"Why can a browser from one company talk to a server from another?",["They follow the same shared protocols at each layer","They use the same operating system","Browsers compile HTML into server code","The Web owns the Internet"],"Shared protocols (HTTP over TCP/IP) give interoperability."],
+[1,"How much is the midterm worth in CSC3101?",["20","40","15","10"],"Attendance 10, Sheets 5, Quizzes 10, Midterm 20, Capstone 15, Final 40."],
+
+[2,"Which statement about HTML is correct?",["It describes structure and meaning, not appearance","It's a programming language with loops","It controls colours and fonts","It must be compiled before running"],"HTML is markup; CSS handles appearance."],
+[2,"Correct rendering pipeline order:",["Parse HTML → build DOM → layout with CSS → paint","Paint → parse → DOM → layout","CSS → DOM → parse → paint","JavaScript → paint → parse"],"The DOM is built from HTML first, then CSS is applied for layout, then pixels are painted."],
+[2,"Which is a void element?",["<img>","<p>","<a>","<li>"],"Void elements (br, hr, img, meta, input) have no closing tag."],
+[2,"You want text to look bigger. Your teammate uses <h4> instead of <p>. What's wrong?",["Heading levels follow the outline, not size; size is CSS's job","Nothing, that's what headings are for","h4 is deprecated","You must use <h1> for big text"],"Choose heading levels for hierarchy, never for font size."],
+[2,"Which semantic element wraps a page's primary group of navigation links?",["<nav>","<menu>","<links>","<aside>"],"<links> doesn't exist; <aside> is side content."],
+[2,"Which HTML version introduced <header>, <nav> and <article>?",["HTML5","HTML 4.01","XHTML","HTML 2.0"],"Semantic structural elements came with HTML5."],
+[2,"Which is inline by default?",["<span>","<div>","<section>","<ul>"],"span, a, strong, em and img flow within the text."],
+[2,"How do you display a literal < in text?",["&lt;","&gt;","&amp;","&copy;"],"&gt; is >, &amp; is &, &copy; is ©."],
+[2,"Installation steps that must be followed in order belong in:",["<ol>","<ul>","<dl>","<nav>"],"Sequence matters → ordered list."],
+[2,"What is the first marker of <ol start=\"2\" type=\"a\">?",["b.","2.","B.","ii."],"Start at the 2nd item; type \"a\" uses lowercase letters → b."],
+[2,"Which is a RELATIVE URL?",["../images/logo.png","https://example.com/logo.png","mailto:me@example.com","ftp://files.example.com"],"A relative URL is a path from the current file; the others have a scheme."],
+[2,"Best alt text for a photo of your team at a hackathon:",["alt=\"Our team at the 2025 hackathon\"","alt=\"image\"","alt=\"team.jpg\"","alt=\"team team hackathon best team coding\""],"Describe content and purpose; no filenames, \"image\" or keyword stuffing."],
+[2,"A purely decorative divider image should have:",["alt=\"\"","no alt attribute at all","alt=\"decoration\"","alt=\"image\""],"An empty but present alt tells screen readers to skip it."],
+[2,"Which format scales to any size without losing quality?",["SVG","JPEG","PNG","WebP"],"SVG is vector; JPEG/PNG/WebP are raster."],
+[2,"Why give an <img> width and height attributes?",["The browser reserves space and avoids layout shift","They're required for the image to load","They replace alt text","They make the image responsive"],"Real sizing is done in CSS; the attributes reserve space."],
+[2,"What should always accompany target=\"_blank\"?",["rel=\"noopener noreferrer\"","title=\"new tab\"","href=\"#\"","download"],"It's recommended for security and performance."],
+
+[3,"Which is invalid HTML?",["<p><strong>Hi</p></strong>","<p><strong>Hi</strong></p>","<div><p>Hi</p></div>","<ul><li>Hi</li></ul>"],"Tags must close in reverse order; crossed tags are invalid."],
+[3,"Which is invalid by the rules of nesting?",["<span><div>Hi</div></span>","<div><span>Hi</span></div>","<p><em>Hi</em></p>","<li><a href=\"#\">Hi</a></li>"],"A block element can't go inside an inline element."],
+[3,"Generic container for one value inside a sentence, e.g. a balance JS will update:",["<span>","<div>","<section>","<td>"],"span is the generic inline container."],
+[3,"Which is a good use of a table?",["A weekly exam timetable","Placing a sidebar next to content","Building a navigation menu","Wrapping the whole page"],"Tables are only for genuinely tabular data; layout uses Flexbox/Grid."],
+[3,"Which element gives a table a title that screen readers announce first?",["<caption>","<thead>","<legend>","<th>"],"<legend> titles a <fieldset>, not a table."],
+[3,"<th scope=\"row\">Monday</th> means:",["This header labels the rest of its row","This header labels the cells below it","The cell spans two rows","The row is hidden"],"scope=\"col\" labels cells below; scope=\"row\" labels its row."],
+[3,"A 3-column table. Row 2 has <td rowspan=\"2\">Mon</td> plus 2 cells. How many <td> does row 3 need?",["2","3","1","4"],"Mon already fills column 1 of row 3, so row 3 has one fewer cell."],
+[3,"What does colspan=\"3\" do?",["The cell spans 3 columns","The cell spans 3 rows","The table gets 3 columns","Three cells merge vertically"],"colspan goes across; rowspan goes down."],
+[3,"Which attribute decides the key a field's value is sent under?",["name","id","for","placeholder"],"No name → the field isn't sent. id links to a label."],
+[3,"How is <label> correctly associated with <input id=\"email\">?",["<label for=\"email\">","<label name=\"email\">","<label class=\"email\">","Placing them next to each other"],"for must match the input's id."],
+[3,"Three radio buttons let the user select all three at once. Why?",["They have different name attributes","They have different id attributes","They're missing labels","type=\"radio\" allows multiple"],"Radios with the same name are mutually exclusive."],
+[3,"A file upload sends only the file name. What's missing?",["enctype=\"multipart/form-data\" on the form","accept=\".pdf\"","method=\"GET\"","name on the label"],"Without that enctype the file contents aren't sent."],
+[3,"Which input type gives a numeric spinner?",["number","text","email","search"],"number gives a spinner and numeric validation (min/max)."],
+[3,"Which prevents submitting an empty field without JavaScript?",["required","placeholder","value","title"],"required blocks submission until filled."],
+[3,"Which method keeps data out of the URL and history?",["POST","GET","LINK","HEAD"],"POST sends data in the request body; GET appends a query string."],
+[3,"A search box that should produce a shareable results URL should use:",["GET","POST","PUT","No method"],"GET puts the query in the URL: fine for non-sensitive, read-only requests."],
+[3,"<textarea rows=\"4\"> means:",["The box starts 4 lines tall; typing isn't limited","Max 4 lines of text","Max 4 characters","4 textareas"],"rows/cols only suggest an initial size."],
+
+[4,"Recommended way to add CSS to a multi-page site:",["One external stylesheet linked from every page","Inline style on every element","A <style> block copied into every page","Writing styles in the console"],"External CSS is maintainable, reusable and cacheable."],
+[4,"Which selector has the highest specificity?",["#main","p.intro.big","nav ul li a","*"],"An ID (1-0-0) beats any number of classes and elements."],
+[4,"p { color: red } .note { color: blue } p.note { color: green }  on <p class=\"note\">. Colour?",["green","blue","red","black"],"p.note = 0-1-1 beats .note (0-1-0) and p (0-0-1)."],
+[4,".a { color: red } .a { color: blue }  on <p class=\"a\">. Colour?",["blue","red","purple","black"],"Exact tie → the later rule wins."],
+[4,"Box model layers from innermost to outermost:",["Content, Padding, Border, Margin","Content, Border, Padding, Margin","Margin, Border, Padding, Content","Padding, Content, Border, Margin"],"Padding is inside the border; margin outside."],
+[4,"width: 200px; padding: 10px; border: 2px solid; (no border-box). Rendered width?",["224px","200px","212px","220px"],"200 + 2×10 + 2×2 = 224."],
+[4,"Same box with box-sizing: border-box. Rendered width?",["200px","224px","212px","176px"],"border-box makes width include padding and border."],
+[4,"Fade only a header's background so its text stays readable:",["background-color: rgba(19, 35, 59, 0.5)","opacity: 0.5","visibility: hidden","filter: blur(5px)"],"opacity fades the whole element including text."],
+[4,"Which property aligns flex items along the MAIN axis?",["justify-content","align-items","flex-wrap","grid-template-columns"],"justify = main axis, align = cross axis."],
+[4,"With flex-direction: column, justify-content aligns items:",["Vertically","Horizontally","Not at all","Diagonally"],"column makes the main axis vertical."],
+[4,"Logo left, links right in a navbar:",["display: flex; justify-content: space-between","display: grid; fr: 2","float: center","text-align: justify"],"space-between pushes the first and last items to the edges."],
+[4,"Centre an item both horizontally and vertically in a container:",["display: flex; justify-content: center; align-items: center","text-align: center","margin: center","float: center"],"text-align only centres text horizontally; the others aren't valid."],
+[4,"grid-template-columns: 1fr 2fr gives:",["Two columns, the second twice as wide","Two equal columns","One column 2px wide","Three columns"],"fr divides the remaining space proportionally."],
+[4,"Flexbox vs Grid: which is 2-dimensional?",["Grid","Flexbox","Both","Neither"],"Flexbox is 1D (a row or column); Grid is 2D."],
+[4,"Mobile-first media queries usually use:",["min-width","max-width","orientation only","no media queries"],"Base styles for phones, then min-width adds layout for larger screens."],
+[4,"Which media query applies only when the viewport is AT LEAST 768px?",["@media (min-width: 768px)","@media (max-width: 768px)","@media (width: 768)","@media (screen: 768px)"],"min-width = at least; max-width = at most."],
+[4,"A responsive page looks like a tiny desktop site on a phone. Most likely missing:",["The viewport meta tag","box-sizing: border-box","A media query for print","The DOCTYPE"],"Without it, phones render at a fake desktop width and zoom out."],
+[4,"Which pseudo-class styles a link only while the mouse is over it?",[":hover",":focus",":active",":visited"],":focus = keyboard/selected, :active = while pressed, :visited = visited links."],
+
+[5,"const pi = 3.14; pi = 3; What happens?",["TypeError: Assignment to constant variable","pi becomes 3","pi stays 3.14 silently","SyntaxError on the first line"],"A const can't be reassigned."],
+[5,"console.log(\"5\" === 5) prints:",["false","true","\"5\"","undefined"],"=== compares type: string vs number."],
+[5,"console.log(\"5\" == 5) prints:",["true","false","NaN","error"],"== converts the string to a number first."],
+[5,"let age = 16, hasID = true; console.log(age >= 18 && hasID) prints:",["false","true","16","undefined"],"&& needs both sides true; age >= 18 is false."],
+[5,"let name = \"Ada\"; console.log('Hi ${name}') prints:",["Hi ${name}","Hi Ada","Hi undefined","an error"],"Template literals only work with backticks."],
+[5,"let grade = 90; if (grade > 90) A; else if (grade >= 80) B; else C. Result?",["B","A","C","nothing"],"90 is not > 90. That's why boundary tests use 90 and 89, and the rule should be >= 90."],
+[5,"let day = \"Mon\"; switch (day) { case \"Mon\": log(\"Lecture\"); case \"Wed\": log(\"Lab\"); break; default: log(\"None\"); } prints:",["Lecture, then Lab","Lecture","Lab","Lecture, Lab, None"],"No break after Mon → falls through into Wed, which has a break."],
+[5,"How many times does for (let i = 1; i < 5; i++) run?",["4","5","6","infinite"],"i = 1, 2, 3, 4. With <= 5 it would be 5."],
+[5,"let count = 0; while (count < 3) { console.log(count); } What happens?",["Infinite loop: count never changes","Prints 0 1 2","Prints nothing","Error"],"Something inside must move the condition toward false (count++)."],
+[5,"var i = 10; do { console.log(i); i++; } while (i < 5); prints:",["10, once","nothing","10 forever","5"],"do...while runs the body once before checking."],
+[5,"function add(a, b) { console.log(a + b); } let r = add(3, 4); What is r?",["undefined","7","\"3 + 4\"","an error"],"No return → the call evaluates to undefined. 7 was only displayed."],
+[5,"const square = (n) => n * n; console.log(square(4)) prints:",["16","undefined","8","n * n"],"Single-expression arrow functions return implicitly."],
+[5,"In function greet(name) {...}; greet(\"Sam\");  \"Sam\" is the:",["argument","parameter","return value","scope"],"name is the parameter; \"Sam\" is the argument."],
+[5,"sayHi(); const sayHi = () => console.log(\"hi\"); What happens?",["ReferenceError: can't access before initialization","Prints hi","Prints undefined","Nothing"],"Arrow functions / expressions are not hoisted; declarations are."],
+[5,"function f() { let total = 10; } f(); console.log(total); prints:",["ReferenceError: total is not defined","10","undefined","null"],"let inside a function is block-scoped."],
+[5,"for (var i = 0; i < 3; i++) {} console.log(i); prints:",["3","2","ReferenceError","undefined"],"var is function-scoped, so i survives the loop with the value that ended it."],
+[5,"let y = 5; let x = y++; Values of x and y?",["x = 5, y = 6","x = 6, y = 6","x = 5, y = 5","x = 6, y = 5"],"Postfix gives the old value, then increments."],
+[5,"console.log(typeof [1, 2, 3]) prints:",["object","array","list","undefined"],"Arrays are a type of object."],
+[5,"const obj = {a: 1}; Which line throws an error?",["obj = {a: 2};","obj.a = 2;","obj.b = 3;","console.log(obj.a);"],"Changing properties is allowed; reassigning a const is not."],
+[5,"Which returns ALL elements with class \"card\"?",["document.querySelectorAll(\".card\")","document.querySelector(\".card\")","document.getElementById(\"card\")","document.createElement(\"card\")"],"querySelector returns only the first match."],
+[5,"Safest way to show a name the user typed inside <p id=\"hi\">:",["hi.textContent = name","hi.innerHTML = name","hi.outerHTML = name","document.write(name)"],"textContent never parses HTML, so it can't inject scripts."],
+[5,"Preferred way to show an error style on an input:",["input.classList.add(\"error\")","input.style.border = \"red\" for each property","input.innerHTML = \"error\"","input.id = \"error\""],"classList keeps styling in CSS and behaviour in JS."],
+[5,"What does element.classList.toggle(\"invalid\", true) do?",["Adds the class invalid","Removes it","Flips it","Throws an error"],"A second argument forces the state: true adds, false removes."],
+[5,"Which event fires on every keystroke in a text field?",["input","change","submit","click"],"change fires after the value changes and the field loses focus."],
+[5,"What must the first line of a form's submit handler usually be?",["event.preventDefault()","event.stopPropagation()","form.reset()","return false"],"It stops the page reload so your validation runs first."],
+[5,"In a click handler shared by 10 buttons, which gives the clicked button?",["event.target","this.name","document.querySelector(\"button\")","event.preventDefault()"],"event.target is the exact element the event occurred on."],
+[5,"Why re-validate on submit even with live input validation?",["The user can submit without triggering the input event","textContent requires it","addEventListener only works once","Submit validation is optional"],"Pasting then submitting instantly skips input validation."],
+[5,"AJAX stands for:",["Asynchronous JavaScript And XML","Advanced Java And XHTML","Automatic JavaScript Application eXchange","Asynchronous JSON And XHR"],"It's a technique (XMLHttpRequest + JS/DOM), not a language."],
+[5,"In XMLHttpRequest, readyState 4 means:",["Request finished and response is ready","Request not initialized","Connection established","Processing request"],"Check readyState == 4 and status == 200."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("csc3101fc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("csc3101fc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","All weeks"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Week</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>
