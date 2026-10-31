@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning - Lecture 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Machine Learning · Lecture 6 · Logistic Regression (Fall 2025)
+   Source: "Lec 6 - Logistic Rergression.pdf" (26 slides) + Sheet 2 (Q6). */
+
+const SVG_SIG=`<svg viewBox="0 0 340 170" width="100%" style="max-width:380px" direction="ltr" role="img" aria-label="Sigmoid curve">
+<g font-family="system-ui" font-size="12" fill="currentColor">
+<line x1="20" y1="140" x2="320" y2="140" stroke="currentColor"/><line x1="170" y1="15" x2="170" y2="145" stroke="currentColor"/>
+<line x1="20" y1="20" x2="320" y2="20" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+<line x1="20" y1="80" x2="320" y2="80" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+<path d="${Array.from({length:61},(_,i)=>{const z=-6+i*0.2;const g=1/(1+Math.exp(-z));return (i?"L":"M")+(170+z*25).toFixed(1)+" "+(140-g*120).toFixed(1);}).join(" ")}" fill="none" stroke="#c00000" stroke-width="2.5"/>
+<text x="174" y="76">0.5</text><text x="174" y="16">1</text><text x="300" y="156">z = θᵀx</text><text x="176" y="156">0</text>
+<text x="40" y="128">predict 0</text><text x="240" y="40">predict 1</text></g></svg>`;
+
+/* ============ المحتوى بالعربي ============ */
+const AR=[
+{id:"p1",title:"الـ Classification",
+ idea:"Classification = function F بتدّي category c لكل input vector X بـ d أبعاد: F(x) = y. Binary: spam/not spam، malignant/benign، fraudulent/not، يحصل (yes) / ميحصلش (no).",
+ body:`<p><span class="qt">Classification Is a function F that assigns a category c to each input vector X of dimension d</span>: $X = (x_1, x_2, \\ldots, x_d)$، $F(x) = y$.</p>
+ <h3>أمثلة Binary Classification</h3>
+ <ul><li>Email: <span class="en">Spam / not Spam</span></li><li>Tumor: <span class="en">Malignant / Benign</span></li><li>Transaction: <span class="en">Fraudulent / not Fraudulent</span></li><li>عموماً: <span class="en">happens (yes) / not-happens (no)</span></li></ul>
+ <p>السلايد بيرسم نقط زرقا وحمرا وخط بيفصلهم: ده الـ classifier.</p>`,
+ example:"البنك بيقرر: العميل ده هيسدد القرض (yes) ولا لأ (no). مفيش رقم في النص، يا ده يا ده.",
+ mistake:"افتكار إن الـ classification لازم تبقى binary. فيه multi-class (p13)، بس المحاضرة بتبدأ بالـ binary.",
+ linkback:"Lecture 1: classification = فئة، regression = رقم. Lecture 5 كانت regression؛ هنا بنرجع للـ classification بأداة جديدة.",
+ q:{text:"أنهي ده binary classification؟",opts:["هل المعاملة احتيال ولا لأ","سعر البيت","درجة الحرارة بكرة","عدد العملاء الشهر الجاي"],correct:0,why:"category من اتنين. الباقي أرقام (regression)."}},
+
+{id:"p2",title:"ليه Linear Regression مينفعش للـ Classification؟",
+ idea:"لو استخدمنا خط: predict 1 لو hθ(x) ≥ 0.5 و 0 لو أقل. المشكلة: الخط بيطلّع قيم أكبر من 1 أو أقل من 0، ودي ملهاش معنى كاحتمال (Non-Probabilistic Output). الحل: Logistic Regression.",
+ body:`<p>السلايد بيرسم Tumor Size على x و Malignant (Yes = 1 / No = 0) على y، وخط أخضر:</p>
+ <ul><li>لو $h_\\theta(x) \\ge 0.5$ ← predict "y = 1"</li><li>لو $h_\\theta(x) &lt; 0.5$ ← predict "y = 0"</li></ul>
+ <table dir="ltr"><tr><th>Tumor size</th><th>type</th></tr><tr><td>4.5</td><td>0</td></tr><tr><td>6.2</td><td>1</td></tr><tr><td>8.2</td><td>1</td></tr><tr><td>3.5</td><td>0</td></tr><tr><td>5.1</td><td>0</td></tr><tr><td>11.2</td><td>1</td></tr></table>
+ <h3>Disadvantages</h3>
+ <p><strong>Non-Probabilistic Output</strong>: التوقعات ممكن تطلع أكبر من 1 أو أقل من 0، وده ملوش معنى في الـ classification. <strong>Solution? ← Logistic Regression</strong>.</p>`,
+ example:"لو موديل قالك \"احتمال المطر 140%\" أو \"−20%\"، إنت عارف إن فيه حاجة غلط. الخط المستقيم بيعمل كده.",
+ mistake:"افتكار إن المشكلة الوحيدة هي الـ threshold. المشكلة الأساسية اللي في السلايد إن الـ output مش احتمال (ممكن > 1 أو < 0).",
+ linkback:"hθ(x) = θ0 + θ1x من Lecture 5 هي نفسها اللي بنجربها هنا.",
+ q:{text:"المشكلة الأساسية في استخدام linear regression للـ classification حسب السلايد:",opts:["الـ output ممكن يبقى > 1 أو < 0 فمش احتمال","بطيء جداً","مش بيستخدم features","لازم داتا كتير"],correct:0,why:"Non-Probabilistic Output."}},
+
+{id:"p3",title:"Logistic Regression",
+ idea:"Classification model بيستخدم الـ sigmoid عشان يطلّع احتمالات، وبيتنبأ بالـ class بـ threshold (مثلاً 0.5). اسمها regression لأنها بتبدأ بمعادلة linear regression وبعدين بتدخّل الناتج في الـ sigmoid.",
+ body:`<ul><li><span class="qt">Logistic Regression is a classification model.</span></li>
+ <li>بيستخدم الـ <strong>sigmoid function</strong> عشان يطلّع <strong>probabilities</strong>.</li>
+ <li>بيتنبأ بالـ class label حسب <strong>probability threshold</strong> (مثلاً 0.5).</li></ul>
+ <h3>ليه اسمها Regression وهي classification؟</h3>
+ <p>لأنها <strong>بتبدأ بمعادلة linear regression</strong>، بس بدل ما تطلّع رقم مستمر على طول، بتدخّل الناتج في <strong>logistic (sigmoid) function</strong>.</p>`,
+ example:"زي ما تحسب \"نقاط خطر\" لعميل بمعادلة (linear)، وبعدين تحوّل النقاط لنسبة مئوية بين 0 و 100% (sigmoid)، وتقرر: فوق 50% = مخاطرة.",
+ mistake:"حطها تحت regression في سؤال \"نوع الـ algorithm\". هي classification (زي ما Lecture 1 قالت).",
+ linkback:"الحل للمشكلة اللي في p2.",
+ q:{text:"اسمها Logistic \"Regression\" لأن:",opts:["بتبدأ بمعادلة linear regression وبعدين sigmoid","بتتنبأ بأرقام مستمرة","بتستخدم MSE","مش classification"],correct:0,why:"linear equation ← sigmoid ← احتمال ← class."}},
+
+{id:"p4",title:"الـ Hypothesis كاحتمال",
+ idea:"0 ≤ hθ(x) ≤ 1. hθ(x) = P(y = 1 | x; θ). و P(y = 0 | x; θ) = 1 − P(y = 1 | x; θ). مثال: hθ(x) = 0.47 ← malignant 47%، benign 53%.",
+ body:`<p>نحوّل المعادلة عشان الناتج يبقى دايماً بين 0 و 1: $0 \\le h_\\theta(x) \\le 1$.</p>
+ $$h_\\theta(x) = P(y=1 \\mid x;\\theta), \\qquad P(y=0 \\mid x;\\theta) = 1 - P(y=1 \\mid x;\\theta)$$
+ <p>يعني $P(y=1|x;\\theta) + P(y=0|x;\\theta) = 1$. <small>(السلايد كاتبها "hθ(x) = P(y=1) + P(y=0) = 1"؛ المقصود إن المجموع 1، و hθ هي P(y=1).)</small></p>
+ <h3>مثال</h3>
+ <p>$h_\\theta(x) = 0.47$ معناها احتمال الورم يكون <strong>Malignant (y = 1)</strong> هو 47%، فاحتمال <strong>Benign (y = 0)</strong> هو 53%.</p>
+ <p>السلايد بيرسم step function: تحت حجم معين 0، وفوقه 1، والخط المستقيم بيقطعها.</p>`,
+ example:"تطبيق الطقس بيقول \"احتمال مطر 30%\" ← يعني 70% مفيش مطر. نفس الفكرة.",
+ mistake:"افتكار إن hθ(x) = 0.47 معناها الـ class هو 0.47. ده احتمال الـ class 1؛ الـ class نفسه بيتحدد بالـ threshold (0.47 < 0.5 ← 0).",
+ linkback:"الـ sigmoid من p3 هو اللي بيضمن إن الناتج بين 0 و 1.",
+ q:{text:"hθ(x) = 0.8 لإيميل (1 = spam). P(not spam):",opts:["0.2","0.8","1.8","0.5"],correct:0,why:"1 − 0.8."}},
+
+{id:"p5",title:"الـ Sigmoid و Decision Boundary",
+ idea:"hθ(x) = g(θᵀx)، و g(z) = 1 / (1 + e^(−z)). predict 1 لو hθ(x) ≥ 0.5 يعني z = θᵀx ≥ 0، و 0 لو z < 0.",
+ body:`$$h_\\theta(x) = g(\\theta^T x), \\qquad g(z) = \\frac{1}{1+e^{-z}}$$
+ <figure class="fig">${SVG_SIG}<figcaption>الـ sigmoid: z كبير موجب ← قريب من 1، كبير سالب ← قريب من 0، z = 0 ← 0.5 بالظبط.</figcaption></figure>
+ <table dir="ltr"><tr><th>Predict</th><th>if</th><th>same as</th></tr>
+ <tr><td>y = 1</td><td>hθ(x) ≥ 0.5</td><td>z = θᵀx ≥ 0</td></tr>
+ <tr><td>y = 0</td><td>hθ(x) &lt; 0.5</td><td>z = θᵀx &lt; 0</td></tr></table>
+ <p>الفكرة: مش محتاج تحسب الـ sigmoid عشان تعرف الـ class؛ كفاية تشوف إشارة $\\theta^T x$.</p>`,
+ example:"زي ميزان: لو مجموع الأوزان في ناحية الـ \"نعم\" أكبر من صفر، الميزان بيميل لـ نعم. الـ sigmoid بس بيقولك \"بيميل قد إيه\".",
+ mistake:"افتكار إن الـ boundary عند z = 0.5. لأ: عند hθ = 0.5 يعني z = 0، لأن g(0) = 1/(1 + 1) = 0.5.",
+ linkback:"θᵀx هي نفس hypothesis الـ linear regression (Lecture 5)؛ الجديد بس g.",
+ q:{text:"θᵀx = −2. التوقع:",opts:["y = 0 (hθ < 0.5)","y = 1","hθ = −2","مش معروف"],correct:0,why:"z < 0 ← g(z) < 0.5 ← 0. (g(−2) ≈ 0.12)"}},
+
+{id:"p6",title:"Decision Boundary: مثال خطي",
+ idea:"θ = [−5, 1, 1] ← hθ(x) = g(−5 + x1 + x2). predict 1 لو x1 + x2 ≥ 5. الخط x1 + x2 = 5 هو الـ boundary (فيه hθ = 0.5 بالظبط)، بيقطع المحاور عند (0, 5) و (5, 0).",
+ body:`<p><span class="qt">We can create the boundary with the hypothesis and parameters without any data.</span> لو عندك θ، تقدر تحدد الـ boundary. الداتا بتستخدم بعدين عشان نحدد قيم θ.</p>
+ $$h_\\theta(x) = g(-5 + 1x_1 + 1x_2), \\qquad \\theta = \\begin{bmatrix}-5\\\\1\\\\1\\end{bmatrix}$$
+ <p>Predict y = 1 لو $-5 + x_1 + x_2 \\ge 0$ يعني $x_1 + x_2 \\ge 5$.</p>
+ <ul><li>الخط المستقيم = النقط اللي فيها $h_\\theta(x) = 0.5$ بالظبط ← $x_1 + x_2 = 5$.</li>
+ <li>لو $x_1 = 0$ ← $x_2 = 5$؛ لو $x_2 = 0$ ← $x_1 = 5$.</li>
+ <li>فوق الخط (أزرق) Y = 1، تحته (أخضر) Y = 0.</li></ul>
+ <h3>درّب نفسك: y = 1 ولا 0؟</h3><div class="drill" data-drill="bd"></div>`,
+ example:"قاعدة نجاح: \"لو مجموع درجة الميدترم + درجة الأعمال ≥ 5 تنجح\". دي decision boundary خطية.",
+ mistake:"نسيان الـ θ0 (−5) أو قلب الإشارة. القاعدة: θ0 + θ1x1 + θ2x2 ≥ 0.",
+ linkback:"تطبيق مباشر لـ z = θᵀx ≥ 0 من p5.",
+ q:{text:"بنفس θ = [−5, 1, 1]، النقطة (2, 2):",opts:["y = 0","y = 1","على الـ boundary","مش ممكن"],correct:0,why:"−5 + 4 = −1 < 0."}},
+
+{id:"p7",title:"Non-linear Decision Boundary",
+ idea:"نضيف features مربعة: hθ(x) = g(θ0 + θ1x1 + θ2x2 + θ3x1² + θ4x2²). بـ θ = [−0.6, 0, 0, 1, 1] ← y = 1 لو x1² + x2² ≥ 0.6: دايرة.",
+ body:`$$h_\\theta(x) = g(\\theta_0 + \\theta_1x_1 + \\theta_2x_2 + \\theta_3x_1^2 + \\theta_4x_2^2) = g(-0.6 + 0x_1 + 0x_2 + 1x_1^2 + 1x_2^2)$$
+ <p>$y = 1$ لو $-0.6 + x_1^2 + x_2^2 \\ge 0$ يعني $x_1^2 + x_2^2 \\ge 0.6$.</p>
+ <p>الـ <strong>Decision boundary</strong>: $x_1^2 + x_2^2 = 0.6$، دايرة. السلايد بيرسم نقط خضرا جوه الدايرة (y = 0) وحمرا براها (y = 1).</p>`,
+ example:"منطقة توصيل حوالين مطعم: أي عنوان جوه دايرة نصف قطرها كذا = توصيل مجاني (0)، بره = برسوم (1). ده boundary دايري.",
+ mistake:"افتكار إن logistic regression مبتعملش غير خطوط مستقيمة. بالـ features المربعة بتعمل دواير وأشكال تانية.",
+ linkback:"نفس قاعدة p5 (θᵀx ≥ 0)، بس الـ features فيها x².",
+ q:{text:"بنفس الموديل (x1² + x2² ≥ 0.6)، النقطة (0.5, 0.5):",opts:["y = 0 (0.5 < 0.6)","y = 1","على الـ boundary","مش ممكن"],correct:0,why:"0.25 + 0.25 = 0.5 < 0.6 ← جوه الدايرة."}},
+
+{id:"p8",title:"من الـ Odds للـ Sigmoid",
+ idea:"p بين 0 و 1 لكن θᵀX أي رقم حقيقي. odds = p/(1 − p) أي رقم موجب. log(p/(1 − p)) = θᵀX أي رقم حقيقي. نعكس: p = e^(θᵀX)/(1 + e^(θᵀX)) = 1/(1 + e^(−θᵀX)).",
+ body:`<p>عندنا $X = \\{X^{(1)}, \\ldots, X^{(m)}\\}$ و $y \\in \\{0, 1\\}$. المشكلة: $p(y_i|x_i;\\theta)$ بين 0 و 1، لكن $\\sum_j x_j^{(i)}\\theta_j = \\theta^T X$ ممكن يبقى أي رقم حقيقي.</p>
+ <ol><li>نحوّل الاحتمال لـ <strong>Odds</strong>: $\\text{odds} = \\frac{p}{1-p}$، أي رقم موجب.</li>
+ <li>ناخد الـ log: $\\log\\frac{p}{1-p} = \\theta^T X$، دلوقتي أي رقم حقيقي زي الناحية التانية.</li>
+ <li>نعكس: $\\frac{p}{1-p} = e^{\\theta^T X}$</li></ol>
+ $$p = \\frac{e^{\\theta^T X}}{1 + e^{\\theta^T X}} = \\frac{1}{1 + e^{-\\theta^T X}}$$
+ <p>← <strong>Our hypothesis in logistic regression</strong> (Standard logistic / sigmoid function).</p>
+ <h3>Logistic vs Linear</h3>
+ <p>السلايد بيرسم الـ Linear model $y = b_0 + b_1x$ (خط بيعدّي 0 و 1) والـ Logistic model $p = \\frac{1}{1+e^{-(b_0+b_1x)}}$ (منحنى S محصور بين 0 و 1).</p>`,
+ example:"المراهنات: odds 3 يعني \"3 لـ 1\" ← p = 3/4 = 0.75. الـ odds ممكن تبقى 100 لكن الاحتمال عمره ما يعدّي 1.",
+ mistake:"افتكار إن log-odds = p. الـ log-odds هو θᵀX (أي رقم)؛ الـ p هي الـ sigmoid بتاعه.",
+ linkback:"ده سبب ظهور الـ sigmoid في p5.",
+ q:{text:"p = 0.8. الـ odds:",opts:["4","0.8","0.2","1.25"],correct:0,why:"0.8 / 0.2."}},
+
+{id:"p9",title:"مثال: هل العميل هيعمل Default؟",
+ idea:"Bank: hθ(x) = θ0 + θ1x مع θ0 = 0.73257 و θ1 = −9.9238e−5. credit score 8000: y = −0.06134 ← p = 1/(1 + e^0.06134) = 0.4846 = 48.46% ← default = 0.",
+ body:`<p>بنك عايز يتنبأ مين من العملاء هيعمل <strong>default</strong> على القرض من الـ credit score.</p>
+ <p>الـ regression model: $\\theta_0 = 0.73257$، $\\theta_1 = -9.9238 \\times 10^{-5}$.</p>
+ $$y = 0.73257 - 9.9238\\times10^{-5} \\times 8000 = -0.06134$$
+ $$p(\\text{default}=1) = \\frac{1}{1 + e^{0.06134}} = 0.4846 = 48.46\\%$$
+ <p>أقل من 0.5 ← <strong>the decision predict default = 0</strong>.</p>`,
+ example:"credit score عالي ← θ1 سالبة ← z بيقل ← احتمال الـ default بيقل. منطقي.",
+ mistake:"نسيان إشارة السالب في الأس: $p = 1/(1 + e^{-z})$ و z = −0.06134 ← $e^{+0.06134}$.",
+ linkback:"sigmoid من p5 و p8 على رقم حقيقي.",
+ q:{text:"لو z = 0 لعميل، p(default):",opts:["0.5","0","1","0.73"],correct:0,why:"1/(1 + e⁰) = 1/2."}},
+
+{id:"p10",title:"Maximum Likelihood Estimation",
+ idea:"p(yᵢ|xᵢ; θ) = hᵢ^yᵢ · (1 − hᵢ)^(1 − yᵢ) (بتجمع الحالتين). Likelihood L(θ) = Π على كل الأمثلة. عايزين θ اللي بتعظّم L، يعني نقلل −L (الـ Loss).",
+ body:`<p>الـ prediction model: $p(y_i = 1|x_i;\\theta) = \\frac{1}{1+e^{-\\theta^T x_i}}$ و $p(y_i = 0|x_i;\\theta) = 1 - \\frac{1}{1+e^{-\\theta^T x_i}}$. ونتنبأ بـ 1 لو ≥ 0.5.</p>
+ <p>المعادلتين بيتجمعوا في واحدة:</p>
+ $$p(y_i|x_i;\\theta) = h_\\theta(x_i)^{y_i}\\,\\big(1 - h_\\theta(x_i)\\big)^{1-y_i}$$
+ <p>(لو $y_i = 1$ الجزء التاني بيبقى أس 0 = 1؛ لو $y_i = 0$ الأول بيختفي.)</p>
+ <h3>Likelihood</h3>
+ $$L(\\theta) = P(y|X;\\theta) = \\prod_{i=1}^{m} h_\\theta(x_i)^{y_i}\\,\\big(1 - h_\\theta(x_i)\\big)^{1-y_i}$$
+ <p>عايزين θ اللي <strong>Maximize</strong> الـ Likelihood ← يعني <strong>Minimize</strong> سالب الـ Likelihood (Loss).</p>`,
+ example:"لو موديل بيدّي احتمال عالي للإجابات الصح في كل الأمثلة، حاصل ضرب الاحتمالات دي (الـ likelihood) بيبقى كبير. ده اللي بندوّر عليه.",
+ mistake:"افتكار إننا بنقلل الـ likelihood. إحنا بنعظّمه، وده نفس تقليل سالبه.",
+ linkback:"Naive Bayes (Lecture 4) كان بيضرب احتمالات برضه؛ هنا بنضرب احتمالات كل الأمثلة.",
+ q:{text:"لو y = 0، الـ p(y|x;θ) = h^y (1 − h)^(1 − y) بتبقى:",opts:["1 − h","h","1","0"],correct:0,why:"h⁰ = 1، (1 − h)¹."}},
+
+{id:"p11",title:"Cost Function: Log Loss",
+ idea:"ناخد log الـ likelihood (أسهل في التفاضل، و log monotone فالـ minimum نفسه). J(θ) = −(1/m) Σ [y log h + (1 − y) log(1 − h)]. لو y = 1: −log h (∞ لما h ← 0). لو y = 0: −log(1 − h).",
+ body:`<p>الـ function صعبة في التفاضل، فناخد الـ <strong>log</strong>. الـ log <span class="en">monotone</span>، فأي minimum للـ Loss هو minimum للـ Log Loss. (Log rules: log ab = log a + log b، log aᵇ = b log a.)</p>
+ $$\\text{Loss} = -\\sum_{i=1}^{m}\\Big[y^{(i)}\\log h_\\theta(x^{(i)}) + (1-y^{(i)})\\log\\big(1-h_\\theta(x^{(i)})\\big)\\Big]$$
+ $$J(\\theta) = -\\frac1m\\sum_{i=1}^{m}\\Big[y^{(i)}\\log h_\\theta(x^{(i)}) + (1-y^{(i)})\\log\\big(1-h_\\theta(x^{(i)})\\big)\\Big]$$
+ <h3>لكل مثال</h3>
+ $$\\text{Cost}(h_\\theta(x), y) = \\begin{cases}-\\log h_\\theta(x) & y = 1\\\\ -\\log\\big(1 - h_\\theta(x)\\big) & y = 0\\end{cases}$$
+ <ul><li><strong>y = 1</strong>: Cost = 0 لو $h_\\theta(x) = 1$، ولو $h_\\theta(x) \\to 0$ ← Cost ← ∞. يعني الموديل بيتعاقب بـ cost كبير جداً لو قال 0 والحقيقة 1.</li>
+ <li><strong>y = 0</strong>: نفس الكلام بالعكس: cost كبير لو $h_\\theta = 1$، وصفر لو طابق.</li></ul>`,
+ example:"امتحان بيعاقبك جامد لو كنت واثق 100% من إجابة غلط، وخفيف لو كنت متردد. ده بالظبط الـ log loss.",
+ mistake:"استخدام MSE (Lecture 5) للـ logistic regression. السلايد بيستخدم الـ log loss.",
+ linkback:"من الـ likelihood في p10: log ← سالب ← متوسط.",
+ q:{text:"y = 1 والموديل قال h = 0.01. الـ cost:",opts:["كبير جداً (−log 0.01 ≈ 4.6)","صفر","0.01","سالب"],correct:0,why:"−log h كبير لما h قريبة من 0."}},
+
+{id:"p12",title:"Gradient Descent للـ Logistic Regression",
+ idea:"θj := θj − α (1/m) Σ (hθ(x⁽ⁱ⁾) − y⁽ⁱ⁾) xⱼ⁽ⁱ⁾، بنفس شكل الـ linear regression، بس hθ(x) = 1/(1 + e^(−θᵀx)).",
+ body:`<p>عشان $\\min_\\theta J(\\theta)$:</p>
+ $$\\text{Repeat: } \\theta_j := \\theta_j - \\alpha\\frac1m\\sum_{i=1}^{m}\\big(h_\\theta(x^{(i)}) - y^{(i)}\\big)x_j^{(i)}$$
+ $$\\text{where } h_\\theta(x) = \\frac{1}{1 + e^{-\\theta^T x}}$$
+ <p>المعادلة شكلها نفس الـ linear regression (Lecture 5)؛ الفرق الوحيد في تعريف $h_\\theta$.</p>`,
+ example:"نفس الوصفة، مكون واحد اتغير: بدل الخط بقى sigmoid.",
+ mistake:"افتكار إن الـ update مختلف تماماً. الشكل واحد؛ اللي اتغير hθ والـ cost.",
+ linkback:"Update rule من Lecture 5 p9.",
+ q:{text:"الفرق بين GD في linear و logistic regression:",opts:["تعريف hθ (sigmoid)","شكل الـ update مختلف تماماً","logistic مفيهوش α","linear مفيهوش x"],correct:0,why:"نفس الـ update، hθ مختلفة."}},
+
+{id:"p13",title:"Multiclass Classification: One-vs-All",
+ idea:"خوارزميات كتير binary بس. One-vs-all: نقسم المشكلة لـ K مشاكل binary (Blue / not Blue، Green / not Green، Red / not Red)، نعمل classifier لكل class، ونختار الـ class صاحب أكبر hθ: Winner Takes All.",
+ body:`<ul><li>خوارزميات classification كتير محدودة بالـ binary.</li><li>محتاجين طريقة نصنف أكتر من 2 classes.</li>
+ <li>نقسم التنبؤ لـ binary decisions متعددة.</li><li>بنعتمد على تقسيم الداتا لداتا binary متعددة.</li></ul>
+ <p>أمثلة السلايد: Iris (Versicolor، Virginica، Setosa)، Fruits (pear، bananas، apple).</p>
+ <h3>One-vs-all</h3>
+ <p>الداتا الأصلية فيها 3 classes. نعمل 3 نسخ: <span class="en">Blue / not Blue</span>، <span class="en">Green / not Green</span>، <span class="en">Red / not Red</span>، وكل واحدة binary classifier.</p>
+ <p><strong>Training</strong>: لكل label k، نعمل label vector جديد z (zᵢ = 1 لو yᵢ = k، و 0 غير كده)، وندرّب الـ binary classifier عليه ← $f_k$.</p>
+ <p><strong>Prediction</strong>: نطبّق كل الـ classifiers على العينة الجديدة، ونختار الـ label اللي الـ classifier بتاعه بيدّي أعلى confidence:</p>
+ $$\\text{prediction} = \\max_i h_\\theta^{(i)}(x), \\qquad \\hat y = \\arg\\max_{k} f_k(x)$$
+ <p><strong>Winner Takes All</strong>.</p>`,
+ example:"3 حكام في مسابقة، كل واحد متخصص في نوع: \"ده تفاح؟\"، \"ده موز؟\"، \"ده كمثرى؟\". اللي يقول \"أيوه\" بأعلى ثقة يكسب.",
+ mistake:"افتكار إن one-vs-all بيعمل classifier واحد. بيعمل K classifiers (واحد لكل class).",
+ linkback:"Macro-F1 (Lecture 2) كان بيتعامل مع multi-class بنفس الروح: كل class لوحده.",
+ q:{text:"one-vs-all على 4 classes: عدد الـ binary classifiers:",opts:["4","1","3","6"],correct:0,why:"واحد لكل class."}},
+
+{id:"p14",title:"مسألة Sheet 2 Q6: Overweight",
+ idea:"θ0 = −6، θ1 = 0.05 (height)، θ2 = 0.04 (weight). height 70، weight 100: z = −6 + 3.5 + 4 = 1.5 ← p = 1/(1 + e^(−1.5)) ≈ 0.818 ← Class = 1 (overweight).",
+ body:`<p><span class="qt">After training the model we got the following weights: θ0 = −6, θ1 = 0.05, θ2 = 0.04. … predict whether an individual with height 70 inches and weight 100 pounds is overweight.</span></p>
+ <h3>الحل (حسابنا)</h3>
+ $$z = \\theta_0 + \\theta_1 x_1 + \\theta_2 x_2 = -6 + 0.05(70) + 0.04(100) = -6 + 3.5 + 4 = 1.5$$
+ $$p(\\text{overweight}) = \\frac{1}{1 + e^{-1.5}} = \\frac{1}{1 + 0.2231} \\approx 0.818$$
+ <p>0.818 ≥ 0.5 ← <strong>Predicted class = 1 (overweight)</strong>. (أو أسرع: z = 1.5 ≥ 0 ← 1.)</p>`,
+ example:"نفس طريقة مثال البنك (p9) بـ featureين.",
+ mistake:"نسيان θ0، أو كتابة e^(+1.5) في المقام: p = 1/(1 + e^(−z)).",
+ linkback:"z = θᵀx (p5) ثم sigmoid (p8).",
+ q:{text:"بنفس الأوزان، height 60 و weight 50: الـ class:",opts:["0 (z = −1)","1","0.5","مش ممكن"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}}
+];
+
+/* ============ English ============ */
+const EN=[
+{id:"p1",title:"Classification",
+ idea:"Classification = a function F that assigns a category c to each input vector X of dimension d: F(x) = y. Binary: spam/not spam, malignant/benign, fraudulent/not, happens (yes) / not (no).",
+ body:`<p><span class="qt">Classification Is a function F that assigns a category c to each input vector X of dimension d</span>: $X = (x_1, x_2, \\ldots, x_d)$, $F(x) = y$.</p>
+ <h3>Binary classification examples</h3>
+ <ul><li>Email: <span class="en">spam / not spam</span></li><li>Tumour: <span class="en">malignant / benign</span></li><li>Transaction: <span class="en">fraudulent / not fraudulent</span></li><li>In general: <span class="en">happens (yes) / not-happens (no)</span></li></ul>
+ <p>The slide draws blue and red points with a line separating them: that line is the classifier.</p>`,
+ example:"A bank deciding whether a customer will repay a loan (yes) or not (no). There is no in-between answer.",
+ mistake:"Thinking classification must be binary. Multi-class exists (p13); the lecture just starts with binary.",
+ linkback:"Lecture 1: classification = a category, regression = a number. Lecture 5 was regression; here we return to classification with a new tool.",
+ q:{text:"Which is binary classification?",opts:["Is the transaction fraudulent or not","A house price","Tomorrow's temperature","Next month's customer count"],correct:0,why:"One of two categories. The others are numbers (regression)."}},
+
+{id:"p2",title:"Why linear regression fails at classification",
+ idea:"With a line: predict 1 if hθ(x) ≥ 0.5, else 0. The problem: the line outputs values above 1 or below 0, which are meaningless as probabilities (non-probabilistic output). The fix: logistic regression.",
+ body:`<p>The slide plots tumour size on x and malignant (yes = 1 / no = 0) on y, with a green line:</p>
+ <ul><li>if $h_\\theta(x) \\ge 0.5$ → predict "y = 1"</li><li>if $h_\\theta(x) &lt; 0.5$ → predict "y = 0"</li></ul>
+ <table dir="ltr"><tr><th>Tumor size</th><th>type</th></tr><tr><td>4.5</td><td>0</td></tr><tr><td>6.2</td><td>1</td></tr><tr><td>8.2</td><td>1</td></tr><tr><td>3.5</td><td>0</td></tr><tr><td>5.1</td><td>0</td></tr><tr><td>11.2</td><td>1</td></tr></table>
+ <h3>Disadvantages</h3>
+ <p><strong>Non-probabilistic output</strong>: predictions can be greater than 1 or less than 0, which is meaningless for classification. <strong>Solution? → logistic regression</strong>.</p>`,
+ example:"A model telling you \"140% chance of rain\" or \"−20%\": you'd know something is wrong. A straight line does exactly that.",
+ mistake:"Thinking the only problem is the threshold. The main problem on the slide is that the output is not a probability (can be > 1 or < 0).",
+ linkback:"hθ(x) = θ0 + θ1x from Lecture 5 is the line being tried here.",
+ q:{text:"The main problem with linear regression for classification, per the slide:",opts:["Its output can be > 1 or < 0, so it is not a probability","It is very slow","It uses no features","It needs a lot of data"],correct:0,why:"Non-probabilistic output."}},
+
+{id:"p3",title:"Logistic regression",
+ idea:"A classification model that uses the sigmoid to output probabilities and predicts the class with a threshold (e.g. 0.5). It is called regression because it starts with a linear regression equation and feeds the result into the sigmoid.",
+ body:`<ul><li><span class="qt">Logistic Regression is a classification model.</span></li>
+ <li>It uses the <strong>sigmoid function</strong> to output <strong>probabilities</strong>.</li>
+ <li>It predicts class labels based on a <strong>probability threshold</strong> (e.g. 0.5).</li></ul>
+ <h3>Why \"regression\" if it is classification?</h3>
+ <p>Because it <strong>starts with a linear regression equation</strong>, but instead of outputting a continuous value directly, it feeds the result into a <strong>logistic (sigmoid) function</strong>.</p>`,
+ example:"Computing a customer's \"risk points\" with an equation (linear), then turning the points into a percentage between 0 and 100% (sigmoid), and deciding: above 50% = risky.",
+ mistake:"Putting it under regression in a \"type of algorithm\" question. It is classification (as Lecture 1 said).",
+ linkback:"The fix for the problem in p2.",
+ q:{text:"It is called logistic \"regression\" because:",opts:["It starts with a linear regression equation, then a sigmoid","It predicts continuous numbers","It uses MSE","It is not classification"],correct:0,why:"Linear equation → sigmoid → probability → class."}},
+
+{id:"p4",title:"The hypothesis as a probability",
+ idea:"0 ≤ hθ(x) ≤ 1. hθ(x) = P(y = 1 | x; θ), and P(y = 0 | x; θ) = 1 − P(y = 1 | x; θ). Example: hθ(x) = 0.47 → malignant 47%, benign 53%.",
+ body:`<p>We change the equation so the output is always between 0 and 1: $0 \\le h_\\theta(x) \\le 1$.</p>
+ $$h_\\theta(x) = P(y=1 \\mid x;\\theta), \\qquad P(y=0 \\mid x;\\theta) = 1 - P(y=1 \\mid x;\\theta)$$
+ <p>So $P(y=1|x;\\theta) + P(y=0|x;\\theta) = 1$. <small>(The slide writes \"hθ(x) = P(y=1) + P(y=0) = 1\"; it means the two sum to 1, and hθ is P(y=1).)</small></p>
+ <h3>Example</h3>
+ <p>$h_\\theta(x) = 0.47$ means the probability the tumour is <strong>malignant (y = 1)</strong> is 47%, so the probability it is <strong>benign (y = 0)</strong> is 53%.</p>
+ <p>The slide draws a step function: 0 below a certain size, 1 above it, with the straight line cutting across.</p>`,
+ example:"A weather app saying \"30% chance of rain\" → 70% no rain. Same idea.",
+ mistake:"Reading hθ(x) = 0.47 as \"the class is 0.47\". It is the probability of class 1; the class itself comes from the threshold (0.47 < 0.5 → 0).",
+ linkback:"The sigmoid from p3 guarantees the output is between 0 and 1.",
+ q:{text:"hθ(x) = 0.8 for an email (1 = spam). P(not spam):",opts:["0.2","0.8","1.8","0.5"],correct:0,why:"1 − 0.8."}},
+
+{id:"p5",title:"The sigmoid and the decision boundary",
+ idea:"hθ(x) = g(θᵀx), with g(z) = 1 / (1 + e^(−z)). Predict 1 if hθ(x) ≥ 0.5, i.e. z = θᵀx ≥ 0; predict 0 if z < 0.",
+ body:`$$h_\\theta(x) = g(\\theta^T x), \\qquad g(z) = \\frac{1}{1+e^{-z}}$$
+ <figure class="fig">${SVG_SIG}<figcaption>The sigmoid: large positive z → near 1, large negative → near 0, z = 0 → exactly 0.5.</figcaption></figure>
+ <table dir="ltr"><tr><th>Predict</th><th>if</th><th>same as</th></tr>
+ <tr><td>y = 1</td><td>hθ(x) ≥ 0.5</td><td>z = θᵀx ≥ 0</td></tr>
+ <tr><td>y = 0</td><td>hθ(x) &lt; 0.5</td><td>z = θᵀx &lt; 0</td></tr></table>
+ <p>The point: you don't need to compute the sigmoid to get the class; the sign of $\\theta^T x$ is enough.</p>`,
+ example:"A balance: if the total weight on the \"yes\" side is above zero, it tips to yes. The sigmoid just tells you how far it tips.",
+ mistake:"Thinking the boundary is at z = 0.5. No: hθ = 0.5 happens at z = 0, because g(0) = 1/(1 + 1) = 0.5.",
+ linkback:"θᵀx is the same hypothesis as linear regression (Lecture 5); only g is new.",
+ q:{text:"θᵀx = −2. Prediction:",opts:["y = 0 (hθ < 0.5)","y = 1","hθ = −2","Unknown"],correct:0,why:"z < 0 → g(z) < 0.5 → 0. (g(−2) ≈ 0.12)"}},
+
+{id:"p6",title:"Decision boundary: a linear example",
+ idea:"θ = [−5, 1, 1] → hθ(x) = g(−5 + x1 + x2). Predict 1 if x1 + x2 ≥ 5. The line x1 + x2 = 5 is the boundary (where hθ = 0.5 exactly), crossing the axes at (0, 5) and (5, 0).",
+ body:`<p><span class="qt">We can create the boundary with the hypothesis and parameters without any data.</span> Given θ, you can find the boundary; the data is used later to determine θ.</p>
+ $$h_\\theta(x) = g(-5 + 1x_1 + 1x_2), \\qquad \\theta = \\begin{bmatrix}-5\\\\1\\\\1\\end{bmatrix}$$
+ <p>Predict y = 1 if $-5 + x_1 + x_2 \\ge 0$, i.e. $x_1 + x_2 \\ge 5$.</p>
+ <ul><li>The straight line is the set of points where $h_\\theta(x) = 0.5$ exactly → $x_1 + x_2 = 5$.</li>
+ <li>If $x_1 = 0$ → $x_2 = 5$; if $x_2 = 0$ → $x_1 = 5$.</li>
+ <li>Above the line (blue) Y = 1; below (green) Y = 0.</li></ul>
+ <h3>Practice: y = 1 or 0?</h3><div class="drill" data-drill="bd"></div>`,
+ example:"A pass rule: \"if midterm mark + coursework mark ≥ 5 you pass\". That is a linear decision boundary.",
+ mistake:"Forgetting θ0 (−5) or flipping the sign. The rule is θ0 + θ1x1 + θ2x2 ≥ 0.",
+ linkback:"A direct use of z = θᵀx ≥ 0 from p5.",
+ q:{text:"Same θ = [−5, 1, 1], the point (2, 2):",opts:["y = 0","y = 1","On the boundary","Impossible"],correct:0,why:"−5 + 4 = −1 < 0."}},
+
+{id:"p7",title:"Non-linear decision boundaries",
+ idea:"Add squared features: hθ(x) = g(θ0 + θ1x1 + θ2x2 + θ3x1² + θ4x2²). With θ = [−0.6, 0, 0, 1, 1] → y = 1 if x1² + x2² ≥ 0.6: a circle.",
+ body:`$$h_\\theta(x) = g(\\theta_0 + \\theta_1x_1 + \\theta_2x_2 + \\theta_3x_1^2 + \\theta_4x_2^2) = g(-0.6 + 0x_1 + 0x_2 + 1x_1^2 + 1x_2^2)$$
+ <p>$y = 1$ if $-0.6 + x_1^2 + x_2^2 \\ge 0$, i.e. $x_1^2 + x_2^2 \\ge 0.6$.</p>
+ <p>The <strong>decision boundary</strong> $x_1^2 + x_2^2 = 0.6$ is a circle. The slide draws green points inside (y = 0) and red points outside (y = 1).</p>`,
+ example:"A delivery zone around a restaurant: any address inside a circle of some radius gets free delivery (0), outside pays (1). A circular boundary.",
+ mistake:"Thinking logistic regression only draws straight lines. With squared features it draws circles and other shapes.",
+ linkback:"The same rule as p5 (θᵀx ≥ 0), with x² features.",
+ q:{text:"Same model (x1² + x2² ≥ 0.6), the point (0.5, 0.5):",opts:["y = 0 (0.5 < 0.6)","y = 1","On the boundary","Impossible"],correct:0,why:"0.25 + 0.25 = 0.5 < 0.6 → inside the circle."}},
+
+{id:"p8",title:"From odds to the sigmoid",
+ idea:"p is between 0 and 1, but θᵀX can be any real number. odds = p/(1 − p) is any positive value. log(p/(1 − p)) = θᵀX is any real value. Invert: p = e^(θᵀX)/(1 + e^(θᵀX)) = 1/(1 + e^(−θᵀX)).",
+ body:`<p>We have $X = \\{X^{(1)}, \\ldots, X^{(m)}\\}$ and $y \\in \\{0, 1\\}$. The problem: $p(y_i|x_i;\\theta)$ lies in [0, 1], while $\\sum_j x_j^{(i)}\\theta_j = \\theta^T X$ takes any real value.</p>
+ <ol><li>Change the probability to <strong>odds</strong>: $\\text{odds} = \\frac{p}{1-p}$, any positive value.</li>
+ <li>Take the log: $\\log\\frac{p}{1-p} = \\theta^T X$, now any real value, like the right-hand side.</li>
+ <li>Invert: $\\frac{p}{1-p} = e^{\\theta^T X}$</li></ol>
+ $$p = \\frac{e^{\\theta^T X}}{1 + e^{\\theta^T X}} = \\frac{1}{1 + e^{-\\theta^T X}}$$
+ <p>→ <strong>our hypothesis in logistic regression</strong> (the standard logistic / sigmoid function).</p>
+ <h3>Logistic vs linear</h3>
+ <p>The slide draws the linear model $y = b_0 + b_1x$ (a line that passes below 0 and above 1) and the logistic model $p = \\frac{1}{1+e^{-(b_0+b_1x)}}$ (an S-curve held between 0 and 1).</p>`,
+ example:"Betting odds of 3 mean \"3 to 1\" → p = 3/4 = 0.75. Odds can be 100, but a probability never exceeds 1.",
+ mistake:"Thinking log-odds = p. The log-odds is θᵀX (any number); p is its sigmoid.",
+ linkback:"This is why the sigmoid appears in p5.",
+ q:{text:"p = 0.8. The odds:",opts:["4","0.8","0.2","1.25"],correct:0,why:"0.8 / 0.2."}},
+
+{id:"p9",title:"Example: will the customer default?",
+ idea:"Bank: hθ(x) = θ0 + θ1x with θ0 = 0.73257 and θ1 = −9.9238e−5. Credit score 8000: y = −0.06134 → p = 1/(1 + e^0.06134) = 0.4846 = 48.46% → default = 0.",
+ body:`<p>A bank wants to predict which customers will <strong>default</strong> on their loan from their credit score.</p>
+ <p>The regression model gives $\\theta_0 = 0.73257$, $\\theta_1 = -9.9238 \\times 10^{-5}$.</p>
+ $$y = 0.73257 - 9.9238\\times10^{-5} \\times 8000 = -0.06134$$
+ $$p(\\text{default}=1) = \\frac{1}{1 + e^{0.06134}} = 0.4846 = 48.46\\%$$
+ <p>Below 0.5 → <strong>the decision predicts default = 0</strong>.</p>`,
+ example:"A higher credit score → θ1 is negative → z falls → the default probability falls. That makes sense.",
+ mistake:"Losing the minus sign in the exponent: $p = 1/(1 + e^{-z})$ and z = −0.06134 → $e^{+0.06134}$.",
+ linkback:"The sigmoid from p5 and p8 on a real number.",
+ q:{text:"If z = 0 for a customer, p(default):",opts:["0.5","0","1","0.73"],correct:0,why:"1/(1 + e⁰) = 1/2."}},
+
+{id:"p10",title:"Maximum likelihood estimation",
+ idea:"p(yᵢ|xᵢ; θ) = hᵢ^yᵢ · (1 − hᵢ)^(1 − yᵢ) (both cases in one). Likelihood L(θ) = the product over all examples. We want the θ that maximises L, i.e. minimises −L (the loss).",
+ body:`<p>The prediction model: $p(y_i = 1|x_i;\\theta) = \\frac{1}{1+e^{-\\theta^T x_i}}$ and $p(y_i = 0|x_i;\\theta) = 1 - \\frac{1}{1+e^{-\\theta^T x_i}}$; predict 1 if ≥ 0.5.</p>
+ <p>Both equations combine into one:</p>
+ $$p(y_i|x_i;\\theta) = h_\\theta(x_i)^{y_i}\\,\\big(1 - h_\\theta(x_i)\\big)^{1-y_i}$$
+ <p>(If $y_i = 1$ the second factor has power 0 = 1; if $y_i = 0$ the first disappears.)</p>
+ <h3>Likelihood</h3>
+ $$L(\\theta) = P(y|X;\\theta) = \\prod_{i=1}^{m} h_\\theta(x_i)^{y_i}\\,\\big(1 - h_\\theta(x_i)\\big)^{1-y_i}$$
+ <p>We want the θ that <strong>maximises</strong> the likelihood → <strong>minimise</strong> the negative of the likelihood (the loss).</p>`,
+ example:"If a model gives high probability to the right answer on every example, the product of those probabilities (the likelihood) is large. That is what we look for.",
+ mistake:"Thinking we minimise the likelihood. We maximise it, which is the same as minimising its negative.",
+ linkback:"Naive Bayes (Lecture 4) also multiplied probabilities; here we multiply over all examples.",
+ q:{text:"If y = 0, p(y|x;θ) = h^y (1 − h)^(1 − y) becomes:",opts:["1 − h","h","1","0"],correct:0,why:"h⁰ = 1, (1 − h)¹."}},
+
+{id:"p11",title:"The cost function: log loss",
+ idea:"Take the log of the likelihood (easier to differentiate; log is monotone so the minimum is the same). J(θ) = −(1/m) Σ [y log h + (1 − y) log(1 − h)]. If y = 1: −log h (∞ as h → 0). If y = 0: −log(1 − h).",
+ body:`<p>The function is hard to differentiate, so we take the <strong>log</strong>. Log is <span class="en">monotone</span>, so any minimum of the loss is a minimum of the log loss. (Log rules: log ab = log a + log b, log aᵇ = b log a.)</p>
+ $$\\text{Loss} = -\\sum_{i=1}^{m}\\Big[y^{(i)}\\log h_\\theta(x^{(i)}) + (1-y^{(i)})\\log\\big(1-h_\\theta(x^{(i)})\\big)\\Big]$$
+ $$J(\\theta) = -\\frac1m\\sum_{i=1}^{m}\\Big[y^{(i)}\\log h_\\theta(x^{(i)}) + (1-y^{(i)})\\log\\big(1-h_\\theta(x^{(i)})\\big)\\Big]$$
+ <h3>Per example</h3>
+ $$\\text{Cost}(h_\\theta(x), y) = \\begin{cases}-\\log h_\\theta(x) & y = 1\\\\ -\\log\\big(1 - h_\\theta(x)\\big) & y = 0\\end{cases}$$
+ <ul><li><strong>y = 1</strong>: cost = 0 if $h_\\theta(x) = 1$; as $h_\\theta(x) \\to 0$, cost → ∞. The model is penalised by a very large cost if it outputs 0 when y = 1.</li>
+ <li><strong>y = 0</strong>: the same in reverse: a very large cost if $h_\\theta = 1$, zero if it matches.</li></ul>`,
+ example:"An exam that punishes you heavily for being 100% sure of a wrong answer and lightly when you hesitated. That is log loss.",
+ mistake:"Using MSE (Lecture 5) for logistic regression. The slide uses log loss.",
+ linkback:"From the likelihood in p10: log → negative → average.",
+ q:{text:"y = 1 and the model says h = 0.01. The cost:",opts:["Very large (−log 0.01 ≈ 4.6)","Zero","0.01","Negative"],correct:0,why:"−log h is large when h is close to 0."}},
+
+{id:"p12",title:"Gradient descent for logistic regression",
+ idea:"θj := θj − α (1/m) Σ (hθ(x⁽ⁱ⁾) − y⁽ⁱ⁾) xⱼ⁽ⁱ⁾: the same form as linear regression, but hθ(x) = 1/(1 + e^(−θᵀx)).",
+ body:`<p>To $\\min_\\theta J(\\theta)$:</p>
+ $$\\text{Repeat: } \\theta_j := \\theta_j - \\alpha\\frac1m\\sum_{i=1}^{m}\\big(h_\\theta(x^{(i)}) - y^{(i)}\\big)x_j^{(i)}$$
+ $$\\text{where } h_\\theta(x) = \\frac{1}{1 + e^{-\\theta^T x}}$$
+ <p>The equation looks the same as linear regression (Lecture 5); only the definition of $h_\\theta$ differs.</p>`,
+ example:"The same recipe with one ingredient changed: a sigmoid instead of a line.",
+ mistake:"Thinking the update is completely different. The form is the same; hθ and the cost changed.",
+ linkback:"The update rule from Lecture 5 p9.",
+ q:{text:"The difference between GD for linear and logistic regression:",opts:["The definition of hθ (sigmoid)","A totally different update form","Logistic has no α","Linear has no x"],correct:0,why:"Same update; a different hθ."}},
+
+{id:"p13",title:"Multiclass classification: one-vs-all",
+ idea:"Many algorithms are binary only. One-vs-all splits the problem into K binary problems (blue / not blue, green / not green, red / not red), trains a classifier for each, and picks the class with the largest hθ: winner takes all.",
+ body:`<ul><li>Many classification algorithms are limited to binary classification.</li><li>We need a way to classify more than 2 classes.</li>
+ <li>Decompose the prediction into multiple binary decisions.</li><li>This depends on partitioning the data into several binary datasets.</li></ul>
+ <p>The slide's examples: Iris (Versicolor, Virginica, Setosa), fruits (pear, bananas, apple).</p>
+ <h3>One-vs-all</h3>
+ <p>The original data has 3 classes. Make 3 copies: <span class="en">blue / not blue</span>, <span class="en">green / not green</span>, <span class="en">red / not red</span>, each a binary classifier.</p>
+ <p><strong>Training</strong>: for each label k, build a new label vector z (zᵢ = 1 if yᵢ = k, else 0) and train the binary classifier on it → $f_k$.</p>
+ <p><strong>Prediction</strong>: apply every classifier to the new sample and pick the label whose classifier reports the highest confidence:</p>
+ $$\\text{prediction} = \\max_i h_\\theta^{(i)}(x), \\qquad \\hat y = \\arg\\max_{k} f_k(x)$$
+ <p><strong>Winner takes all</strong>.</p>`,
+ example:"Three judges, each specialised: \"is it an apple?\", \"is it a banana?\", \"is it a pear?\". Whoever says yes with the most confidence wins.",
+ mistake:"Thinking one-vs-all builds a single classifier. It builds K classifiers (one per class).",
+ linkback:"Macro-F1 (Lecture 2) treated multi-class in the same spirit: each class on its own.",
+ q:{text:"One-vs-all on 4 classes: number of binary classifiers:",opts:["4","1","3","6"],correct:0,why:"One per class."}},
+
+{id:"p14",title:"Sheet 2 Q6: overweight",
+ idea:"θ0 = −6, θ1 = 0.05 (height), θ2 = 0.04 (weight). Height 70, weight 100: z = −6 + 3.5 + 4 = 1.5 → p = 1/(1 + e^(−1.5)) ≈ 0.818 → class 1 (overweight).",
+ body:`<p><span class="qt">After training the model we got the following weights: θ0 = −6, θ1 = 0.05, θ2 = 0.04. … predict whether an individual with height 70 inches and weight 100 pounds is overweight.</span></p>
+ <h3>Solution (ours)</h3>
+ $$z = \\theta_0 + \\theta_1 x_1 + \\theta_2 x_2 = -6 + 0.05(70) + 0.04(100) = -6 + 3.5 + 4 = 1.5$$
+ $$p(\\text{overweight}) = \\frac{1}{1 + e^{-1.5}} = \\frac{1}{1 + 0.2231} \\approx 0.818$$
+ <p>0.818 ≥ 0.5 → <strong>predicted class = 1 (overweight)</strong>. (Faster: z = 1.5 ≥ 0 → 1.)</p>`,
+ example:"The same method as the bank example (p9), with two features.",
+ mistake:"Forgetting θ0, or writing e^(+1.5) in the denominator: p = 1/(1 + e^(−z)).",
+ linkback:"z = θᵀx (p5), then the sigmoid (p8).",
+ q:{text:"Same weights, height 60 and weight 50: class:",opts:["0 (z = −1)","1","0.5","Impossible"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}}
+];
+
+const LECTURE={
+key:"machine-learning/06",
+title:"Machine Learning - Lecture 6",
+course:{ar:"Machine Learning",en:"Machine Learning"},
+number:6,
+math:true,
+meta:{
+ ar:{title:"مذاكرة Machine Learning · Lecture 6",
+     sub:"Logistic Regression · Fall 2025 · شرح بالعامية والمصطلحات بالإنجليزي",
+     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 6: Logistic Regression</span>، ومسألة <span class="en">Sheet 2 Q6</span>.'},
+ en:{title:"Machine Learning · Lecture 6",
+     sub:"Logistic regression · Fall 2025 · study guide",
+     foot:'Content from the <span class="en">Lecture 6: Logistic Regression</span> slides, plus <span class="en">Sheet 2 Q6</span>.'}
+},
+parts:{ar:AR,en:EN},
+drills:{
+ bd:{choices:[{v:"1",label:"y = 1"},{v:"0",label:"y = 0"}],
+  ar:[{t:"(1, 1): −5 + 2",a:"0",why:"−3 < 0."},{t:"(3, 3): −5 + 6",a:"1",why:"1 ≥ 0."},{t:"(5, 0): −5 + 5",a:"1",why:"0 ≥ 0 (على الخط ← 1)."},{t:"(0, 6)",a:"1",why:"1 ≥ 0."},{t:"(4, 0.5)",a:"0",why:"−0.5 < 0."},{t:"(2.5, 2.5)",a:"1",why:"0 ≥ 0."}],
+  en:[{t:"(1, 1): −5 + 2",a:"0",why:"−3 < 0."},{t:"(3, 3): −5 + 6",a:"1",why:"1 ≥ 0."},{t:"(5, 0): −5 + 5",a:"1",why:"0 ≥ 0 (on the line → 1)."},{t:"(0, 6)",a:"1",why:"1 ≥ 0."},{t:"(4, 0.5)",a:"0",why:"−0.5 < 0."},{t:"(2.5, 2.5)",a:"1",why:"0 ≥ 0."}]}
+},
+final:{
+ar:[
+ {text:"Logistic regression هو:",opts:["Classification model","Regression model","Clustering","Dimensionality reduction"],correct:0,part:"p3",why:"رغم الاسم."},
+ {text:"عيب استخدام linear regression للـ classification:",opts:["Output ممكن > 1 أو < 0","بطيء","مفيش threshold","مبيشتغلش مع features"],correct:0,part:"p2",why:"Non-probabilistic output."},
+ {text:"hθ(x) في logistic regression:",opts:["P(y = 1 | x; θ)","P(y = 0 | x; θ)","الـ class نفسه","الـ odds"],correct:0,part:"p4",why:"احتمال y = 1."},
+ {text:"g(0) =",opts:["0.5","0","1","e"],correct:0,part:"p5",why:"1/(1 + 1)."},
+ {text:"Predict y = 1 لما:",opts:["θᵀx ≥ 0","θᵀx ≥ 0.5","θᵀx ≤ 0","hθ = 0"],correct:0,part:"p5",why:"hθ ≥ 0.5 ⟺ z ≥ 0."},
+ {text:"θ = [−5, 1, 1]. الـ boundary:",opts:["x1 + x2 = 5","x1 + x2 = −5","x1 = x2","x1 + x2 = 0.5"],correct:0,part:"p6",why:"−5 + x1 + x2 = 0."},
+ {text:"θ = [−0.6, 0, 0, 1, 1] مع x1² و x2². الـ boundary:",opts:["دايرة x1² + x2² = 0.6","خط","قطع مكافئ","مفيش"],correct:0,part:"p7",why:"x1² + x2² ≥ 0.6."},
+ {text:"Odds =",opts:["p / (1 − p)","1 − p","log p","p²"],correct:0,part:"p8",why:"أي رقم موجب."},
+ {text:"log(p/(1 − p)) = θᵀX، فـ p =",opts:["1/(1 + e^(−θᵀX))","e^(θᵀX)","θᵀX","1 − e^(−θᵀX)"],correct:0,part:"p8",why:"الـ sigmoid."},
+ {text:"مثال البنك (credit 8000): p(default) ≈",opts:["48.46% ← 0","51.5% ← 1","6.13%","73%"],correct:0,part:"p9",why:"1/(1 + e^0.06134)."},
+ {text:"في MLE بنـ:",opts:["Maximize الـ likelihood (= minimize سالبه)","Minimize الـ likelihood","Maximize الـ loss","نستخدم MSE"],correct:0,part:"p10",why:"Maximize L."},
+ {text:"Cost لـ y = 1 لما hθ ← 0:",opts:["← ∞","← 0","= 1","سالب"],correct:0,part:"p11",why:"−log h."},
+ {text:"Cost function الـ logistic regression:",opts:["−(1/m) Σ [y log h + (1 − y) log(1 − h)]","(1/2m) Σ (h − y)²","1 − Σ p²","Σ |h − y|"],correct:0,part:"p11",why:"Log loss."},
+ {text:"One-vs-all بيختار:",opts:["الـ class صاحب أكبر hθ (winner takes all)","الأغلبية","أول classifier","المتوسط"],correct:0,part:"p13",why:"argmax fₖ(x)."},
+ {text:"Sheet 2 Q6 (70، 100): p(overweight) ≈",opts:["0.818 ← 1","0.182 ← 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."}],
+en:[
+ {text:"Logistic regression is a:",opts:["Classification model","Regression model","Clustering method","Dimensionality reduction"],correct:0,part:"p3",why:"Despite its name."},
+ {text:"The drawback of linear regression for classification:",opts:["Output can be > 1 or < 0","It is slow","There is no threshold","It cannot use features"],correct:0,part:"p2",why:"Non-probabilistic output."},
+ {text:"hθ(x) in logistic regression is:",opts:["P(y = 1 | x; θ)","P(y = 0 | x; θ)","The class itself","The odds"],correct:0,part:"p4",why:"The probability that y = 1."},
+ {text:"g(0) =",opts:["0.5","0","1","e"],correct:0,part:"p5",why:"1/(1 + 1)."},
+ {text:"Predict y = 1 when:",opts:["θᵀx ≥ 0","θᵀx ≥ 0.5","θᵀx ≤ 0","hθ = 0"],correct:0,part:"p5",why:"hθ ≥ 0.5 ⟺ z ≥ 0."},
+ {text:"θ = [−5, 1, 1]. The boundary:",opts:["x1 + x2 = 5","x1 + x2 = −5","x1 = x2","x1 + x2 = 0.5"],correct:0,part:"p6",why:"−5 + x1 + x2 = 0."},
+ {text:"θ = [−0.6, 0, 0, 1, 1] with x1² and x2². The boundary:",opts:["The circle x1² + x2² = 0.6","A line","A parabola","None"],correct:0,part:"p7",why:"x1² + x2² ≥ 0.6."},
+ {text:"Odds =",opts:["p / (1 − p)","1 − p","log p","p²"],correct:0,part:"p8",why:"Any positive value."},
+ {text:"log(p/(1 − p)) = θᵀX, so p =",opts:["1/(1 + e^(−θᵀX))","e^(θᵀX)","θᵀX","1 − e^(−θᵀX)"],correct:0,part:"p8",why:"The sigmoid."},
+ {text:"Bank example (credit 8000): p(default) ≈",opts:["48.46% → 0","51.5% → 1","6.13%","73%"],correct:0,part:"p9",why:"1/(1 + e^0.06134)."},
+ {text:"In MLE we:",opts:["Maximise the likelihood (= minimise its negative)","Minimise the likelihood","Maximise the loss","Use MSE"],correct:0,part:"p10",why:"Maximise L."},
+ {text:"Cost for y = 1 as hθ → 0:",opts:["→ ∞","→ 0","= 1","Negative"],correct:0,part:"p11",why:"−log h."},
+ {text:"The cost function of logistic regression:",opts:["−(1/m) Σ [y log h + (1 − y) log(1 − h)]","(1/2m) Σ (h − y)²","1 − Σ p²","Σ |h − y|"],correct:0,part:"p11",why:"Log loss."},
+ {text:"One-vs-all picks:",opts:["The class with the largest hθ (winner takes all)","The majority","The first classifier","The average"],correct:0,part:"p13",why:"argmax fₖ(x)."},
+ {text:"Sheet 2 Q6 (70, 100): p(overweight) ≈",opts:["0.818 → 1","0.182 → 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."}]
+},
+keyPoints:{
+ar:[
+ "Linear regression للـ classification بيطلّع قيم > 1 أو < 0 ← Logistic regression (classification رغم الاسم).",
+ "hθ(x) = g(θᵀx) = 1/(1 + e^(−θᵀx)) = P(y = 1 | x). P(y = 0) = 1 − hθ.",
+ "Predict 1 لو hθ ≥ 0.5 ⟺ θᵀx ≥ 0. θ = [−5, 1, 1] ← x1 + x2 ≥ 5. x1² + x2² ≥ 0.6 ← دايرة.",
+ "odds = p/(1 − p)، log-odds = θᵀX ← p = sigmoid.",
+ "MLE: maximize Π h^y (1 − h)^(1−y). Cost: J = −(1/m) Σ [y log h + (1 − y) log(1 − h)].",
+ "GD: نفس شكل linear (θj −= α/m Σ(h − y)xj) مع h sigmoid.",
+ "Multiclass: one-vs-all، K classifiers، argmax (winner takes all).",
+ "Sheet 2 Q6: z = −6 + 3.5 + 4 = 1.5 ← p ≈ 0.818 ← overweight."],
+en:[
+ "Linear regression for classification outputs values > 1 or < 0 → logistic regression (classification despite the name).",
+ "hθ(x) = g(θᵀx) = 1/(1 + e^(−θᵀx)) = P(y = 1 | x). P(y = 0) = 1 − hθ.",
+ "Predict 1 if hθ ≥ 0.5 ⟺ θᵀx ≥ 0. θ = [−5, 1, 1] → x1 + x2 ≥ 5. x1² + x2² ≥ 0.6 → a circle.",
+ "odds = p/(1 − p), log-odds = θᵀX → p = sigmoid.",
+ "MLE: maximise Π h^y (1 − h)^(1−y). Cost: J = −(1/m) Σ [y log h + (1 − y) log(1 − h)].",
+ "GD: same form as linear (θj −= α/m Σ(h − y)xj) with a sigmoid h.",
+ "Multiclass: one-vs-all, K classifiers, argmax (winner takes all).",
+ "Sheet 2 Q6: z = −6 + 3.5 + 4 = 1.5 → p ≈ 0.818 → overweight."]
+},
+glossary:[
+ ["Classification","function بتدّي category لكل input","A function assigning a category to each input"],
+ ["Logistic regression","classification بـ sigmoid على معادلة linear","Classification via a sigmoid on a linear equation"],
+ ["Sigmoid / logistic function","g(z) = 1/(1 + e^(−z))، بين 0 و 1","g(z) = 1/(1 + e^(−z)), between 0 and 1"],
+ ["Threshold","حد القرار (مثلاً 0.5)","Decision cut-off (e.g. 0.5)"],
+ ["Decision boundary","النقط اللي فيها hθ = 0.5 (θᵀx = 0)","Points where hθ = 0.5 (θᵀx = 0)"],
+ ["Odds","p / (1 − p)","p / (1 − p)"],
+ ["Log-odds (logit)","log(p/(1 − p)) = θᵀX","log(p/(1 − p)) = θᵀX"],
+ ["Likelihood","حاصل ضرب احتمالات الأمثلة","Product of the examples' probabilities"],
+ ["MLE","اختيار θ اللي بتعظّم الـ likelihood","Choosing θ that maximises the likelihood"],
+ ["Log loss","−(1/m) Σ [y log h + (1 − y) log(1 − h)]","−(1/m) Σ [y log h + (1 − y) log(1 − h)]"],
+ ["One-vs-all","K binary classifiers ثم argmax","K binary classifiers then argmax"],
+ ["Winner takes all","الـ class صاحب أعلى confidence","The class with the highest confidence"]
+],
+tables:[
+ {title:{ar:"Linear مقابل Logistic regression",en:"Linear vs logistic regression"},head:{ar:["","Linear","Logistic"],en:["","Linear","Logistic"]},en:[1,2],
+  rows:[[{ar:"المهمة",en:"Task"},"Regression","Classification"],["hθ(x)","θᵀx","1/(1 + e^(−θᵀx))"],[{ar:"المدى",en:"Range"},"any real","0 to 1"],["Cost","(1/2m) Σ (h − y)²","−(1/m) Σ [y log h + (1 − y) log(1 − h)]"],["GD update","θj −= (α/m) Σ (h − y) xj","θj −= (α/m) Σ (h − y) xj"]]}
+]
+};
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap";
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run. */
+const BIDI_RUN=/[^\u0600-\u06FF\s](?:[^\u0600-\u06FF]*[^\u0600-\u06FF\s])?/g;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    if(en&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    /[A-Za-z]/.test(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    n.data.replace(BIDI_RUN,(m,off)=>{
+      if(!/[A-Za-z]/.test(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!/[A-Za-z]/.test(m.slice(a,b))) return m;
+      frag.append(n.data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.textContent=m.slice(a,b); frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(n.data.slice(last)); n.replaceWith(frag);
+  });
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
