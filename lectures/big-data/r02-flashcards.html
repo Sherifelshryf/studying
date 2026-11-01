@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Data - Midterm Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#c00000;--accent-soft:#fbe9e9;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{position:absolute;top:10px;right:14px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600;padding-right:56px}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Midterm Flashcards &amp; Quiz<small>Big Data (INF3101) · Lectures −1, 00, 02, 03, 04 · Made by Sherif</small></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"Lm1":"Lec −1 · Intro & Hadoop","L00":"Lec 00 · Foundations","L02":"Lec 02 · The 5Vs","L03":"Lec 03 · Acquisition & integration","L04":"Lec 04 · Hadoop ecosystem"};
+
+const CARDS = [
+/* ---------------- Lecture −1 ---------------- */
+["Lm1","How the data model changed","Old: **a few companies generate**, everyone else consumes. New: **all of us generate and all of us consume**."],
+["Lm1","Data units","Each is 2¹⁰ = 1024 × the previous: KB, MB, GB, TB, **PB**, EB, ZB, YB. PB and above = Big Data on the slide."],
+["Lm1","Why data grew","Technology evolving, **IoT**, **social media**, other sectors (banking, healthcare)."],
+["Lm1","Human vs machine generated","Human: emails, photos, tweets. Machine: sensors, logs. **Machine generated is far larger.**"],
+["Lm1","Definition of Big Data (Lec −1)","Data so **large and complex** that **traditional data processing tools cannot handle it**."],
+["Lm1","Structured / semi / unstructured","Structured: fixed schema (tables). Semi-structured: partial structure (**JSON, XML, email**). Unstructured: images, video, free text, **≈ 80%**."],
+["Lm1","The 5Vs (Lec −1)","**Volume** (size), **Velocity** (speed), **Variety** (forms), **Veracity** (uncertainty), **Value** (useful meaning)."],
+["Lm1","Traditional DB vs Big Data","Traditional: expensive reliable central server, structured only, schema. Big Data: cheap clusters that can fail, all types, no schema."],
+["Lm1","Big Data analytics definition","Examines large, varied data to uncover **hidden patterns, correlations and insights**."],
+["Lm1","Five analytics stages","Identifying problem → designing data requirement → pre-processing → performing analytics → visualising."],
+["Lm1","Four analytics types","**Descriptive** (what is happening), **Diagnostic** (why), **Predictive** (what might happen), **Prescriptive** (what to do)."],
+["Lm1","IBM smart meters","Reads every 15 minutes instead of monthly → **96 million reads/day per million meters** → time-of-use pricing."],
+["Lm1","Three Big Data problems","Storing exponentially growing data · storing/processing complex (unstructured) data · processing it fast."],
+["Lm1","Hadoop definition (Lec −1)","A framework to **store and process large data sets in parallel and distributed fashion**: HDFS + MapReduce."],
+["Lm1","HDFS key facts","Splits files into **128 MB blocks** across the cluster (512 MB → 4 blocks), any data type, **WORM**, no schema validation, commodity hardware."],
+["Lm1","Hadoop is NOT…","Not Big Data and **not a database**. It is a platform/framework. Strengths: scalable, economical, efficient, reliable, free."],
+["Lm1","MapReduce idea","Map makes intermediate (key, value) pairs, Reduce combines them; work split across nodes in parallel; **processing moves to the data**. 4 h on 1 machine → 1 h on 4."],
+["Lm1","Ecosystem tools in Lec −1","**Hive** (SQL), **Pig** (Pig Latin, data flow), **Sqoop** (RDBMS ↔ Hadoop), **Mahout** (machine learning)."],
+
+/* ---------------- Lecture 00 ---------------- */
+["L00","Wall 1: I/O bottleneck","In-place page updates; when the **working set exceeds RAM**, random disk seeks (5–10 ms HDD, 20–100 μs NVMe) create a latency wall."],
+["L00","Wall 2: scale-up cost","Bigger servers: **Cost ∝ N^1.8**, NUMA bottlenecks, **single point of failure**."],
+["L00","Wall 3: ACID tax","Strict ACID needs locking, snapshot isolation or **2PC**; with thousands of concurrent writes, lock contention and rollbacks crush throughput."],
+["L00","Wall 4: schema rigidity","Hundreds of sparse attributes, nested arrays, evolving JSON; normalisation (3NF, BCNF) and huge JOINs break down."],
+["L00","ISO/IEC 20546:2019","Data that is **too large, too fast, too diverse, or too changeable** for traditional systems to handle efficiently."],
+["L00","The one-line formula","Big Data = Too Much + Too Fast + Too Different + Sometimes Too Unpredictable."],
+["L00","The 4Vs (Lec 00, NIST)","Volume, Velocity, Variety, **Variability** (patterns keep changing)."],
+["L00","Schema-on-write vs schema-on-read","Write: define → validate → store (**structure first**, traditional). Read: store raw → read → apply structure (**data first**, Big Data)."],
+["L00","Shared-nothing","Each node has its **own CPU, memory and storage**; nodes talk only over the network (Stonebraker, 1986)."],
+["L00","Grading","Final 40, Midterm 20 (week 6), Quiz 1 10 (week 4), Quiz 2 10 (week 9), Labs 10, Project 10."],
+["L00","Course stack","Spark/PySpark hands-on, Hadoop/HDFS conceptual, MongoDB for NoSQL, Python on Colab."],
+
+/* ---------------- Lecture 02 ---------------- */
+["L02","Data explosion numbers","2 ZB (2010) → 181 ZB forecast (2030); **90%** of the world's data created in the last two years."],
+["L02","3Vs to 5Vs","Original **3Vs: Volume, Velocity, Variety**. Added **Veracity** and **Value**."],
+["L02","Volume","The massive amount of data generated, stored and processed. → **Hadoop/HDFS**."],
+["L02","Velocity","The speed data is generated, transmitted and processed; real-time insight. → **Spark Streaming, Kafka**."],
+["L02","Variety","Structured, semi-structured (JSON, XML, logs, API data), unstructured (80–90%). → **NoSQL**; challenge = integration."],
+["L02","Veracity","Accuracy and trustworthiness. Issues: missing, duplicate, incorrect/noisy, inconsistent, bias. **Garbage in → garbage out.** → data engineering."],
+["L02","Value","Data has no value on its own: raw data → information → analytics → knowledge → decision → business value. → analytics/AI."],
+["L02","Dominant V by industry","Uber = **velocity**; Netflix = variety & value; banks (fraud) = velocity & veracity."],
+["L02","Camera volume (Lec 02)","500 cameras × 2 GB/day = **1 TB/day** = 30 TB/month = **365 TB/year**."],
+["L02","Camera velocity (Lec 02)","2,000 MB ÷ 86,400 s ≈ 0.023 MB/s per camera × 500 ≈ **11.5 MB/s ≈ 690 MB/minute**."],
+
+/* ---------------- Lecture 03 ---------------- */
+["L03","Data acquisition","Collecting raw data from many sources with automated methods for analysis, storage and decisions."],
+["L03","Acquisition lifecycle","Sources → Collection → Transfer → Storage → Processing → Analytics & Value."],
+["L03","Three source types","Human-generated · Machine-generated (**no human involvement**) · Enterprise (ERP, CRM, databases, logs)."],
+["L03","Six acquisition methods","Batch · Streaming · API · Database extraction · File-based · Sensor."],
+["L03","Batch vs streaming","Batch: periodic, higher latency, simpler, reports and model training. Streaming: continuous, low latency, event-driven, monitoring/alerts. **Complementary.**"],
+["L03","Streaming tools","Kafka, Flink, Kinesis, Spark Streaming."],
+["L03","API acquisition","Request data from an external service with **GET/POST/PUT/DELETE**, usually get JSON back."],
+["L03","Database extraction","Connect, query, pull only what you need: **full or incremental**, CDC."],
+["L03","File-based","Simplest and most common: CSV, Excel, JSON, logs."],
+["L03","Acquisition challenges","Massive volume, high velocity, high variety, data quality, connectivity, security & privacy."],
+["L03","Data integration","Combining many sources into a **unified, consistent, reliable view**; without it: data silos."],
+["L03","Integration challenges","Different formats, different schemas, data quality, data silos, scalability, security."],
+["L03","Schema mapping","Analyse source schemas → mapping rules (userId→id, fullName→name) → transform → validate & clean → load."],
+["L03","Transformation steps","Cleaning → Standardization → Conversion → Enrichment → Validation."],
+["L03","ETL","Extract → **Transform → Load** into a data **warehouse**; structured, strict quality, compliance, reporting."],
+["L03","ELT","Extract → **Load raw** into a data **lake** → transform inside the platform; huge diverse data, real time, ML."],
+["L03","Engineering trade-offs","Cost, performance, scalability, complexity, governance, reliability. **No one-size-fits-all.**"],
+["L03","Quality controls","Validation, cleaning, deduplication, governance, monitoring, metrics."],
+
+/* ---------------- Lecture 04 ---------------- */
+["L04","Single server problems","Storage limits, processing bottlenecks, expensive scaling, single point of failure, difficult recovery."],
+["L04","Hadoop definition (Lec 04)","Open-source framework to **store and process very large datasets on clusters of commodity computers**. Not a DB, not Big Data: an **ecosystem**."],
+["L04","Design philosophy","Scale out not up · expect hardware failures · move compute close to data · commodity hardware · parallel · open."],
+["L04","Core three layers","**HDFS** (storage) · **MapReduce** (processing) · **YARN** (resource management)."],
+["L04","NameNode vs DataNode","NameNode = **metadata** (file names, block locations, permissions). DataNode = **the blocks**. Data is replicated."],
+["L04","MapReduce phases","Input splits → **Map** → intermediate key-value pairs → **Shuffle & Sort** (group same keys) → **Reduce** → output."],
+["L04","YARN","ResourceManager (global: allocation, scheduling, monitoring) + NodeManager (per node: CPU, memory, disk, network)."],
+["L04","Hive vs Pig","Hive: **SQL (HiveQL)** for analysts. Pig: **Pig Latin** scripts for transformations (what, not how)."],
+["L04","HBase","Column-oriented **NoSQL** on HDFS for fast real-time random access."],
+["L04","Sqoop vs Flume","Sqoop: **RDBMS ↔ Hadoop**. Flume: **streaming data and logs** into Hadoop (Source → Channel → Sink)."],
+["L04","Oozie vs ZooKeeper","Oozie: **workflow scheduling** of jobs. ZooKeeper: **coordination** (configuration, leader election, sync)."],
+["L04","Spark","Fast **in-memory** engine for analytics, ML and streaming. Doesn't replace Hadoop: **integrate, don't replace**."],
+["L04","Data flow","Ingestion (Flume/Sqoop) → Storage (HDFS) → Processing (MapReduce/Spark) → Access (Hive/HBase) → Decision support."],
+["L04","RDBMS vs Hadoop","RDBMS: OLTP, ACID, fixed schema, scale up. Hadoop: OLAP, schema-on-read, scale out, built-in fault tolerance."],
+["L04","Camera calc (Lec 04)","5,000 cameras × 2 GB/hour = **10 TB/hour = 240 TB/day = 7.2 PB/month** → architectural answer."],
+["L04","Hadoop trade-offs","Gains: horizontal scaling, fault tolerance, lower cost, massive storage. Costs: complexity, coordination, management, many tools."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["Lm1","Which data is the largest by volume?",["Machine generated","Human generated","Enterprise emails","Tweets"],"Sensors and logs dwarf human-made data."],
+["Lm1","JSON and XML are:",["Semi-structured","Structured","Unstructured","Relational"],"Partial structure."],
+["Lm1","Roughly how much data is unstructured?",["80%","20%","50%","5%"],"≈ 80%."],
+["Lm1","\"Why did sales drop?\" is:",["Diagnostic","Descriptive","Predictive","Prescriptive"],"Why it happened."],
+["Lm1","\"What should we do?\" is:",["Prescriptive","Predictive","Diagnostic","Descriptive"],"Action."],
+["Lm1","The first stage of Big Data analytics:",["Identifying the problem","Visualising","Pre-processing","Analytics"],"Problem first."],
+["Lm1","HDFS block size on the slide:",["128 MB","64 KB","1 GB","512 MB"],"512 MB → 4 blocks."],
+["Lm1","WORM means:",["Write Once Read Many","Write Often Read Minimal","Work On Remote Machines","Write Only Raw Memory"],"HDFS storage model."],
+["Lm1","Which is true?",["Hadoop is a framework, not a database","Hadoop is a database","Hadoop is Big Data","Hadoop needs a schema"],"From the slide."],
+["Lm1","Sqoop is for:",["Moving data between RDBMS and Hadoop","Machine learning","SQL queries","Data flow scripts"],"RDBMS ↔ Hadoop."],
+["Lm1","Mahout is for:",["Machine learning","SQL","Log ingestion","Coordination"],"ML library."],
+["Lm1","Smart meters every 15 minutes give, per million meters per day:",["96 million reads","1 million reads","15 million reads","24 million reads"],"4 × 24 × 1M."],
+["L00","The I/O bottleneck appears when:",["The working set exceeds RAM","Data is structured","There are few writes","The schema is fixed"],"Random disk seeks."],
+["L00","Cost ∝ N^1.8 describes:",["Scale-up","Scale-out","Shared-nothing","Schema-on-read"],"Superlinear cost."],
+["L00","2PC belongs to which wall?",["ACID concurrency tax","Schema rigidity","I/O bottleneck","Scale-up"],"Distributed commit."],
+["L00","Sparse attributes and nested arrays break:",["Schema rigidity","Scale-out","Shared-nothing","Data lakes"],"Fixed tables."],
+["L00","ISO/IEC 20546:2019 says Big Data is too…",["large, fast, diverse or changeable","old, slow or small","structured","expensive"],"The definition."],
+["L00","The 4Vs of Lecture 00 include:",["Variability","Veracity","Value","Visualization"],"NIST."],
+["L00","Schema-on-read:",["Store raw, apply structure when reading","Define tables before storing","Validate before storing","Normalise to 3NF"],"Data first."],
+["L00","Shared-nothing means each node:",["Has its own CPU, memory and storage","Shares one disk","Shares memory","Is a mainframe"],"Network only."],
+["L00","The midterm is worth:",["20%","40%","10%","30%"],"Week 6."],
+["L02","The original 3Vs:",["Volume, Velocity, Variety","Volume, Value, Veracity","Variety, Veracity, Value","Velocity, Value, Volume"],"Veracity and value were added."],
+["L02","Velocity is best handled by:",["Spark Streaming / Kafka","HDFS","NoSQL","ETL governance"],"Real time."],
+["L02","Variety is best handled by:",["NoSQL","Kafka","HDFS replication","MapReduce"],"Many types."],
+["L02","Garbage in → garbage out is about:",["Veracity","Velocity","Volume","Variety"],"Quality."],
+["L02","Uber's dominant V:",["Velocity","Volume","Variety","Value"],"Real time."],
+["L02","500 cameras × 2 GB/day per year:",["365 TB","30 TB","1 TB","7.2 PB"],"1 TB × 365."],
+["L02","All 500 cameras produce about:",["11.5 MB/s","0.023 MB/s","2 GB/s","690 MB/s"],"690 MB per minute."],
+["L02","Share of world data created in the last two years:",["90%","10%","50%","25%"],"From the slide."],
+["L03","Machine-generated data means:",["No human involvement","Created by users","From ERP","From email"],"Sensors, devices."],
+["L03","A daily load of yesterday's sales:",["Batch","Streaming","Sensor","Web scraping"],"Periodic."],
+["L03","Fraud detection at swipe time:",["Streaming","Batch","File-based","Database full extract"],"Real time."],
+["L03","The simplest and most common acquisition method:",["File-based","Streaming","Sensor","API"],"CSV, Excel, JSON."],
+["L03","CDC relates to:",["Incremental database extraction","Sensors","APIs","Visualisation"],"Change data capture."],
+["L03","Combining sources into one consistent view:",["Data integration","Data acquisition","Visualisation","Replication"],"Unified view."],
+["L03","userId → id is an example of:",["Schema mapping","Enrichment","Deduplication","Streaming"],"Mapping rules."],
+["L03","First transformation step:",["Cleaning","Validation","Enrichment","Conversion"],"Cleaning → … → validation."],
+["L03","ETL loads into a:",["Data warehouse","Data lake","Kafka topic","Spreadsheet"],"Transform first."],
+["L03","ELT suits:",["Huge, diverse data and ML","Strict compliance reporting only","Tiny datasets","Paper records"],"Load raw first."],
+["L03","\"No one-size-fits-all\" refers to:",["Engineering trade-offs","ETL only","Sensors","APIs"],"Cost, performance, …"],
+["L04","Hadoop's three core layers:",["HDFS, MapReduce, YARN","Hive, Pig, HBase","Sqoop, Flume, Oozie","Spark, Kafka, Flink"],"Storage, processing, resources."],
+["L04","The NameNode stores:",["Metadata","Data blocks","SQL tables","Logs"],"DataNodes hold blocks."],
+["L04","The MapReduce phase that groups identical keys:",["Shuffle & Sort","Map","Reduce","Input split"],"Between map and reduce."],
+["L04","YARN's global component:",["ResourceManager","NodeManager","NameNode","DataNode"],"NodeManager is per node."],
+["L04","SQL on Hadoop:",["Hive","Pig","Flume","ZooKeeper"],"HiveQL."],
+["L04","Log and streaming ingestion:",["Flume","Sqoop","Oozie","Hive"],"Source → Channel → Sink."],
+["L04","Leader election and configuration:",["ZooKeeper","Oozie","YARN","Pig"],"Coordination."],
+["L04","Scheduling a chain of jobs:",["Oozie","ZooKeeper","HBase","Sqoop"],"Workflows."],
+["L04","Fast random access NoSQL on HDFS:",["HBase","Hive","Pig","Mahout"],"Column-oriented."],
+["L04","Hadoop vs Spark:",["Integrate, don't replace","Spark replaces Hadoop","Hadoop replaces Spark","They can't work together"],"Spark adds in-memory speed."],
+["L04","RDBMS is mainly:",["OLTP with ACID","OLAP with schema-on-read","Scale-out by default","Unstructured"],"Transactions."],
+["L04","5,000 cameras × 2 GB/hour per month:",["7.2 PB","240 TB","10 TB","72 PB"],"240 TB × 30."],
+["L04","Hadoop's design philosophy says:",["Scale out not up","Scale up not out","Avoid failures by buying better hardware","Move data to compute"],"Commodity clusters."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("bdfc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bdfc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>
