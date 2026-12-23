@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning - Final Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#c00000;--accent-soft:#fbe9e9;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#ff5a5a;--accent-soft:#3a1d22;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{position:absolute;top:10px;right:14px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600;padding-right:56px}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Final Flashcards &amp; Quiz<small>Machine Learning · Lectures 1–9 (labs not included) · Made by Sherif</small></h1></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"L1":"Lec 1 · Intro","L2":"Lec 2 · KNN & evaluation","L3":"Lec 3 · Trees & RF","L4":"Lec 4 · Naive Bayes","L5":"Lec 5 · Linear regression","L6":"Lec 6 · Logistic regression","L7":"Lec 7 · Neural networks","L8":"Lec 8 · Clustering","L9":"Lec 9 · Deep learning"};
+
+const CARDS = [
+/* ---------------- Lecture 1 ---------------- */
+["L1","AI vs ML vs DL vs Data Science","**DL** sits inside **ML**, which sits inside **AI**. **Data Science** is a separate circle that overlaps them."],
+["L1","Classical programming vs ML","Classical: **Rules + Data → Answers**.\nML: **Data + Answers → Rules**."],
+["L1","Two ways humans decide, and which one ML copies","By logic and reasoning, or **from experience**. ML copies learning from experience (data)."],
+["L1","Features vs label","**Features** (x) = input columns. **Label** (y) = the column we want to predict."],
+["L1","Dimensionality","The number of **features** only. The label is not counted."],
+["L1","Algorithm vs model","The **algorithm** is the method; the **model** is what training produces (the learned parameters)."],
+["L1","The three ML types","**Supervised**: labeled data. **Unsupervised**: unlabeled data. **Reinforcement**: no prepared data; an agent acts in an environment and gets reward or penalty."],
+["L1","Supervised: training vs testing","Training: x + y → parameters. Testing: x + parameters → predicted y."],
+["L1","Classification vs regression","**Classification**: output is one category from a fixed set. **Regression**: output is a continuous number."],
+["L1","Where does logistic regression belong?","Under **classification**, despite its name."],
+["L1","Unsupervised learning in one line","No labels: it can't say what something is, but it groups things that belong together (clustering)."],
+["L1","ML vs deep learning: the practical difference","Who extracts the features: **you, by hand** in ML; **the network itself** in DL."],
+["L1","Why an ML project is a cycle","After production the model decays over time, so you monitor and retrain."],
+
+/* ---------------- Lecture 2 ---------------- */
+["L2","The 7-step ML pipeline","Data Collection → Preprocessing → Feature Engineering & Selection → Model Selection → Training → Evaluation → Deployment & Monitoring."],
+["L2","Preprocessing includes","Cleaning (missing, duplicates, noise), transformation (normalisation, standardisation, encoding), splitting (train / validation / test)."],
+["L2","Feature types","Numerical (**continuous** / **discrete**), categorical (**nominal** / **ordinal**), text, image, time-series."],
+["L2","Nominal vs ordinal","Nominal: no order (country). Ordinal: meaningful order (High School < Bachelor < Master)."],
+["L2","Overfitting vs underfitting","**Overfitting**: memorises training data and noise, fails on new data. **Underfitting**: hasn't learned enough. Goal: **generalisation**."],
+["L2","KNN in three words","**Non-parametric**, **instance-based**, **lazy** (no training; work happens at prediction time)."],
+["L2","KNN steps","1 choose K · 2 find the K nearest by distance · 3 count each class · 4 majority vote."],
+["L2","Euclidean / Manhattan / Minkowski / Hamming","Euclidean √Σ(x−y)² · Manhattan Σ|x−y| · Minkowski (Σ|x−y|^q)^(1/q) · Hamming = number of differing values (categorical)."],
+["L2","How to choose K","Experimentally: start at 1, measure test error, add 2, keep the lowest. Use **odd** K to avoid ties."],
+["L2","Effect of K on the boundary","K = 1 → jagged (every point its own neighbourhood). Larger K → **smoother**. K = N → one neighbourhood."],
+["L2","Why normalise for KNN?","Distance-based: a large-range feature dominates. Min-max: (X − Min)/(Max − Min) → 0..1."],
+["L2","Accuracy and its weakness","(TP + TN)/total. Misleading on **imbalanced** data."],
+["L2","TP / TN / FP / FN","FP: said positive, was negative. FN: said negative, was positive."],
+["L2","Precision","TP / (TP + FP): of predicted positives, how many are real."],
+["L2","Recall","TP / (TP + FN): of real positives, how many were found."],
+["L2","F1","2PR / (P + R): harmonic mean of precision and recall."],
+["L2","Macro-F1","Compute F1 per class, then average. Confusion matrix is n × n for n classes."],
+["L2","Revision Q2 numbers","TP 105, FP 15, TN 55, FN 10 → Acc 0.8649, P 0.875, R 0.913, F1 ≈ 0.894."],
+["L2","Revision Q1 (KNN)","S = (78, 7). Nearest: 2.236 B, 3.000 B, 7.071 A. K = 1 → B, K = 3 → B."],
+["L2","Sheet 1 Q1 (5-NN Iris)","Point (5.2, 3.1): 5 nearest = 4 Setosa + 1 Versicolor → **Setosa**."],
+
+/* ---------------- Lecture 3 ---------------- */
+["L3","Decision tree definition","An efficient **non-parametric** method for classification and regression; a hierarchical structure using **divide-and-conquer**."],
+["L3","Root / internal / leaf","Root: all data. Internal: feature decisions. Leaf: class label or prediction."],
+["L3","How a tree is built","**Greedy, top-down, recursive partitioning** (the number of possible trees is exponential)."],
+["L3","Four ways to choose a split","Random, Least-Values, Most-Values, **Max-Gain**. ID3 uses Max-Gain → purest children."],
+["L3","Entropy","H = −Σ p log₂ p. One class → **0** (min impurity). 50/50 → **1** (max)."],
+["L3","Entropy values to memorise","9/5 → 0.940 · 3/2 → 0.971 · 2/1 → 0.918 · 3/1 → 0.811 · 4/0 → 0 · 3/3 → 1."],
+["L3","Information gain","Gain(S, A) = Entropy(S) − Σ (|Sv|/|S|)·Entropy(Sv). Largest gain wins."],
+["L3","X/Y example","E(Y) = 1. AI 2/2 → 1, Math 0/2 → 0, CS 2/0 → 0. E(Y, X) = 4/8·1 = 0.5. Gain = 0.5."],
+["L3","Play Tennis root gains","Outlook **0.246** > Humidity 0.151 > Wind 0.048 > Temp 0.029 → split on Outlook."],
+["L3","Play Tennis final tree","Outlook: Sunny → Humidity (High No, Normal Yes) · Overcast → Yes · Rain → Wind (Strong No, Weak Yes)."],
+["L3","Inside Sunny","Gain: Humidity .97, Temp .57, Wind .02 → Humidity."],
+["L3","When to stop splitting","Every attribute is on the path, or all examples in the leaf share a label."],
+["L3","Edibility (Sheet 1 Q3 / Revision Q3)","H(S) = 1. IG(Color) = 0.6667, IG(Flavor) = 0.0817 → Color. Red Yes, Blue No, Green → Flavor (Grape Yes, Cherry No)."],
+["L3","Five tree limitations","Overfitting (high variance), instability, bias toward many-level features, greedy (local optima), lack of smoothness."],
+["L3","Three kinds of noise","Same attributes with different labels; wrong values from acquisition/preprocessing; wrong label (+ instead of −)."],
+["L3","Ensemble learning","Combining multiple models instead of one. Two methods: **bagging** and **boosting**."],
+["L3","Bagging vs boosting","Bagging: parallel models on random subsets **with replacement**. Boosting: **sequential**, each fixes the previous one's errors (AdaBoost, XGBoost)."],
+["L3","Bagging steps","Random subset → bootstrapping (with replacement, row sampling) → independent training → prediction → aggregation (vote / average)."],
+["L3","Random forest","Supervised ensemble of decision trees on random subsets; reduces overfitting; classification (majority vote) and regression (average)."],
+["L3","Random forest 6 steps","Pick K random points → build a tree → choose N trees → repeat → predict with each → combine (vote / average)."],
+
+/* ---------------- Lecture 4 ---------------- */
+["L4","Spam detector counts","\"Buy\": 20 spam, 5 not → 80%. \"Cheap\": 15 vs 10 → 60%. Both: 12 vs 0 → 100%."],
+["L4","Naive Bayes definition","Supervised, **probabilistic**, multi-class; simple, fast, needs less data, less prone to overfitting."],
+["L4","Naive Bayes applications","Spam filtering, sentiment analysis, document classification, medical diagnosis, recommendation systems."],
+["L4","Bayes rule","P(A|B) = P(B|A)·P(A) / P(B), from P(A,B) = P(A|B)P(B) = P(B|A)P(A)."],
+["L4","Posterior, likelihood, prior","P(C|X) posterior = P(X|C) likelihood × P(C) prior / P(X)."],
+["L4","MAP","Maximum A Posteriori: drop P(X) and pick argmax P(X|C)·P(C)."],
+["L4","The naive assumption","Features are **independent** given the class: P(X|C) = Π P(xᵢ|C)."],
+["L4","Likelihood from a table","Count of the value with the class ÷ **class count** (P(Sunny|Yes) = 2/9, not 2/14)."],
+["L4","Play Tennis test","x = (Sunny, Cool, High, Strong): Yes 0.0053, No 0.0206 → **No**."],
+["L4","Animal example","(Cow, Medium, Black): Yes 3/8·2/8·3/8·8/14 = 0.0200, No 2/6·2/6·1/6·6/14 = 0.0079 → **Yes**."],
+["L4","Stolen cars (Sheet 1 Q2 / Revision Q4)","(Red, SUV, Domestic): Yes 0.5·0.6·0.2·0.4 = 0.024, No 0.5·0.4·0.6·0.6 = 0.072 → **No**."],
+["L4","Zero-probability problem","One zero likelihood makes the whole product zero."],
+["L4","Laplace correction","Add 1 to each case; denominator + number of values: low 0/1000 → 1/1003, medium 991/1003, high 11/1003."],
+
+/* ---------------- Lecture 5 ---------------- */
+["L5","Linear regression definition","Models the relationship between a dependent variable and one or more independent variables by fitting a **straight line**."],
+["L5","Univariate","Linear regression with one variable: one input x → one output y."],
+["L5","Line equation","Y = bX + a: b = slope, a = intercept."],
+["L5","Hypothesis","hθ(x) = θ0 + θ1x. θ0, θ1 = parameters / weights."],
+["L5","Cost function","J(θ0, θ1) = (1/2m) Σ (hθ(x⁽ⁱ⁾) − y⁽ⁱ⁾)². Squared error. Goal: minimise J."],
+["L5","J(θ1) example","Data (1,1)(2,2)(3,3), h = θ1x: J(0) ≈ 2.3, J(0.5) ≈ 0.58, J(1) = 0."],
+["L5","Shape of J for linear regression","A **convex** bowl (one minimum). Shown as a 3D surface or a contour plot."],
+["L5","Optimisation strategies","1: random search (very bad idea). 2: follow the gradient (steepest descent)."],
+["L5","Gradient descent rule","θj := θj − α · ∂J/∂θj, repeat until convergence, update all θ **simultaneously**."],
+["L5","The two derivatives","∂J/∂θ0 = (1/m)Σ(h − y). ∂J/∂θ1 = (1/m)Σ(h − y)·x. No x for θ0 because x0 = 1."],
+["L5","Slope sign → θ","Positive slope → θ **decreases**. Negative slope → θ **increases**."],
+["L5","Learning rate","Too large → overshoot, may not converge. Too small → slow, expensive. Common: 0.001, 0.003, **0.01 (default)**, 0.03, 0.1, 0.3."],
+["L5","Debugging GD","Plot J vs iterations: J must fall every iteration; if it rises → **decrease α**."],
+["L5","Salary example iteration 1","θ = (0, 0), α = 0.001: J = 36.75, θ0 = 0.0075, θ1 = 0.04425."],
+["L5","Revision Q5","θ = (1, 1), α = 0.01: Σ(h−y) = −18, Σ(h−y)x = −50, J = 86/8 = 10.75 → θ0 = 1.045, θ1 = 1.125."],
+["L5","Sheet 2 Q1","θ = (10, 5), α = 0.01: iter 1 → (10.4, 7.075); iter 2 → (10.69225, 8.5075)."],
+["L5","Matrix form","x0 = 1, hθ(x) = θᵀx. [1 x] × [θ0; θ1] gives all predictions; h = −7 + 3x on 21, 31, 45, 11 → 56, 86, 128, 26."],
+["L5","Batch GD","Updates once per **epoch** after all examples. Heavy on memory, rarely used."],
+["L5","SGD","Updates after **every example**. Faster, noisy (high variance), may escape local minima."],
+["L5","Mini-batch GD","Small batches (32, 64, 128, 256). **Most common in deep learning.**"],
+["L5","Multivariate notation","m = examples, n = features, x⁽ⁱ⁾ = example i, xⱼ⁽ⁱ⁾ = feature j of example i. hθ = θᵀx with x0 = 1."],
+["L5","Feature scaling","Bring features to about −1 ≤ xⱼ ≤ 1 so GD converges faster. **Not** x0."],
+/* ---------------- Lecture 6 ---------------- */
+["L6","Why not linear regression for classification?","Its output can be **above 1 or below 0**, so it is not a probability."],
+["L6","Logistic regression in one line","A **classification** model: sigmoid of θᵀx gives a probability, then a threshold (0.5) gives the class."],
+["L6","Why is it called regression?","It starts with a **linear regression equation**, then feeds the result into the sigmoid."],
+["L6","Sigmoid","g(z) = 1 / (1 + e^(−z)). g(0) = **0.5**, large positive z → 1, large negative z → 0."],
+["L6","What does hθ(x) mean?","**P(y = 1 | x; θ)**. And P(y = 0 | x; θ) = 1 − hθ(x)."],
+["L6","When do we predict y = 1?","hθ(x) ≥ 0.5, which is the same as **θᵀx ≥ 0**. The sign of z is enough."],
+["L6","Boundary for θ = [−5, 1, 1]","The line **x1 + x2 = 5**. y = 1 when x1 + x2 ≥ 5."],
+["L6","How do you get a circular boundary?","Add squared features. θ = [−0.6, 0, 0, 1, 1] with x1², x2² → **x1² + x2² = 0.6**."],
+["L6","Odds and log-odds","odds = p / (1 − p), any positive value. log(odds) = **θᵀx**, any real number."],
+["L6","Bank example (credit score 8000)","z = 0.73257 − 9.9238e−5 × 8000 = −0.06134 → p = 0.4846 → default = **0**."],
+["L6","p(y|x;θ) in one equation","h^y · (1 − h)^(1 − y). If y = 1 it is h; if y = 0 it is 1 − h."],
+["L6","Maximum likelihood","Likelihood = the product of p over all examples. **Maximise** it = minimise its negative (the loss)."],
+["L6","Log loss","J = −(1/m) Σ [ y log h + (1 − y) log(1 − h) ]."],
+["L6","Cost when y = 1 and h → 0","**→ ∞**. −log h: a confident wrong answer is punished heavily."],
+["L6","Why take the log of the likelihood?","Easier to differentiate, and log is **monotone** so the minimum stays in the same place."],
+["L6","GD for logistic vs linear regression","Same form: θj −= (α/m) Σ(h − y)xj. Only **h** differs (sigmoid)."],
+["L6","One-vs-all","K classes → **K binary classifiers** (class k vs the rest). Predict the class with the largest h: winner takes all."],
+["L6","Sheet 2 Q6 (height 70, weight 100)","z = −6 + 0.05·70 + 0.04·100 = 1.5 → p ≈ **0.818** → overweight (1)."],
+
+/* ---------------- Lecture 7 ---------------- */
+["L7","What a neuron computes","z = f(b + Σ xᵢwᵢ): weighted sum + bias, then an activation function."],
+["L7","Why activation functions?","To learn **non-linear** patterns, and to keep outputs in a useful range."],
+["L7","Tanh, ReLU, sigmoid: ranges","Tanh −1 to 1 · ReLU = max(0, z), 0 to ∞ · sigmoid 0 to 1."],
+["L7","Single layer perceptron","One input layer + one output layer, **no hidden layers**."],
+["L7","Perceptron update rule","Only if y' ≠ y: **w = w + η(y − y')x**, with x0 = 1 for the bias weight."],
+["L7","Lecture's perceptron example: final weights","**(−2, 2, 2)**. One update, at sample 3 (f = 1 if net ≥ 0, else −1)."],
+["L7","Sheet 2 Q3","Final weights **(0, −2, 0)**; [1, 1] → net = −2 → class **0** (f = 1 only if net > 0)."],
+["L7","OR, AND, NOT weights (bias first)","OR: −10, 20, 20 · AND: −30, 20, 20 · NOT: 10, −20."],
+["L7","Why can't one perceptron do XOR?","It is **not linearly separable**: no single line splits the two classes. You need a hidden layer."],
+["L7","XNOR with a hidden layer","a1 = x1 AND x2, a2 = (NOT x1) AND (NOT x2), output = **a1 OR a2**."],
+["L7","\"3-layer neural net\" means","**2 hidden** layers + output. The input layer is not counted."],
+["L7","How many input and output units?","Inputs = number of features. Outputs = 1 for binary, **K** for K classes."],
+["L7","Size of Θ⁽ʲ⁾","**s(j+1) × (s(j) + 1)**. Example: 2 units → 4 units gives 4 × 3."],
+["L7","The four learning steps","Forward propagation → compute loss → backward propagation → **weight update** W = W − α ∂L/∂W."],
+["L7","Chain rule for one sigmoid neuron","∂L/∂W = (ŷ − y) · ŷ(1 − ŷ) · x."],
+["L7","One-neuron example (x = 2, 3; W = 0.5, −0.4; b = 1; y = 1; α = 0.1)","z = 0.8, ŷ ≈ 0.69 → W1 = **0.51326**, W2 = **−0.38011**."],
+["L7","2-2-2 network: new w5","∂E/∂w5 = 0.7414 × 0.1868 × 0.5933 = 0.0822 → w5 = 0.4 − 0.5(0.0822) = **0.3589**."],
+["L7","net vs out","net = weighted sum + bias. out = sigmoid(net). The next layer receives **out**."],
+["L7","Sheet 2 Q2","out ≈ 0.7537, E ≈ 0.2766, w5 ≈ **0.3916**, w6 ≈ **0.4416** (η = 0.1)."],
+
+/* ---------------- Lecture 8 ---------------- */
+["L8","Clustering","**Unsupervised**: group similar points. Similar inside a cluster, different from other clusters. No labels."],
+["L8","Four applications of clustering","Document classification, customer segmentation, cyber profiling, image segmentation."],
+["L8","Types of clustering","Hierarchical (agglomerative / divisive), probabilistic, **disjoint (k-means)**, overlapping."],
+["L8","K-means steps","Pick K random centroids → assign each point to the nearest → centroid = **mean** of its points → repeat until nothing moves."],
+["L8","When does k-means stop?","When **no point changes cluster**."],
+["L8","Euclidean, squared, Manhattan for (2, 3) and (6, 7)","5.66 · 32 · 8."],
+["L8","Chebyshev distance","**max** |xᵢ − yᵢ|. For (2, 5) and (6, 7) it is 4."],
+["L8","Effect of squared Euclidean","Same order of distances, but **more weight to outliers**."],
+["L8","Normalised Euclidean","Each squared difference is multiplied by 1/σ²: dimensions are weighted by the inverse of their variability."],
+["L8","Lecture's k-means example","{1, 4, 5, 6} and {2, 3}. Centroids (183.5, 72.25) and (169, 58). Stable at iteration 2."],
+["L8","K-means advantages","Easy, scalable, guaranteed to converge, general, memory-efficient (stores only centroids)."],
+["L8","K-means disadvantages","Must choose **K** in advance; sensitive to **outliers** and to **initialisation** (local optimum)."],
+["L8","Agglomerative vs divisive","Agglomerative: **bottom-up**, merge. Divisive: **top-down**, split."],
+["L8","Reading a dendrogram","The **lower** two groups merge, the more similar they are."],
+["L8","Single, complete, average linkage","Distance between clusters = **min**, **max**, **mean** of the point-to-point distances."],
+["L8","Complete linkage: which pair do you merge?","Still the **smallest** number in the matrix. The max is only used when updating distances."],
+["L8","Lecture's hierarchical example","A-C at 1.00, D-E at 1.41, AC-B at 2.00, all at 5.10 → (((A, C), B), (D, E))."],
+["L8","Hierarchical vs k-means","Hierarchical needs no K and gives a dendrogram, but is heavy on large data and sensitive to metric and linkage."],
+
+/* ---------------- Lecture 9 ---------------- */
+["L9","Deep learning","A **subset of ML**: neural networks with many layers that learn patterns automatically from large data."],
+["L9","Four advantages of deep learning","High accuracy, **automated feature engineering**, scalability, flexibility."],
+["L9","CNN vs RNN","CNN: grid data (**images**). RNN: **sequences** (text, time series), with loops that keep information."],
+["L9","What do LSTM and GRU fix?","**Vanishing gradients** in RNNs."],
+["L9","GAN","Two competing networks: **generator** and **discriminator**. Used to create realistic data."],
+["L9","Autoencoder","**Unsupervised**: compress the input to a latent code, then rebuild it. Dimensionality reduction, anomaly detection."],
+["L9","Transformer","Built on **self-attention**; the backbone of modern NLP (GPT, BERT)."],
+["L9","Image as numbers","A matrix of values in [0, 255]. RGB: H × W × **3 channels**."],
+["L9","Three properties behind CNNs","Patterns are smaller than the image · the same pattern appears in different places · subsampling keeps the object (→ pooling)."],
+["L9","Convolution step","Put the filter on a patch, multiply element-wise, **add** → one number. Slide and repeat."],
+["L9","Output size formula","**(N + 2P − F)/S + 1**. Same formula for pooling with P = 0."],
+["L9","Output depth of a conv layer","The **number of filters**. (A filter's own depth = the input's depth.)"],
+["L9","Parameters of a conv layer","(F × F × input depth **+ 1**) × number of filters."],
+["L9","32 × 32 × 3, ten 5 × 5 filters, stride 1, pad 2","Output 32 × 32 × 10, parameters (75 + 1) × 10 = **760**."],
+["L9","Why zero-pad?","To stop the output shrinking too fast and keep the size. For stride 1: P = (F − 1)/2."],
+["L9","Max, mean, sub-sampling","Largest value of the block · average of the block · keep every other input. **No parameters**, depth unchanged."],
+["L9","The two halves of a CNN","**Feature extraction** (conv + ReLU + pooling), then **classification** (flatten → fully connected → softmax)."],
+["L9","Lecture's 1 × 28 × 28 example","26 → 13 → 11 → 5, then flatten 64 × 5 × 5 = **1600**."],
+["L9","Sheet 2 Q4","128 × 128 × 32, **2432** parameters, then 64 × 64 × 32 after pooling."],
+["L9","Sheet 2 Q5","Convolution → [−1 4 1; −2 1 1; −2 1 1]. Average pooling → [3.5 3.25; 2.5 2]."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["L1","Data + Answers → Rules describes:",["Machine learning","Classical programming","A database","A compiler"],"Classical programming is Rules + Data → Answers."],
+["L1","A dataset has 8 feature columns and 1 label. Its dimensionality is:",["8","9","1","7"],"Dimensionality counts features only."],
+["L1","Predicting tomorrow's temperature in °C is:",["Regression","Classification","Clustering","Reinforcement"],"A continuous number."],
+["L1","Grouping customers without any labels is:",["Unsupervised learning","Supervised classification","Regression","Reinforcement"],"No labels → unsupervised."],
+["L1","A robot learning to walk from rewards and penalties is:",["Reinforcement learning","Supervised learning","Clustering","Regression"],"Environment + feedback."],
+["L1","Logistic regression is used for:",["Classification","Regression only","Clustering","Dimensionality reduction"],"Despite the name, it classifies."],
+["L1","In deep learning, who extracts the features?",["The network itself","The engineer by hand","The database","Nobody, there are no features"],"In classic ML you hand-craft features."],
+["L2","Country (Egypt, Japan, Brazil) is:",["Nominal","Ordinal","Discrete","Continuous"],"Categories with no order."],
+["L2","A 1 to 5 star rating is:",["Ordinal","Nominal","Continuous","Text"],"Ordered categories."],
+["L2","100% training accuracy, 60% test accuracy suggests:",["Overfitting","Underfitting","Perfect generalisation","Too much data"],"It memorised the training data."],
+["L2","KNN is called lazy because:",["It does no training; work happens at prediction time","It is slow","It ignores data","It has no K"],"It only stores the data."],
+["L2","Euclidean distance between (1, 2) and (4, 6):",["5","7","25","3"],"√(9 + 16)."],
+["L2","Manhattan distance between (1, 2) and (4, 6):",["7","5","12","3"],"3 + 4."],
+["L2","Distance for categorical features:",["Hamming","Euclidean","Manhattan","Minkowski"],"Counts differing values."],
+["L2","Increasing K in KNN makes the boundary:",["Smoother","More jagged","Disappear","Circular"],"Larger K averages more neighbours."],
+["L2","Why should K be odd (binary)?",["To avoid ties","To run faster","To normalise","It must be prime"],"No 50/50 votes."],
+["L2","Min-max: X = 50, min = 0, max = 200. Scaled value:",["0.25","0.5","50","4"],"(50 − 0)/200."],
+["L2","TP = 30, FP = 10. Precision:",["0.75","0.25","0.3","1"],"30/40."],
+["L2","TP = 30, FN = 30. Recall:",["0.5","1","0.3","0.75"],"30/60."],
+["L2","P = 0.8, R = 0.8. F1:",["0.8","0.64","1.6","0.4"],"Equal P and R → F1 equals them."],
+["L2","In cancer screening, the worse error is usually:",["FN: a sick patient told healthy","FP","TN","TP"],"Missing a disease is worse."],
+["L2","Revision Q2 accuracy (TP 105, TN 55, total 185):",["0.8649","0.875","0.913","0.894"],"160/185."],
+["L2","Revision Q1 with K = 3 gives:",["B","A","A tie","C"],"B, B, A."],
+["L3","A decision tree is:",["Non-parametric, divide-and-conquer","Parametric and linear","Lazy","Unsupervised only"],"From the slide."],
+["L3","ID3 chooses the attribute with:",["Maximum information gain","Most values","Fewest values","Random choice"],"Max-Gain."],
+["L3","Entropy of 4 Yes, 0 No:",["0","1","0.5","0.811"],"Pure node."],
+["L3","Entropy of 2 Yes, 3 No:",["0.971","0.918","1","0.811"],"Same as 3:2."],
+["L3","Entropy(S) = 0.94, weighted entropy after split = 0.694. Gain:",["0.246","1.634","0.694","0.94"],"0.94 − 0.694."],
+["L3","Play Tennis root:",["Outlook","Humidity","Wind","Temperature"],"Largest gain 0.246."],
+["L3","Under Rain in the Play Tennis tree:",["Wind","Humidity","Temperature","Leaf Yes"],"Weak Yes, Strong No."],
+["L3","Day (Sunny, Mild, High, Weak):",["No","Yes","Unknown","Depends on Wind"],"Sunny → Humidity High → No."],
+["L3","Edibility: IG(Color) =",["0.6667","0.0817","0.9183","0.3333"],"1 − 1/3."],
+["L3","Removing one record completely changes the tree. Limitation:",["Instability","Overfitting","Lack of smoothness","Bias"],"Sensitive to small data changes."],
+["L3","\"Student ID\" chosen as root with huge gain. Limitation:",["Bias toward many-level features","Greedy","Instability","Noise"],"Many values → spurious gain."],
+["L3","Bootstrapping samples:",["With replacement","Without replacement","Only columns","Only the test set"],"A row can repeat."],
+["L3","AdaBoost and XGBoost are:",["Boosting","Bagging","Random forests","Distance metrics"],"Sequential error correction."],
+["L3","A random forest classifier combines trees by:",["Majority vote","Average","The deepest tree","Multiplying probabilities"],"Regression would average."],
+["L4","Naive Bayes is:",["Probabilistic and supervised","Distance-based","Tree-based","Unsupervised"],"From the slide."],
+["L4","P(B|A) = 0.6, P(A) = 0.5, P(B) = 0.75. P(A|B):",["0.4","0.3","0.6","0.9"],"0.6 × 0.5 / 0.75."],
+["L4","P(C) in Bayes for classification is the:",["Prior","Likelihood","Posterior","Evidence"],"Before seeing features."],
+["L4","Why can P(X) be ignored?",["It is the same for every class","It is always 1","It is zero","It is the prior"],"Same denominator."],
+["L4","\"Naive\" refers to:",["Assuming independent features","Ignoring the prior","Using one feature","No training"],"Conditional independence."],
+["L4","Play Tennis: P(Overcast | Yes):",["4/9","4/14","0/5","1/3"],"4 of the 9 Yes days."],
+["L4","Play Tennis: P(Play = No):",["5/14","9/14","5/9","1/2"],"5 No days of 14."],
+["L4","x = (Sunny, Cool, High, Strong) is classified:",["No","Yes","Tie","Unknown"],"0.0206 > 0.0053."],
+["L4","Cars (Red, SUV, Domestic): P(No|X) ∝",["0.072","0.024","0.12","0.36"],"0.5 × 0.4 × 0.6 × 0.6."],
+["L4","Cars: P(Red | Yes):",["3/5","2/5","3/10","1/2"],"Rows 1, 3, 10 among 5 Yes."],
+["L4","A likelihood of 0/5 causes:",["The zero-probability problem","Overfitting","Underfitting","A tie"],"The product becomes 0."],
+["L4","Laplace, 3 values, counts 0, 990, 10 of 1000. P(high):",["11/1003","10/1000","11/1001","10/1003"],"+1 each, denominator + 3."],
+["L5","In hθ(x) = θ0 + θ1x, θ1 is the:",["Slope","Intercept","Learning rate","Cost"],"θ0 is the intercept."],
+["L5","Cost function of linear regression:",["(1/2m) Σ (h − y)²","(1/m) Σ |h − y|","1 − Σ p²","−Σ p log p"],"Squared error."],
+["L5","m = 2, errors 1 and 3. J:",["2.5","5","10","2"],"(1 + 9)/4."],
+["L5","Data (1,1)(2,2)(3,3), h = θ1x. Best θ1:",["1","0","0.5","2"],"J(1) = 0."],
+["L5","dJ/dθ = −5, α = 0.01. θ changes by:",["+0.05","−0.05","+5","0"],"θ − 0.01 × (−5)."],
+["L5","J rises each iteration. You should:",["Decrease α","Increase α","Stop: converged","Add features"],"α too large."],
+["L5","Default learning rate on the slide:",["0.01","0.1","0.001","1"],"0.01 (default)."],
+["L5","Why no x in the θ0 update?",["x0 = 1","θ0 is fixed","α = 0","Error in the formula"],"The bias feature is 1."],
+["L5","Revision Q5 new θ0:",["1.045","1.125","0.955","1.18"],"1 + 0.0025 × 18."],
+["L5","Sheet 2 Q1 θ1 after iteration 1:",["7.075","10.4","5.83","8.5075"],"5 + 0.0025 × 830."],
+["L5","Salary example: cost at θ = (0, 0):",["36.75","73.5","294","9.19"],"294 / 8."],
+["L5","Updates after every single example:",["SGD","Batch","Mini-batch","Random search"],"Stochastic."],
+["L5","Most common GD variant in deep learning:",["Mini-batch","Batch","SGD","Random search"],"From the slide."],
+["L5","1000 examples, batch 50: updates per epoch:",["20","1","50","1000"],"1000/50."],
+["L5","h = −7 + 3x, x = 31:",["86","93","56","100"],"−7 + 93."],
+["L5","Feature scaling target range:",["About −1 to 1","0 to 1000","Exactly 0","−100 to 100"],"−1 ≤ xⱼ ≤ 1, not x0."],
+["L5","x₂⁽³⁾ means:",["Feature 2 of example 3","Feature 3 of example 2","x to the power 3","θ2"],"Superscript = example."],
+["L6","Logistic regression outputs:",["A probability between 0 and 1","Any real number","A cluster number","A distance"],"The sigmoid squeezes θᵀx into 0..1."],
+["L6","θᵀx = 0. hθ(x) =",["0.5","0","1","Undefined"],"g(0) = 1/(1 + 1)."],
+["L6","θ = [−8, 2, 1], x = (3, 1). Prediction:",["0, because z = −1","1, because z = 7","1, because z = 1","0, because z = −8"],"−8 + 6 + 1 = −1 < 0."],
+["L6","θ = [−5, 1, 1]. Which point is on the boundary?",["(2, 3)","(5, 5)","(1, 1)","(0, 0)"],"x1 + x2 = 5."],
+["L6","p = 0.75. The odds:",["3","0.25","0.75","1.33"],"0.75 / 0.25."],
+["L6","hθ(x) = 0.35 where y = 1 means malignant. P(benign):",["0.65","0.35","0","0.5"],"1 − 0.35."],
+["L6","The cost function of logistic regression is:",["Log loss","Mean squared error","Entropy gain","Manhattan distance"],"−(1/m) Σ [y log h + (1 − y) log(1 − h)]."],
+["L6","y = 0 and h = 0.99. The cost is:",["Very large","Zero","Exactly 0.99","Negative"],"−log(1 − 0.99) = −log 0.01."],
+["L6","Maximising the likelihood is the same as:",["Minimising the negative likelihood","Minimising the likelihood","Maximising the cost","Setting θ = 0"],"The loss is the negative (log) likelihood."],
+["L6","One-vs-all with 5 classes trains:",["5 classifiers","1 classifier","4 classifiers","10 classifiers"],"One per class."],
+["L6","One-vs-all scores: cat 0.4, dog 0.7, bird 0.6. Prediction:",["Dog","Cat","Bird","None: they don't sum to 1"],"Largest h wins; they need not sum to 1."],
+["L6","A circular decision boundary comes from:",["Squared features","A larger α","More examples","A threshold of 0.9"],"x1² and x2² terms."],
+["L7","x = (2, 1), w = (1, −1), b = 0.5, identity activation. Output:",["1.5","0.5","3.5","1"],"2 − 1 + 0.5."],
+["L7","ReLU(−7) =",["0","−7","7","1"],"max(0, z)."],
+["L7","Which activation has range −1 to 1?",["Tanh","Sigmoid","ReLU","Step"],"Sigmoid is 0 to 1."],
+["L7","Perceptron, η = 1, y = 1, y' = 0, w = (0, 0, 0), x = (1, 2, −1). New w:",["(1, 2, −1)","(−1, −2, 1)","(0, 0, 0)","(1, 1, 1)"],"w + 1·(1 − 0)·x."],
+["L7","The perceptron predicts correctly. The weights:",["Stay the same","Increase by η","Decrease by η","Reset to 0"],"Update only when y' ≠ y."],
+["L7","A neuron g(−30 + 20x1 + 20x2) computes:",["AND","OR","XOR","NOT"],"Positive only when both are 1."],
+["L7","Which one needs a hidden layer?",["XNOR","AND","OR","NOT"],"Not linearly separable."],
+["L7","10 features, 4 classes. Input and output units:",["10 and 4","4 and 10","10 and 1","11 and 5"],"Features in, classes out."],
+["L7","Layer j has 5 units, layer j+1 has 3. Size of Θ⁽ʲ⁾:",["3 × 6","5 × 4","3 × 5","6 × 3"],"s(j+1) × (s(j) + 1)."],
+["L7","A \"2-layer neural net\" has:",["1 hidden layer","2 hidden layers","No hidden layer","3 hidden layers"],"The input isn't counted."],
+["L7","Sigmoid output ŷ = 0.9. ∂ŷ/∂z =",["0.09","0.9","0.1","0.81"],"0.9 × 0.1."],
+["L7","ŷ = 0.6, y = 0, x = 1. ∂L/∂W =",["0.144","0.24","0.6","−0.144"],"0.6 × 0.24 × 1."],
+["L7","∂L/∂W = −0.2, α = 0.5, W = 1. New W:",["1.1","0.9","0.8","1.2"],"1 − 0.5(−0.2)."],
+["L7","Backpropagation computes gradients using:",["The chain rule","Majority vote","Bayes' rule","Random search"],"From output back to input."],
+["L7","Sheet 2 Q3: the class of [1, 1]:",["0","1","Tie","−1"],"net = −2 ≤ 0."],
+["L8","Clustering is:",["Unsupervised","Supervised","Reinforcement","Regression"],"No labels."],
+["L8","The new centroid in k-means is:",["The mean of the cluster's points","The point nearest the centre","A random point","The largest point"],"It need not be a data point."],
+["L8","A cluster holds (1, 3) and (5, 7). Centroid:",["(3, 5)","(6, 10)","(4, 4)","(1, 7)"],"Mean of each coordinate."],
+["L8","Centroids (0, 0) and (10, 0). Point (4, 0) goes to:",["(0, 0)","(10, 0)","Both","Neither"],"4 < 6."],
+["L8","K-means gave different results on the same data because of:",["Different initial centroids","A different K each time","A different metric","Too many points"],"Sensitive to initialisation."],
+["L8","Chebyshev distance between (1, 1) and (4, 9):",["8","11","3","8.54"],"max(3, 8)."],
+["L8","Which measure exaggerates outliers?",["Squared Euclidean","Manhattan","Chebyshev","Hamming"],"Large distances get squared."],
+["L8","Everything starts as one cluster and is split:",["Divisive","Agglomerative","K-means","Overlapping"],"Top-down."],
+["L8","d(A, B) = 4, d(A, C) = 9. Single linkage d(A, BC):",["4","9","6.5","13"],"min."],
+["L8","The same with average linkage:",["6.5","4","9","13"],"(4 + 9)/2."],
+["L8","Two groups merge very low in the dendrogram. They are:",["Very similar","Very different","Outliers","Errors"],"Lower = more similar."],
+["L8","The main advantage of hierarchical over k-means:",["No need to choose K","Faster on huge data","Uses labels","Ignores distance"],"It is actually slower on large data."],
+["L8","Lecture's hierarchical example: the first merge:",["A and C","D and E","A and B","B and D"],"Smallest distance, 1.00."],
+["L9","Deep learning is:",["A subset of machine learning","Separate from ML","The same as data science","Only for images"],"DL ⊂ ML ⊂ AI."],
+["L9","Predicting the next word in a sentence suits:",["RNN","Autoencoder","Plain k-means","Max pooling"],"Sequential data."],
+["L9","Detecting tumours in scans suits:",["CNN","RNN","Naive Bayes","K-means"],"Images are grid data."],
+["L9","Generator vs discriminator:",["GAN","CNN","Transformer","LSTM"],"Two competing networks."],
+["L9","N = 10, F = 4, S = 2, P = 0. Output:",["4","3","6","7"],"(10 − 4)/2 + 1."],
+["L9","N = 14, F = 5, S = 1, P = 2. Output:",["14","10","12","18"],"14 + 4 − 5 + 1."],
+["L9","Input 28 × 28 × 3 with 20 filters of 3 × 3 (S 1, P 0):",["26 × 26 × 20","26 × 26 × 3","28 × 28 × 20","26 × 26 × 60"],"Depth = number of filters."],
+["L9","Parameters of that layer:",["560","540","180","200"],"(3·3·3 + 1) × 20."],
+["L9","Parameters in a 2 × 2 max-pooling layer:",["0","4","5","16"],"Nothing to learn."],
+["L9","Max pool on [[2, 9], [4, 1]]:",["9","4","16","2"],"The largest value."],
+["L9","Mean pool on [[2, 9], [4, 1]]:",["4","9","16","5"],"16/4."],
+["L9","Pooling a 12 × 12 × 8 map (2 × 2, stride 2) gives:",["6 × 6 × 8","6 × 6 × 4","12 × 12 × 4","6 × 6 × 2"],"Depth never changes."],
+["L9","The property that justifies pooling:",["Subsampling doesn't change the object","Patterns are small","Patterns repeat","Images have 3 channels"],"Property 3."],
+["L9","Flattening 7 × 7 × 64 gives:",["3136","448","49","4096"],"49 × 64."],
+["L9","Softmax on the last layer gives:",["Class probabilities that sum to 1","Feature maps","A binary step","Distances"],"Horse 0.2, zebra 0.7, dog 0.1."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("mlffc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mlffc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>

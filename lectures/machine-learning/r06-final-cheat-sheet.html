@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning - Final Cheat Sheet</title>
+<style>
+:root{--ink:#111;--muted:#555;--line:#cfd4dc;--code:#eef0f3;--w1:#1f5fa8;--w2:#0f7a55;--w3:#8a4b0f;--w4:#7a2e9a;--w5:#b00020;--bg:#fff}
+@media (prefers-color-scheme:dark){.h8c h3{color:#ff8fc0!important}.h9c h3{color:#8fb0ff!important}.h10c h3{color:#c9a4f5!important}.h11c h3{color:#8bd48b!important}.h6c h3{color:#5fd0d8!important}.h7c h3{color:#d6d65a!important}:root:not([data-print]){--ink:#e8ecf2;--muted:#9aa4b4;--line:#33405a;--code:#222b3c;--bg:#11161f;--w1:#6fa8ff;--w2:#4fd1a0;--w3:#f0a35e;--w4:#d39cf0;--w5:#ff7b8a}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:12.5px/1.38 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--w5);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:19px;margin:0}
+.top span{color:var(--muted);font-size:11.5px}
+.top .by{color:var(--ink)}
+.dl{display:inline-block;margin:6px 0 10px;padding:7px 14px;border-radius:8px;background:var(--w5);color:#fff;text-decoration:none;font-weight:600}
+.cols{column-count:3;column-gap:14px;column-rule:1px solid var(--line)}
+@media (max-width:900px){.cols{column-count:2}}
+@media (max-width:600px){.cols{column-count:1}body{font-size:14px}pre{white-space:pre-wrap}code{overflow-wrap:anywhere}}
+.wk{break-inside:avoid-column;break-after:avoid;color:#fff;font-weight:700;font-size:12.5px;padding:2px 7px;border-radius:4px;margin:6px 0 3px}
+.w8{background:#a3336b}.w9{background:#2b4fae}.w10{background:#6b3fa0}.w11{background:#2f6d2f}.h8c h3{color:#a3336b}.h9c h3{color:#2b4fae}.h10c h3{color:#6b3fa0}.h11c h3{color:#2f6d2f}
+.w6{background:#0b6e75}.w7{background:#5a5a00}.h6c h3{color:#0b6e75}.h7c h3{color:#5a5a00}
+.w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3)}.w4{background:var(--w4)}.w5{background:var(--w5)}.wt{background:#333}
+.b{break-inside:avoid;margin:0 0 5px}
+h3{font-size:11.8px;margin:5px 0 1px;text-transform:uppercase;letter-spacing:.02em}
+.h1c h3{color:var(--w1)}.h2c h3{color:var(--w2)}.h3c h3{color:var(--w3)}.h4c h3{color:var(--w4)}.h5c h3{color:var(--w5)}.htc h3{color:var(--ink)}
+p{margin:1px 0}
+ul{margin:1px 0;padding-left:13px}li{margin:0}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.92em}
+code{background:var(--code);padding:0 3px;border-radius:3px}
+pre{background:var(--code);padding:3px 5px;border-radius:4px;margin:2px 0;white-space:pre-wrap;line-height:1.28}
+table{border-collapse:collapse;width:100%;margin:1px 0 2px}
+td,th{border-bottom:1px solid var(--line);padding:1px 3px;text-align:left;vertical-align:top}
+th{font-size:.95em}
+.t{background:var(--code);border-left:3px solid var(--w5);padding:3px 6px;border-radius:0 4px 4px 0}
+.small{font-size:.92em;color:var(--muted)}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  :root{--ink:#000;--muted:#444;--line:#bbb;--code:#eceef1;--bg:#fff}
+  body{font-size:10pt;line-height:1.36}
+  .page{max-width:none;padding:0}
+  .h8c h3{color:#a3336b!important}.h9c h3{color:#2b4fae!important}.h10c h3{color:#6b3fa0!important}.h11c h3{color:#2f6d2f!important}.h6c h3{color:#0b6e75!important}.h7c h3{color:#5a5a00!important}
+  .dl,.noprint{display:none}
+  .cols{column-count:3;column-gap:3.2mm}
+  .top h1{font-size:12pt}.top span{font-size:7pt}
+  .wk{font-size:9pt;padding:.4mm 1.6mm;margin:1.2mm 0 .6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h3{font-size:8.4pt;margin:1.2mm 0 .2mm}
+  pre,code,.t,.wk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre{font-size:8pt;white-space:pre-wrap}
+  code{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>Machine Learning · Final Cheat Sheet</h1><span><b class="by">Made by Sherif</b> · Lectures 1–9 (labs not included) · always show the table, the formula, then the numbers</span></div>
+<a class="dl noprint" href="ML-final-cheat-sheet.pdf" download>Download the PDF (A4)</a> <a class="noprint small" href="../../index.html">← All pages</a>
+
+<div class="cols">
+
+<!-- ================= LECTURE 1 ================= -->
+<div class="wk w1">LEC 1 · Introduction</div>
+<div class="b h1c"><h3>Big picture</h3>
+<p>DL ⊂ ML ⊂ AI; Data Science overlaps them. ML = AI <b>based on data</b>. Classical: <b>Rules + Data → Answers</b>. ML: <b>Data + Answers → Rules</b>. Humans decide by logic or <b>experience</b>; ML copies experience.</p></div>
+<div class="b h1c"><h3>Terms</h3>
+<p><b>Features</b> x (inputs), <b>label</b> y (target). <b>Dimensionality</b> = number of features (label not counted). <b>Algorithm</b> = method, <b>model</b> = trained result. Training: x + y → parameters. Testing: x + parameters → ŷ.</p></div>
+<div class="b h1c"><h3>ML types</h3>
+<table><tr><td><b>Supervised</b></td><td>labeled · classification (category) / regression (number)</td></tr><tr><td><b>Unsupervised</b></td><td>unlabeled · clustering, grouping</td></tr><tr><td><b>Reinforcement</b></td><td>no dataset · environment + reward / penalty</td></tr></table>
+<p>Logistic regression = <b>classification</b>. ML: you hand-craft features; DL: the network extracts them. Projects loop: model decays → retrain.</p></div>
+
+<!-- ================= LECTURE 2 ================= -->
+<div class="wk w3">LEC 2 · KNN &amp; evaluation</div>
+<div class="b h3c"><h3>Pipeline &amp; features</h3>
+<p>Collection → Preprocessing (clean, transform, split train/val/test) → Feature engineering (PCA, LDA, selection) → Model selection → Training → Evaluation → Deployment &amp; monitoring. Features: numerical (<b>continuous</b> / <b>discrete</b>), categorical (<b>nominal</b> no order / <b>ordinal</b> order), text, image, time-series. <b>Overfitting</b> = memorises noise; <b>underfitting</b> = too little learned; goal = generalisation.</p></div>
+<div class="b h3c"><h3>KNN</h3>
+<p><b>Non-parametric, instance-based, lazy.</b> Choose K → distances → nearest K → <b>majority vote</b>. K odd, found experimentally (1, 3, 5…, lowest test error). K = 1 jagged; larger K smoother. Normalise: (X − min)/(max − min).</p>
+<table><tr><td>Euclidean</td><td>√Σ(x − y)²</td></tr><tr><td>Manhattan</td><td>Σ|x − y|</td></tr><tr><td>Minkowski</td><td>(Σ|x − y|^q)^(1/q): q = 1 Manhattan, q = 2 Euclidean</td></tr><tr><td>Hamming</td><td>categorical: differing values</td></tr></table></div>
+<div class="b h3c"><h3>Metrics</h3>
+<table><tr><td>Accuracy</td><td>(TP + TN) / all · misleads if imbalanced</td></tr><tr><td>Precision</td><td>TP / (TP + FP)</td></tr><tr><td>Recall</td><td>TP / (TP + FN)</td></tr><tr><td>F1</td><td>2PR / (P + R)</td></tr><tr><td>Macro-F1</td><td>mean of per-class F1</td></tr></table>
+<p>FP = said +, was −. FN = said −, was +. Disease: FN worse. Spam: FP worse.</p></div>
+
+<!-- ================= LECTURE 3 ================= -->
+<div class="wk w4">LEC 3 · Trees &amp; random forest</div>
+<div class="b h4c"><h3>Tree basics</h3>
+<p>Non-parametric, <b>divide-and-conquer</b>, greedy top-down recursive. Root (all data) / internal (feature test) / leaf (class or value). Split choice: Random, Least-Values, Most-Values, <b>Max-Gain (ID3)</b> → purest children. Stop: all attributes used on the path, or leaf all one label.</p></div>
+<div class="b h4c"><h3>Entropy &amp; gain</h3>
+<p><b>H = −Σ p log₂ p</b>. <b>Gain(S, A) = H(S) − Σ |Sv|/|S| · H(Sv)</b> (weighted!).</p>
+<table><tr><th>split</th><th>H</th></tr><tr><td>4/0</td><td>0</td></tr><tr><td>1/1</td><td>1</td></tr><tr><td>3/2</td><td>0.971</td></tr><tr><td>2/1</td><td>0.918</td></tr><tr><td>3/1</td><td>0.811</td></tr><tr><td>4/1</td><td>0.722</td></tr><tr><td>9/5</td><td>0.940</td></tr></table></div>
+<div class="b h4c"><h3>Play Tennis (9+, 5−)</h3>
+<p>Gains: <b>Outlook 0.246</b>, Humidity 0.151, Wind 0.048, Temp 0.029. Outlook: Sunny 2+/3− (0.971), Overcast 4+/0− (0), Rain 3+/2− (0.971) → 0.694. Sunny: Humidity .97 (High No, Normal Yes). Overcast: Yes. Rain: Wind (Strong No, Weak Yes).</p></div>
+<div class="b h4c"><h3>Limitations &amp; ensembles</h3>
+<p>Overfitting (high variance; noise: same x different y, bad values, wrong label) · instability · bias to many-level features · greedy / local optima · not smooth (rectangles). <b>Bagging</b> = bootstrap <b>with replacement</b> + independent models + vote / average. <b>Boosting</b> = sequential (AdaBoost, XGBoost). <b>Random forest</b>: K random points → tree → N trees → predict each → vote (class) / average (regression).</p></div>
+
+<!-- ================= LECTURE 4 ================= -->
+<div class="wk w6">LEC 4 · Naive Bayes</div>
+<div class="b h6c"><h3>Formulas</h3>
+<p><b>P(A|B) = P(B|A) P(A) / P(B)</b>. Posterior P(C|X) = likelihood P(X|C) × prior P(C) / P(X). Drop P(X) (same for all). Naive: features independent → <b>ĉ = argmax P(C) · Π P(xᵢ|C)</b> (MAP). Likelihood = count(value, class) ÷ <b>count(class)</b>. Spam: Buy 20/25 = 80%, Cheap 15/25 = 60%.</p></div>
+<div class="b h6c"><h3>Worked results</h3>
+<p>Tennis (Sunny, Cool, High, Strong): Yes 2/9·3/9·3/9·3/9·9/14 = 0.0053, No 3/5·1/5·4/5·3/5·5/14 = 0.0206 → <b>No</b>. Animals (Cow, Medium, Black): 0.0200 vs 0.0079 → <b>Yes</b>. Cars (Red, SUV, Domestic): Yes 0.5·0.6·0.2·0.4 = <b>0.024</b>, No 0.5·0.4·0.6·0.6 = <b>0.072</b> → <b>No</b>.</p></div>
+<div class="b h6c"><h3>Zero probability → Laplace</h3>
+<p>A 0 kills the product. Add 1 to each case, denominator + number of values: 0/1000 → 1/1003 = 0.001, 990 → 991/1003 = 0.988, 10 → 11/1003 = 0.011.</p></div>
+
+<!-- ================= LECTURE 5 ================= -->
+<div class="wk w5">LEC 5 · Linear regression &amp; GD</div>
+<div class="b h5c"><h3>Model &amp; cost</h3>
+<p>y dependent, x independent; univariate = one x. Y = bX + a (slope, intercept). <b>hθ(x) = θ0 + θ1x</b>. <b>J = (1/2m) Σ (hθ(x) − y)²</b>, minimise; convex bowl. (1,1)(2,2)(3,3), h = θ1x: J(0) 2.3, J(0.5) 0.58, J(1) 0.</p></div>
+<div class="b h5c"><h3>Gradient descent</h3>
+<p><b>θj := θj − α ∂J/∂θj</b>, simultaneous, until convergence.</p>
+<pre>θ0 := θ0 − (α/m) Σ (h − y)
+θ1 := θ1 − (α/m) Σ (h − y)·x</pre>
+<p>Slope + → θ ↓; slope − → θ ↑. α big → overshoot / diverge; small → slow. Rates 0.001, 0.003, <b>0.01 (default)</b>, 0.03, 0.1, 0.3. Plot J vs iterations: must fall, else <b>decrease α</b>. Random search = bad; follow the gradient.</p></div>
+<div class="b h5c"><h3>Variants, matrix, multivariate</h3>
+<p><b>Batch</b>: 1 update per epoch, memory-heavy. <b>SGD</b>: per example, noisy, may escape local minima. <b>Mini-batch</b>: 32/64/128/256, most used in DL. x0 = 1, hθ = θᵀx: [1 x]·[θ0; θ1]; h = −7 + 3x on 21, 31, 45, 11 → 56, 86, 128, 26. Multivariate: m examples, n features, xⱼ⁽ⁱ⁾ = feature j of example i; θj −= (α/m)Σ(h − y)xⱼ. Feature scaling to −1…1 (not x0).</p></div>
+
+<!-- ================= LECTURE 6 ================= -->
+<div class="wk w8">LEC 6 · Logistic regression</div>
+<div class="b h8c"><h3>Idea</h3>
+<p><b>Classification</b> despite the name (starts with a linear equation, then sigmoid). Linear fails: output &gt; 1 or &lt; 0. <b>hθ(x) = g(θᵀx) = 1 / (1 + e^(−θᵀx)) = P(y = 1 | x)</b>; P(y = 0) = 1 − h. g(0) = 0.5. <b>Predict 1 ⟺ h ≥ 0.5 ⟺ θᵀx ≥ 0.</b></p></div>
+<div class="b h8c"><h3>Decision boundary</h3>
+<p>Where <b>θᵀx = 0</b>. θ = [−5, 1, 1] → line <b>x1 + x2 = 5</b>, y = 1 if ≥ 5. θ = [−0.6, 0, 0, 1, 1] with x1², x2² → <b>circle x1² + x2² = 0.6</b>, y = 1 outside. Negative θ flips the inequality.</p></div>
+<div class="b h8c"><h3>Odds, MLE, cost</h3>
+<p>odds = p/(1 − p); <b>log(odds) = θᵀx</b> → solve for p → sigmoid. p(y|x) = h^y (1 − h)^(1−y). <b>Maximise</b> likelihood Π p = minimise its negative; take log (easier, monotone).</p>
+<pre>J = −(1/m) Σ [y log h + (1−y) log(1−h)]
+y=1: cost −log h      (h→0: ∞)
+y=0: cost −log(1−h)   (h→1: ∞)
+θj := θj − (α/m) Σ (h − y)·xj</pre>
+<p>Same update as linear; only h differs. <b>One-vs-all</b>: K classes → K binary classifiers → argmax h (winner takes all; scores need not sum to 1).</p></div>
+<div class="b h8c"><h3>Worked</h3>
+<p>Bank (8000): z = 0.73257 − 9.9238e−5·8000 = −0.06134 → <b>0.4846 → 0</b>. Sheet 2 Q6 (70, 100): z = −6 + 3.5 + 4 = 1.5 → <b>0.818 → 1</b>.</p></div>
+
+<!-- ================= LECTURE 7 ================= -->
+<div class="wk w9">LEC 7 · Neural networks</div>
+<div class="b h9c"><h3>Neuron &amp; activations</h3>
+<p><b>out = f(b + Σ wᵢxᵢ)</b>. Activations: learn non-linear patterns, keep a useful range.</p>
+<table><tr><td>Sigmoid</td><td>1/(1 + e^(−z))</td><td>0…1</td></tr><tr><td>Tanh</td><td>(e^z − e^−z)/(e^z + e^−z)</td><td>−1…1</td></tr><tr><td>ReLU</td><td>max(0, z)</td><td>0…∞</td></tr></table></div>
+<div class="b h9c"><h3>Single layer perceptron</h3>
+<p>Input + output, <b>no hidden</b>. x0 = 1. Only when y' ≠ y: <b>w := w + η(y − y')x</b>. Stop after one clean epoch. Read f: net ≥ 0 or net &gt; 0?</p>
+<p>Lecture: (1,3)+, (−1,2)+, (−1,−1)−, (−2,−3)−, f = 1 if net ≥ 0 → <b>(−2, 2, 2)</b>. Sheet 2 Q3: w (0,−1,1), f = 1 if net &gt; 0 → (1,−2,0) → <b>(0,−2,0)</b>; [1,1] → −2 → <b>0</b>.</p></div>
+<div class="b h9c"><h3>Gates (bias, w1, w2)</h3>
+<p>g(b + w1·x1 + w2·x2)</p><table><tr><td>OR</td><td>−10, 20, 20</td></tr><tr><td>AND</td><td>−30, 20, 20</td></tr><tr><td>NOT x1</td><td>10, −20</td></tr><tr><td>NOT x1 AND NOT x2</td><td>10, −20, −20</td></tr></table><p><b>XOR / XNOR</b>: not linearly separable → hidden layer. XNOR = (x1 AND x2) OR (NOT x1 AND NOT x2).</p></div>
+<div class="b h9c"><h3>Architecture</h3>
+<p>Fully connected. "3-layer net" = <b>2 hidden</b> + output (input not counted). Inputs = features; outputs = 1 (binary) or K. <b>Θ⁽ʲ⁾ = s(j+1) × (s(j) + 1)</b>: 2 → 4 units = 4 × 3.</p></div>
+<div class="b h9c"><h3>Learning &amp; backprop</h3>
+<p>Forward → loss → backward (chain rule) → update.</p>
+<pre>L = ½(y − ŷ)²
+∂L/∂W = (ŷ − y) · ŷ(1 − ŷ) · x
+W := W − α · ∂L/∂W</pre>
+<p>Hidden → output weight: x is the hidden <b>out</b>, not net.</p>
+<p><b>One neuron</b>: x (2,3), W (.5,−.4), b 1, y 1, α .1: z .8, ŷ .69, −.31 · .2139 · x → W1 <b>.51326</b>, W2 <b>−.38011</b>.</p>
+<p><b>2-2-2 net</b> (i .05, .10; b .35, .60; t .01, .99; α .5): net_h1 .3775 → .59327; out_h2 .59688; out_o1 .75137, out_o2 .77293; E .29837. ∂E/∂w5 = .74137 · .18682 · .59327 = .08217 → <b>w5 .35892</b>, w6 .40867, w7 .51130, w8 .56137.</p>
+<p><b>Sheet 2 Q2</b> (η .1): h .6094, .6106; out <b>.7537</b>; E <b>.2766</b>; δ .1381 → w5 <b>.3916</b>, w6 <b>.4416</b>.</p></div>
+
+<!-- ================= LECTURE 8 ================= -->
+<div class="wk w10">LEC 8 · Clustering</div>
+<div class="b h10c"><h3>Basics</h3>
+<p><b>Unsupervised</b>: similar inside a cluster, different outside. Uses: documents, customer segmentation, cyber profiling, image segmentation. Types: hierarchical (<b>agglomerative</b> bottom-up / <b>divisive</b> top-down), probabilistic, <b>disjoint (k-means)</b>, overlapping.</p></div>
+<div class="b h10c"><h3>Distances: (2,3) to (6,7)</h3>
+<table><tr><td>Euclidean</td><td>√Σ(x−y)²</td><td>5.66</td></tr><tr><td>Squared</td><td>Σ(x−y)² (outliers ↑)</td><td>32</td></tr><tr><td>Manhattan</td><td>Σ|x−y|</td><td>8</td></tr><tr><td>Chebyshev</td><td>max|x−y|</td><td>4</td></tr><tr><td>Normalised</td><td>√Σ(x−y)²/σ²</td><td></td></tr></table></div>
+<div class="b h10c"><h3>K-means</h3>
+<p>K random centroids → assign to nearest → centroid = <b>mean</b> → repeat until no point moves.</p>
+<p>Lecture (c1 = pt 1, c2 = pt 2): it. 1 {1,4,5,6} {2,3} → c1 <b>(183.5, 72.25)</b>, c2 <b>(169, 58)</b> → same → stable.</p>
+<p>+ easy, scalable, converges, general, low memory. − K in advance, outliers, initialisation (<b>local optimum</b>).</p></div>
+<div class="b h10c"><h3>Hierarchical</h3>
+<p>Each point a cluster → merge the <b>smallest</b> distance → update matrix → repeat → dendrogram (lower merge = more similar). Linkage when updating: <b>single min, complete max, average mean</b>.</p>
+<p>Lecture (single): A-C 1.00, D-E 1.41, AC-B 2.00, all 5.10 → <b>(((A,C),B),(D,E))</b>. + no K, dendrogram. − heavy, sensitive to metric and linkage.</p></div>
+
+<!-- ================= LECTURE 9 ================= -->
+<div class="wk w11">LEC 9 · Deep learning &amp; CNN</div>
+<div class="b h11c"><h3>Deep learning</h3>
+<p>DL ⊂ ML: many-layer networks that learn features themselves. + accuracy, <b>automated feature engineering</b>, scalability, flexibility.</p>
+<table><tr><td>Feed-forward</td><td>one direction, basic</td></tr><tr><td>CNN</td><td>grids: images</td></tr><tr><td>RNN</td><td>sequences; LSTM / GRU fix vanishing gradients</td></tr><tr><td>GAN</td><td>generator vs discriminator</td></tr><tr><td>Autoencoder</td><td>unsupervised, compress → rebuild</td></tr><tr><td>Transformer</td><td>self-attention: GPT, BERT</td></tr></table></div>
+<div class="b h11c"><h3>CNN</h3>
+<p>Image = [0, 255] matrix, RGB = H × W × 3. Why: patterns smaller than image · repeat in places · subsampling keeps the object (<b>pooling</b>). <b>(Conv → ReLU → pool)×n</b> = feature extraction; <b>flatten → FC → softmax</b> = classification. Conv: multiply element-wise + add, no flipping.</p></div>
+<div class="b h11c"><h3>Sizes</h3>
+<pre>Output = (N + 2P − F)/S + 1
+Depth  = number of filters
+Params = (F·F·D_in + 1) × filters
+Pool   : no params, depth same
+Same size (S=1): P = (F − 1)/2</pre>
+<table><tr><td>7, F3, S1 / S2 / P1</td><td>5 / 3 / 7</td></tr><tr><td>32×32×3, 6 of 5×5</td><td>28×28×6</td></tr><tr><td>32×32×3, 10 of 5×5, P2</td><td>32×32×10, <b>760</b></td></tr><tr><td>S2 Q4: 128×128×3, 32 of 5×5, P2</td><td>128×128×32, <b>2432</b>; pool 64×64×32</td></tr></table>
+<p>1×28×28 → 26 → 13 → 11 → 5 (3×3 pool, S2) → 64·5·5 = <b>1600</b>. Params per filter 10, then 3·3·32 + 1 = 289.</p></div>
+<div class="b h11c"><h3>Pooling &amp; Sheet 2 Q5</h3>
+<p>Block [[1,3],[6,2]]: max 6, mean 3, sub-sampling 1. Q5: conv <b>[−1 4 1 / −2 1 1 / −2 1 1]</b>; average pool <b>[3.5 3.25 / 2.5 2]</b>.</p></div>
+
+<!-- ================= EXAM PROBLEMS ================= -->
+<div class="wk w7">MIDTERM REVISION PROBLEMS · answers</div>
+<div class="b h7c"><h3>Q1 KNN</h3>
+<p>S = (78, 7): distances 8.062 B, <b>2.236 B</b>, 12.166 A, <b>3.000 B</b>, <b>7.071 A</b>. K = 1 → <b>B</b>; K = 3 → B, B, A → <b>B</b>.</p></div>
+<div class="b h7c"><h3>Q2 Metrics</h3>
+<p>TP 105, FP 15, TN 55, FN 10 → Acc 160/185 = <b>0.8649</b>, P 105/120 = <b>0.875</b>, R 105/115 = <b>0.913</b>, F1 ≈ <b>0.894</b> (file: 0.896).</p></div>
+<div class="b h7c"><h3>Q3 Tree (edibility)</h3>
+<p>H(S) = 1. Color: Red 0, Green 1, Blue 0 → 1/3 → <b>IG 0.6667</b>. Flavor: 0.9183 each → <b>IG 0.0817</b>. Root Color: Red → Yes, Blue → No, Green → Flavor (Grape Yes, Cherry No).</p></div>
+<div class="b h7c"><h3>Q4 Naive Bayes</h3>
+<p>Priors 0.5 / 0.5. Red 3/5 | 2/5, SUV 1/5 | 3/5, Domestic 2/5 | 3/5 → 0.024 vs <b>0.072 → No</b>.</p></div>
+<div class="b h7c"><h3>Q5 Gradient descent</h3>
+<p>x 1–4, y 5, 7, 9, 11, θ = (1, 1), α 0.01: h 2, 3, 4, 5; errors −3, −4, −5, −6 (Σ −18); ×x Σ −50. J = 86/8 = <b>10.75</b>. θ0 = 1 + 0.0025·18 = <b>1.045</b>, θ1 = 1 + 0.0025·50 = <b>1.125</b>. Sheet 2 Q1 (θ = 10, 5): → (10.4, 7.075) → (10.69225, 8.5075).</p></div>
+
+<!-- ================= TRAPS ================= -->
+<div class="wk wt">TOP TRAPS</div>
+<div class="b htc"><div class="t">
+<p>Label is not a dimension · logistic regression = classification · KNN: odd K, scale first · P vs R denominators (TP + FP / TP + FN) · accuracy lies on imbalanced data · expected entropy is <b>weighted</b> · recompute gains inside each branch · ID3 = Max-Gain, not Most-Values · bootstrap = with replacement · RF regression = average · NB likelihood ÷ class count, keep the prior · Laplace: denominator + number of values · J ÷ <b>2m</b> · θ1 update × x · update θ0, θ1 together · J rising → smaller α · SGD is noisy · logistic: threshold at z = 0, cost = log loss · perceptron: update only when wrong, x0 = 1 · K in KNN = neighbours, K in k-means = clusters · complete linkage: update with max but <b>merge the smallest</b> · CNN: +1 bias per filter, filter depth = input depth, output depth = number of filters.</p></div></div>
+
+</div>
+</div>
+</body>
+</html>

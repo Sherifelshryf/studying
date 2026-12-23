@@ -28,7 +28,7 @@ English version.
 
 | Course | Pages |
 | --- | --- |
-| Machine Learning | Lectures 1 to 9, Labs 1 to 3, midterm review, flashcards, cheat sheet |
+| Machine Learning | Lectures 1 to 9, Labs 1 to 3, midterm and final reviews, flashcards, cheat sheets |
 | Big Data | Lectures -1, 00, 02, 03, 04, Sections 1 to 3, midterm review, flashcards, cheat sheet |
 | Web Programming | Weeks 1 to 6, Labs 1 to 4, midterm review, flashcards, cheat sheet |
 
@@ -86,6 +86,7 @@ src/<course>/        lecture content files (and assets/ for images)
 engine/template.html shared page engine: layout, styles, quiz logic
 tools/build.mjs      validates src/ and builds lectures/ and index.html
 tools/check.mjs      plays every built page through in Chromium
+tools/topdf.mjs      prints a cheat-sheet page to an A4 PDF
 lectures/<course>/   built pages, cheat sheet PDFs
 materials/           raw slides (not deployed)
 index.html           list of all pages, grouped by course
