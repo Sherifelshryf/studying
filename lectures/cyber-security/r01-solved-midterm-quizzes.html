@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security - Solved midterm and quizzes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Cyber Security · Solved midterm (model answer), Lecture 6 revision questions and Quizzes 1-6. Quizzes come without a key: those answers are ours. */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const IG=(s,c)=>FG(`<img ${s} alt="${c.replace(/<[^>]+>|\[\[|\]\]|"/g,"")}">`,c);
+const TB=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const META=(n,topic,src)=>({
+ ar:{title:"مذاكرة Cyber Security · "+n,sub:topic+" · CSC3104 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']]، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Cyber Security · "+n,sub:topic+" · CSC3104 · study guide",foot:"Content comes from "+src+"; anything extra is marked."}});
+const CRS={ar:"Cyber Security",en:"Cyber Security"};
+const LTRB=s=>`<div dir="ltr" style="text-align:left">${s}</div>`;
+const SCN=(t,s,qa)=>LTRB(`<h3>${t}</h3><p>${s}</p><table><tr><th>Asked for</th><th>Answer</th></tr>${qa.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`);
+const EXAM={"m1":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q1.</strong> A student shares a screenshot of an online university account that reveals the student's ID number and registered email address. Which concern is most directly illustrated?<br>A. Network topology discovery<br>B. Exposure of personal data<br>C. Hardware failure<br>D. Service availability</span>","a":"B","why":"رقم قومي وإيميل = بيانات شخصية."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q2.</strong> A university portal displays a student's grades correctly, but students who are not authorized to view that student's account can also access them. Which security objective has primarily been violated?<br>A. Availability<br>B. Integrity<br>C. Confidentiality<br>D. Performance</span>","a":"C","why":"حد <strong>شاف</strong> من غير تصريح."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q3.</strong> A staff member changes a student's grade without permission. The portal remains online, and all users can still access it. Which CIA Triad objective is directly affected?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Connectivity</span>","a":"A","why":"حد <strong>غيّر</strong>. الموقع شغال فمش [[availability]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q4.</strong> An online registration service becomes unreachable during the registration deadline because its server is overwhelmed. Which security objective is most directly affected?<br>A. Identity verification<br>B. Confidentiality<br>C. Integrity<br>D. Availability</span>","a":"D","why":"مش قادرين <strong>يوصلوا</strong>."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q5.</strong> Which action best reduces the chance of personal information being exposed through a public social media profile?<br>A. Reusing the same password<br>B. Limiting profile visibility and the personal details shared<br>C. Posting account recovery information publicly<br>D. Accepting all connection requests</span>","a":"B","why":"تقلل اللي ظاهر واللي بتنشره."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q6.</strong> A company wants to protect customer records. Which approach best reflects cybersecurity as a broader activity rather than a single technical tool?<br>A. Installing one antivirus product and taking no further action<br>B. Replacing every computer each year<br>C. Combining appropriate technology, secure practices, and user awareness<br>D. Allowing all employees to access all records</span>","a":"C","why":"تكنولوجيا + ممارسات + توعية، مش أداة واحدة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q7.</strong> A university introduces a written rule stating who may access student records and how those records must be protected. What is this rule an example of?<br>A. A network scan<br>B. A security policy<br>C. A threat actor<br>D. A software exploit</span>","a":"B","why":"قاعدة مكتوبة مين يوصل وإزاي = [[policy]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q8.</strong> An employee is assigned to review security alerts and investigate suspicious activity. Which responsibility is most closely associated with this assignment?<br>A. Designing university course timetables<br>B. Approving every student grade<br>C. Monitoring and responding to security events<br>D. Replacing all network equipment</span>","a":"C","why":"شغل الـ [[SOC]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q9.</strong> A system records a digitally verifiable approval so that the person who approved a transaction cannot reasonably deny having approved it. Which security property is most relevant?<br>A. Non-repudiation<br>B. Availability<br>C. Confidentiality<br>D. Redundancy</span>","a":"A","why":"[[cannot deny]] = [[non-repudiation]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q10.</strong> Before a new application is deployed, the organization requires a security review and blocks release until identified issues are addressed. This is primarily an example of:<br>A. A recovery activity after an incident<br>B. A threat actor's objective<br>C. A network discovery command<br>D. A preventive control</span>","a":"D","why":"قبل النشر = قبل ما تحصل مشكلة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q11.</strong> A company documents how essential services will continue operating during a major disruption. Which activity does this most directly support?<br>A. Attack-vector selection<br>B. Recovery planning<br>C. Personal data publication<br>D. Hardware exploitation</span>","a":"B","why":"الاستمرار وقت الأزمة = [[recovery]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q12.</strong> Two departments interpret access rules differently because no formal security requirements have been documented. What is the most appropriate organizational improvement?<br>A. Let each employee invent individual access rules<br>B. Disable all security monitoring<br>C. Establish a clear security policy defining requirements and responsibilities<br>D. Replace the organization's network addressing scheme</span>","a":"C","why":"المشكلة إن مفيش [[policy]] مكتوبة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q13.</strong> An attacker leaves an infected USB drive in a university laboratory, hoping that a student will connect it to a computer. Which attack vector is being used?<br>A. Removable media<br>B. Cloud account management<br>C. Network topology mapping<br>D. Software patch management</span>","a":"A","why":"[[USB]] = [[removable media]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q14.</strong> A criminal sends a message with a malicious attachment and persuades an employee to open it. Which combination best describes the method?<br>A. Hardware vulnerability and physical maintenance<br>B. Topology discovery and asset inventory<br>C. Security policy and business continuity<br>D. Email attack vector and social engineering</span>","a":"D","why":"مرفق إيميل + إقناع."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q15.</strong> A security team discovers that an exposed cloud administration account has been targeted because its password is easy to guess. Which attack vector is most directly involved?<br>A. Direct physical access<br>B. Cloud<br>C. Removable media<br>D. Local hardware repair</span>","a":"B","why":"حساب [[cloud]] بباسورد ضعيف."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q1.</strong> A student shares a screenshot of an online university account that reveals the student's ID number and registered email address. Which concern is most directly illustrated?<br>A. Network topology discovery<br>B. Exposure of personal data<br>C. Hardware failure<br>D. Service availability</span>","a":"B","why":"An ID number and email are personal data."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q2.</strong> A university portal displays a student's grades correctly, but students who are not authorized to view that student's account can also access them. Which security objective has primarily been violated?<br>A. Availability<br>B. Integrity<br>C. Confidentiality<br>D. Performance</span>","a":"C","why":"Someone <strong>saw</strong> data without authorization."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q3.</strong> A staff member changes a student's grade without permission. The portal remains online, and all users can still access it. Which CIA Triad objective is directly affected?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Connectivity</span>","a":"A","why":"Someone <strong>changed</strong> data. The site is up, so not availability."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q4.</strong> An online registration service becomes unreachable during the registration deadline because its server is overwhelmed. Which security objective is most directly affected?<br>A. Identity verification<br>B. Confidentiality<br>C. Integrity<br>D. Availability</span>","a":"D","why":"Users cannot <strong>reach</strong> it."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q5.</strong> Which action best reduces the chance of personal information being exposed through a public social media profile?<br>A. Reusing the same password<br>B. Limiting profile visibility and the personal details shared<br>C. Posting account recovery information publicly<br>D. Accepting all connection requests</span>","a":"B","why":"Limit what is visible and what you share."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q6.</strong> A company wants to protect customer records. Which approach best reflects cybersecurity as a broader activity rather than a single technical tool?<br>A. Installing one antivirus product and taking no further action<br>B. Replacing every computer each year<br>C. Combining appropriate technology, secure practices, and user awareness<br>D. Allowing all employees to access all records</span>","a":"C","why":"Technology + practices + awareness, not one tool."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q7.</strong> A university introduces a written rule stating who may access student records and how those records must be protected. What is this rule an example of?<br>A. A network scan<br>B. A security policy<br>C. A threat actor<br>D. A software exploit</span>","a":"B","why":"A written rule on who may access and how = a policy."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q8.</strong> An employee is assigned to review security alerts and investigate suspicious activity. Which responsibility is most closely associated with this assignment?<br>A. Designing university course timetables<br>B. Approving every student grade<br>C. Monitoring and responding to security events<br>D. Replacing all network equipment</span>","a":"C","why":"The work of a SOC."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q9.</strong> A system records a digitally verifiable approval so that the person who approved a transaction cannot reasonably deny having approved it. Which security property is most relevant?<br>A. Non-repudiation<br>B. Availability<br>C. Confidentiality<br>D. Redundancy</span>","a":"A","why":"\"Cannot deny\" = non-repudiation."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q10.</strong> Before a new application is deployed, the organization requires a security review and blocks release until identified issues are addressed. This is primarily an example of:<br>A. A recovery activity after an incident<br>B. A threat actor's objective<br>C. A network discovery command<br>D. A preventive control</span>","a":"D","why":"Before deployment = before a problem occurs."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q11.</strong> A company documents how essential services will continue operating during a major disruption. Which activity does this most directly support?<br>A. Attack-vector selection<br>B. Recovery planning<br>C. Personal data publication<br>D. Hardware exploitation</span>","a":"B","why":"Continuing during disruption = recovery."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q12.</strong> Two departments interpret access rules differently because no formal security requirements have been documented. What is the most appropriate organizational improvement?<br>A. Let each employee invent individual access rules<br>B. Disable all security monitoring<br>C. Establish a clear security policy defining requirements and responsibilities<br>D. Replace the organization's network addressing scheme</span>","a":"C","why":"The problem is the missing written policy."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q13.</strong> An attacker leaves an infected USB drive in a university laboratory, hoping that a student will connect it to a computer. Which attack vector is being used?<br>A. Removable media<br>B. Cloud account management<br>C. Network topology mapping<br>D. Software patch management</span>","a":"A","why":"USB = removable media."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q14.</strong> A criminal sends a message with a malicious attachment and persuades an employee to open it. Which combination best describes the method?<br>A. Hardware vulnerability and physical maintenance<br>B. Topology discovery and asset inventory<br>C. Security policy and business continuity<br>D. Email attack vector and social engineering</span>","a":"D","why":"Email attachment + persuasion."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q15.</strong> A security team discovers that an exposed cloud administration account has been targeted because its password is easy to guess. Which attack vector is most directly involved?<br>A. Direct physical access<br>B. Cloud<br>C. Removable media<br>D. Local hardware repair</span>","a":"B","why":"A cloud account with a weak password."}]},"m2":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q16.</strong> A threat actor accidentally causes a security incident while performing an authorized task, without intending to cause harm. Which conclusion is most accurate?<br>A. Every threat actor must be a cybercriminal<br>B. An incident cannot occur without malware<br>C. A threat may be unintentional<br>D. The event must be a zero-day attack</span>","a":"C","why":"[[Unintentional insider]] موجود."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q17.</strong> A system has a known weakness. An attacker could exploit it, but the system contains only low-value test data and the likelihood of exploitation is low. Which statement best describes risk?<br>A. Risk depends on both the likelihood of exploitation and its potential impact<br>B. Risk is identical to the existence of a vulnerability<br>C. Risk exists only after data has been stolen<br>D. Risk is determined solely by the attacker's identity</span>","a":"A","why":"[[Risk = likelihood × impact]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q18.</strong> An individual breaks into systems to steal confidential information for personal financial gain. Which characteristic most directly describes the individual's motivation?<br>A. Accidental error<br>B. Routine system administration<br>C. Preventive control implementation<br>D. Financial gain</span>","a":"D","why":"[[personal financial gain]] مكتوبة في السؤال."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q19.</strong> A technician wants to view the IP configuration of a Windows workstation before troubleshooting its network connection. Which command is the most appropriate first choice?<br>A. nmap<br>B. ipconfig<br>C. netdiscover<br>D. arpspoof</span>","a":"B","why":"[[Windows]] = [[ipconfig]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q20.</strong> A security analyst wants to identify active devices on a local network segment as part of an authorized asset inventory. Which tool from the lecture is particularly relevant?<br>A. A password manager<br>B. A document editor<br>C. Netdiscover<br>D. A file compression utility</span>","a":"C","why":"أجهزة على [[local network]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q21.</strong> During an authorized assessment, the analyst needs to determine which ports on a specified server are open. Which tool is most appropriate?<br>A. Nmap<br>B. ipconfig<br>C. A spreadsheet application<br>D. A hashing utility</span>","a":"A","why":"بورتات = [[Nmap]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q22.</strong> A technician uses ping to test connectivity to another host. If the host does not reply, which conclusion is justified?<br>A. The host definitely does not exist<br>B. The host must have been compromised<br>C. Every port on the host is closed<br>D. The host may be unreachable</span>","a":"D","why":"[[may]] مش [[definitely]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q23.</strong> A security team maps hosts, IP ranges, and routes to understand how a network is structured. What is this activity called?<br>A. Data encryption<br>B. Reconnaissance<br>C. Password hashing<br>D. Incident recovery</span>","a":"B","why":"[[hosts, IP ranges, routes]] = تعريف الاستطلاع."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q24.</strong> An authorized network scan reveals an unfamiliar device connected to a departmental network. What is the most appropriate next step?<br>A. Immediately delete every device on the subnet<br>B. Assume the device is malicious without investigation<br>C. Verify the device's identity and authorization, then investigate any discrepancy<br>D. Publish the device's network details publicly</span>","a":"C","why":"اتأكد الأول وبعدين حقق."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q25.</strong> An employee shares a password with a colleague to save time, even though the account is intended for individual use. Which vulnerability category is most directly illustrated?<br>A. Human vulnerability<br>B. Hardware vulnerability<br>C. Network topology vulnerability<br>D. Firmware vulnerability</span>","a":"A","why":"تصرف مستخدم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q26.</strong> A web application contains a coding flaw that allows an attacker to bypass a security check. Which category best describes this weakness?<br>A. Human vulnerability<br>B. Physical security policy<br>C. Hardware inventory issue<br>D. Software vulnerability</span>","a":"D","why":"[[coding flaw]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q27.</strong> An organization continues to operate a legacy system that no longer receives security updates. Which concern is most directly associated with this situation?<br>A. Excessive network bandwidth<br>B. Software vulnerability<br>C. Non-repudiation<br>D. Personal data minimization</span>","a":"B","why":"[[Legacy]] تحت [[software]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q28.</strong> A server's administrative interface is accessible to every workstation on the network because its access rules were configured too broadly. This is primarily a:<br>A. Human vulnerability<br>B. Hardware manufacturing defect<br>C. Weak network configuration<br>D. Removable-media attack</span>","a":"C","why":"[[configured too broadly]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q29.</strong> A vulnerability is discovered in a newly released application, and the vendor has not yet issued a fix. Which term most closely matches this situation when the weakness is exploited before a fix is available?<br>A. Zero-day vulnerability<br>B. Business continuity plan<br>C. Topology discovery<br>D. Preventive security policy</span>","a":"A","why":"اتستغلت قبل الـ [[fix]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q30.</strong> A company regularly identifies, prioritizes, and addresses weaknesses in its systems. What is the main security benefit of this process?<br>A. It guarantees that attacks are impossible<br>B. It removes the need for security policies<br>C. It ensures all users have administrative privileges<br>D. It helps reduce the likelihood and impact of exploitation</span>","a":"D","why":"تقليل مش ضمان."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q16.</strong> A threat actor accidentally causes a security incident while performing an authorized task, without intending to cause harm. Which conclusion is most accurate?<br>A. Every threat actor must be a cybercriminal<br>B. An incident cannot occur without malware<br>C. A threat may be unintentional<br>D. The event must be a zero-day attack</span>","a":"C","why":"The unintentional insider exists."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q17.</strong> A system has a known weakness. An attacker could exploit it, but the system contains only low-value test data and the likelihood of exploitation is low. Which statement best describes risk?<br>A. Risk depends on both the likelihood of exploitation and its potential impact<br>B. Risk is identical to the existence of a vulnerability<br>C. Risk exists only after data has been stolen<br>D. Risk is determined solely by the attacker's identity</span>","a":"A","why":"Risk = likelihood × impact."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q18.</strong> An individual breaks into systems to steal confidential information for personal financial gain. Which characteristic most directly describes the individual's motivation?<br>A. Accidental error<br>B. Routine system administration<br>C. Preventive control implementation<br>D. Financial gain</span>","a":"D","why":"\"Personal financial gain\" is in the question."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q19.</strong> A technician wants to view the IP configuration of a Windows workstation before troubleshooting its network connection. Which command is the most appropriate first choice?<br>A. nmap<br>B. ipconfig<br>C. netdiscover<br>D. arpspoof</span>","a":"B","why":"Windows = ipconfig."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q20.</strong> A security analyst wants to identify active devices on a local network segment as part of an authorized asset inventory. Which tool from the lecture is particularly relevant?<br>A. A password manager<br>B. A document editor<br>C. Netdiscover<br>D. A file compression utility</span>","a":"C","why":"Devices on a local network."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q21.</strong> During an authorized assessment, the analyst needs to determine which ports on a specified server are open. Which tool is most appropriate?<br>A. Nmap<br>B. ipconfig<br>C. A spreadsheet application<br>D. A hashing utility</span>","a":"A","why":"Ports = Nmap."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q22.</strong> A technician uses ping to test connectivity to another host. If the host does not reply, which conclusion is justified?<br>A. The host definitely does not exist<br>B. The host must have been compromised<br>C. Every port on the host is closed<br>D. The host may be unreachable</span>","a":"D","why":"\"May\", not \"definitely\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q23.</strong> A security team maps hosts, IP ranges, and routes to understand how a network is structured. What is this activity called?<br>A. Data encryption<br>B. Reconnaissance<br>C. Password hashing<br>D. Incident recovery</span>","a":"B","why":"Hosts, IP ranges, routes = the definition."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q24.</strong> An authorized network scan reveals an unfamiliar device connected to a departmental network. What is the most appropriate next step?<br>A. Immediately delete every device on the subnet<br>B. Assume the device is malicious without investigation<br>C. Verify the device's identity and authorization, then investigate any discrepancy<br>D. Publish the device's network details publicly</span>","a":"C","why":"Verify first, then investigate."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q25.</strong> An employee shares a password with a colleague to save time, even though the account is intended for individual use. Which vulnerability category is most directly illustrated?<br>A. Human vulnerability<br>B. Hardware vulnerability<br>C. Network topology vulnerability<br>D. Firmware vulnerability</span>","a":"A","why":"User behaviour."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q26.</strong> A web application contains a coding flaw that allows an attacker to bypass a security check. Which category best describes this weakness?<br>A. Human vulnerability<br>B. Physical security policy<br>C. Hardware inventory issue<br>D. Software vulnerability</span>","a":"D","why":"A coding flaw."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q27.</strong> An organization continues to operate a legacy system that no longer receives security updates. Which concern is most directly associated with this situation?<br>A. Excessive network bandwidth<br>B. Software vulnerability<br>C. Non-repudiation<br>D. Personal data minimization</span>","a":"B","why":"Legacy is under software."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q28.</strong> A server's administrative interface is accessible to every workstation on the network because its access rules were configured too broadly. This is primarily a:<br>A. Human vulnerability<br>B. Hardware manufacturing defect<br>C. Weak network configuration<br>D. Removable-media attack</span>","a":"C","why":"\"Configured too broadly\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q29.</strong> A vulnerability is discovered in a newly released application, and the vendor has not yet issued a fix. Which term most closely matches this situation when the weakness is exploited before a fix is available?<br>A. Zero-day vulnerability<br>B. Business continuity plan<br>C. Topology discovery<br>D. Preventive security policy</span>","a":"A","why":"Exploited before a fix."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q30.</strong> A company regularly identifies, prioritizes, and addresses weaknesses in its systems. What is the main security benefit of this process?<br>A. It guarantees that attacks are impossible<br>B. It removes the need for security policies<br>C. It ensures all users have administrative privileges<br>D. It helps reduce the likelihood and impact of exploitation</span>","a":"D","why":"Reduces, does not guarantee."}]},"l6":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q1.</strong> Which element of the CIA Triad ensures that information is only accessible to authorized users?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Authentication</span>","a":"C","why":"[[only authorized users]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q2.</strong> Which of the following is an example of a technical control in cybersecurity?<br>A. Employee training programs<br>B. Security guards<br>C. Antivirus software<br>D. Risk assessment meetings</span>","a":"C","why":"برنامج = [[technical]]. التدريب [[operational]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q3.</strong> A threat actor that uses ready-made tools without understanding how they work is called:<br>A. State actor<br>B. Hacktivist<br>C. Script kiddie<br>D. White hat hacker</span>","a":"C","why":"أدوات جاهزة من غير فهم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q4.</strong> Which functional control type is designed to detect attacks while they are in progress?<br>A. Preventive control<br>B. Detective control<br>C. Corrective control<br>D. Deterrent control</span>","a":"B","why":"[[in progress]] = [[detective]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q6.</strong> A company implements backup systems to restore data after a ransomware attack. Which control type does this represent?<br>A. Preventive<br>B. Corrective<br>C. Deterrent<br>D. Physical</span>","a":"B","why":"[[restore]] بعد الهجوم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q7.</strong> Which of the following is the main goal of a Security Operations Center (SOC)?<br>A. Write policies for legal compliance<br>B. Develop marketing security plans<br>C. Monitor and protect critical information assets in real-time<br>D. Manage employee performance</span>","a":"C","why":"مراقبة لحظية."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q8.</strong> Which of the following is an example of an attack vector?<br>A. Company policy document<br>B. USB drive infected with malware<br>C. Backup data center<br>D. Security awareness program</span>","a":"B","why":"الطريق اللي بيدخل منه."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q11.</strong> What is the main purpose of network reconnaissance?<br>A. Encrypting communication between systems<br>B. Mapping out the attack surface by discovering hosts and routes<br>C. Blocking unauthorized users from accessing the network<br>D. Updating the operating system</span>","a":"B","why":"رسم الـ [[attack surface]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q12.</strong> What command in Nmap performs a basic host discovery scan without scanning open ports?<br>A. nmap -sS<br>B. nmap -sn<br>C. nmap -Pn<br>D. nmap -A</span>","a":"B","why":"[[-sn]] = مفيش بورتات."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q13.</strong> What does the command netdiscover -r 192.168.1.1/24 do?<br>A. Deletes all devices from the network<br>B. Scans the specified IP range to detect active hosts<br>C. Changes the router IP<br>D. Encrypts traffic across that subnet</span>","a":"B","why":"[[-r]] = [[range]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q14.</strong> Which of the following best describes Nmap?<br>A. A password cracking tool<br>B. A network and port scanning tool used for reconnaissance<br>C. A data encryption software<br>D. A Wi-Fi hacking tool</span>","a":"B","why":"شبكة وبورتات."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q16.</strong> What is the purpose of the Nmap -sS option?<br>A. Perform a stealth scan<br>B. Run a full system update<br>C. List all network adapters<br>D. Delete temporary files</span>","a":"A","why":"[[S]] = [[stealth]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q17.</strong> Which command shows the network configuration of interfaces in Windows systems?<br>A. ifconfig<br>B. netdiscover<br>C. ipconfig<br>D. route -n</span>","a":"C","why":"[[Windows]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q18.</strong> Which of the following tools can be used for service discovery after identifying active hosts?<br>A. Nmap<br>B. Netdiscover<br>C. Ping<br>D. DHCP</span>","a":"A","why":"الباقي بيلاقي أجهزة بس، و [[DHCP]] بيوزع عناوين."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q19.</strong> Which of the following is a defensive use of network reconnaissance tools?<br>A. Launching attacks on external networks<br>B. Discovering rogue devices and misconfigured systems within an organization<br>C. Creating fake IP addresses to confuse attackers<br>D. Deleting logs from routers</span>","a":"B","why":"على شبكتك انت."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q1.</strong> Which element of the CIA Triad ensures that information is only accessible to authorized users?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Authentication</span>","a":"C","why":"Only authorized users."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q2.</strong> Which of the following is an example of a technical control in cybersecurity?<br>A. Employee training programs<br>B. Security guards<br>C. Antivirus software<br>D. Risk assessment meetings</span>","a":"C","why":"Software = technical. Training is operational."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q3.</strong> A threat actor that uses ready-made tools without understanding how they work is called:<br>A. State actor<br>B. Hacktivist<br>C. Script kiddie<br>D. White hat hacker</span>","a":"C","why":"Ready-made tools without understanding."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q4.</strong> Which functional control type is designed to detect attacks while they are in progress?<br>A. Preventive control<br>B. Detective control<br>C. Corrective control<br>D. Deterrent control</span>","a":"B","why":"In progress = detective."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q6.</strong> A company implements backup systems to restore data after a ransomware attack. Which control type does this represent?<br>A. Preventive<br>B. Corrective<br>C. Deterrent<br>D. Physical</span>","a":"B","why":"Restore after the attack."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q7.</strong> Which of the following is the main goal of a Security Operations Center (SOC)?<br>A. Write policies for legal compliance<br>B. Develop marketing security plans<br>C. Monitor and protect critical information assets in real-time<br>D. Manage employee performance</span>","a":"C","why":"Real-time monitoring."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q8.</strong> Which of the following is an example of an attack vector?<br>A. Company policy document<br>B. USB drive infected with malware<br>C. Backup data center<br>D. Security awareness program</span>","a":"B","why":"The way in."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q11.</strong> What is the main purpose of network reconnaissance?<br>A. Encrypting communication between systems<br>B. Mapping out the attack surface by discovering hosts and routes<br>C. Blocking unauthorized users from accessing the network<br>D. Updating the operating system</span>","a":"B","why":"Mapping the attack surface."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q12.</strong> What command in Nmap performs a basic host discovery scan without scanning open ports?<br>A. nmap -sS<br>B. nmap -sn<br>C. nmap -Pn<br>D. nmap -A</span>","a":"B","why":"-sn = no ports."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q13.</strong> What does the command netdiscover -r 192.168.1.1/24 do?<br>A. Deletes all devices from the network<br>B. Scans the specified IP range to detect active hosts<br>C. Changes the router IP<br>D. Encrypts traffic across that subnet</span>","a":"B","why":"-r = range."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q14.</strong> Which of the following best describes Nmap?<br>A. A password cracking tool<br>B. A network and port scanning tool used for reconnaissance<br>C. A data encryption software<br>D. A Wi-Fi hacking tool</span>","a":"B","why":"Network and ports."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q16.</strong> What is the purpose of the Nmap -sS option?<br>A. Perform a stealth scan<br>B. Run a full system update<br>C. List all network adapters<br>D. Delete temporary files</span>","a":"A","why":"S = stealth."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q17.</strong> Which command shows the network configuration of interfaces in Windows systems?<br>A. ifconfig<br>B. netdiscover<br>C. ipconfig<br>D. route -n</span>","a":"C","why":"Windows."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q18.</strong> Which of the following tools can be used for service discovery after identifying active hosts?<br>A. Nmap<br>B. Netdiscover<br>C. Ping<br>D. DHCP</span>","a":"A","why":"The others only find hosts; DHCP gives addresses."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>Q19.</strong> Which of the following is a defensive use of network reconnaissance tools?<br>A. Launching attacks on external networks<br>B. Discovering rogue devices and misconfigured systems within an organization<br>C. Creating fake IP addresses to confuse attackers<br>D. Deleting logs from routers</span>","a":"B","why":"On your own network."}]},"q1":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-1.</strong> Which term describes the effort to protect systems and data from unauthorized access or harm?<br>A. System integration<br>B. Cybersecurity<br>C. Information sharing<br>D. Cryptography</span>","a":"B","why":"التعريف."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-5.</strong> Availability in cybersecurity focuses on:<br>A. Keeping systems updated and backed up for continuous access<br>B. Hiding data from all users<br>C. Encrypting information only<br>D. Restricting data sharing</span>","a":"A","why":"[[backup]] وتحديث عشان الوصول يستمر."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-6.</strong> Which of the following is an example of a technical control?<br>A. Security guard<br>B. Firewall<br>C. Training session<br>D. Hiring policy</span>","a":"B","why":"تكنولوجيا."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-8.</strong> Detective controls operate:<br>A. Before an attack occurs<br>B. During an attack to identify it<br>C. After an attack<br>D. To discourage attackers only</span>","a":"B","why":"[[during]] الهجوم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-9.</strong> Which of the following is an example of a vulnerability?<br>A. Properly patched software<br>B. Weak password<br>C. Secure firewall<br>D. Antivirus program</span>","a":"B","why":"الباقي حمايات."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-11.</strong> Hacktivists are motivated primarily by:<br>A. Political or social causes<br>B. Profit<br>C. Learning skills<br>D. System testing</span>","a":"A","why":"قضية."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-12.</strong> Script kiddies are:<br>A. Highly skilled state attackers<br>B. Users of ready-made tools without deep knowledge<br>C. Cybersecurity trainers<br>D. Network engineers</span>","a":"B","why":"أدوات جاهزة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-13.</strong> Advanced Persistent Threat (APT) refers to:<br>A. An unskilled attacker<br>B. A long-term, targeted cyber campaign by state-sponsored actors<br>C. A short-term malware infection<br>D. A form of defensive control</span>","a":"B","why":"طويل ومستهدف."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-14.</strong> Which of the following is a network attack vector?<br>A. USB drive with malware<br>B. System backup<br>C. Firewall<br>D. Encryption tool</span>","a":"A","why":"الوحيد اللي طريق هجوم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-17.</strong> In Nmap, which option performs a stealth scan?<br>A. -sn<br>B. -Pn<br>C. -sS<br>D. -A</span>","a":"C","why":"[[stealth]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-18.</strong> Service discovery helps security analysts by:<br>A. Identifying open ports, services, and OS types of hosts<br>B. Deleting inactive users<br>C. Installing patches<br>D. Encrypting emails</span>","a":"A","why":"بورتات وخدمات و [[OS]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-19.</strong> A Zero-day vulnerability is:<br>A. Exploited before a patch exists<br>B. Detected and fixed on the same day<br>C. A user error<br>D. Caused by legacy hardware</span>","a":"A","why":"قبل الـ [[patch]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-20.</strong> Configuration vulnerabilities often include:<br>A. Strong password policies<br>B. Leaving default admin credentials unchanged<br>C. Multi-factor authentication<br>D. Encrypted protocols</span>","a":"B","why":"[[default settings]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-6.</strong> The role of a CISO is to:<br>A. Maintain network cables<br>B. Lead cybersecurity strategy<br>C. Test apps<br>D. Manage building access</span>","a":"B","why":"بيقود الاستراتيجية."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-13.</strong> Risk is defined as:<br>A. Incident<br>B. Likelihood and impact of attack<br>C. Control<br>D. Asset value</span>","a":"B","why":"الاحتمال والأثر."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-15.</strong> Data integrity threatened by:<br>A. DoS<br>B. Unauthorized modification<br>C. Power outage<br>D. Disk failure</span>","a":"B","why":"تعديل."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-16.</strong> Availability compromised by:<br>A. Ransomware<br>B. Password sharing<br>C. Viewing data<br>D. Phishing</span>","a":"A","why":"بيمنع الوصول."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-17.</strong> Kali command to display current directory:<br>A. cd<br>B. ls<br>C. pwd<br>D. cat</span>","a":"C","why":"[[print working directory]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-18.</strong> Command “sudo airmon-ng start wlan0” does:<br>A. Start packet capture<br>B. Enable monitor mode<br>C. Crack Wi-Fi passwords<br>D. Change MAC</span>","a":"B","why":"[[monitor mode]] للـ [[Wi-Fi]] (من المعمل)."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-19.</strong> Command “nmap -sV” used to:<br>A. Scan all ports<br>B. Identify service versions<br>C. Perform UDP scan<br>D. Disable firewall</span>","a":"B","why":"[[V]] = [[version]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-20.</strong> Masscan compared to Nmap:<br>A. Slower<br>B. Faster (scans millions pps)<br>C. GUI-only<br>D. Wi-Fi only</span>","a":"B","why":"ملايين الـ [[packets]] في الثانية."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-2.</strong> Which element is not part of the CIA Triad?<br>A. Confidentiality<br>B. Integrity<br>C. Accountability<br>D. Availability</span>","a":"C","why":"الـ [[A]] هي [[Availability]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-6.</strong> Which is a managerial control example?<br>A. Security policy<br>B. Firewall<br>C. Antivirus<br>D. IDS</span>","a":"A","why":"ورق وإدارة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-12.</strong> Vulnerability scanning is used to:<br>A. Identify potential weaknesses before exploitation<br>B. Encrypt data<br>C. Hide network traffic<br>D. Add users</span>","a":"A","why":"قبل ما حد يستغلها."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-19.</strong> Nmap command to scan with discard open ports:<br>A. nmap -sV<br>B. nmap -sn<br>C. nmap -Pn<br>D. nmap -p-</span>","a":"B","why":"[[discard open ports]] = من غير بورتات."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-6.</strong> Technical controls include:<br>A. Firewalls and access control lists<br>B. Security awareness<br>C. Hiring checks<br>D. Incident reports</span>","a":"A","why":"الاتنين تقنيين."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-13.</strong> Configuration vulnerability:<br>A. Open remote desktop ports<br>B. Legacy platform<br>C. Updated firmware<br>D. Encrypted link</span>","a":"A","why":"بورت مفتوح = ظبط. الـ [[legacy]] = [[software]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-17.</strong> Command to list directory contents in Kali:<br>A. ls<br>B. pwd<br>C. cd<br>D. cat</span>","a":"A","why":"[[list]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-18.</strong> “airmon-ng check kill” is used to:<br>A. Stop interfering processes before monitor mode<br>B. Start monitor mode<br>C. Change MAC<br>D. Ping networks</span>","a":"A","why":"بيوقف العمليات اللي بتتعارض."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-19.</strong> Nmap command to scan all ports:<br>A. nmap -p-<br>B. nmap -sV<br>C. nmap -sn<br>D. nmap --script vuln</span>","a":"A","why":"[[-p-]] كل البورتات."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-1.</strong> Which term describes the effort to protect systems and data from unauthorized access or harm?<br>A. System integration<br>B. Cybersecurity<br>C. Information sharing<br>D. Cryptography</span>","a":"B","why":"The definition."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-5.</strong> Availability in cybersecurity focuses on:<br>A. Keeping systems updated and backed up for continuous access<br>B. Hiding data from all users<br>C. Encrypting information only<br>D. Restricting data sharing</span>","a":"A","why":"Backups and updates keep access going."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-6.</strong> Which of the following is an example of a technical control?<br>A. Security guard<br>B. Firewall<br>C. Training session<br>D. Hiring policy</span>","a":"B","why":"Technology."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-8.</strong> Detective controls operate:<br>A. Before an attack occurs<br>B. During an attack to identify it<br>C. After an attack<br>D. To discourage attackers only</span>","a":"B","why":"During the attack."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-9.</strong> Which of the following is an example of a vulnerability?<br>A. Properly patched software<br>B. Weak password<br>C. Secure firewall<br>D. Antivirus program</span>","a":"B","why":"The others are protections."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-11.</strong> Hacktivists are motivated primarily by:<br>A. Political or social causes<br>B. Profit<br>C. Learning skills<br>D. System testing</span>","a":"A","why":"A cause."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-12.</strong> Script kiddies are:<br>A. Highly skilled state attackers<br>B. Users of ready-made tools without deep knowledge<br>C. Cybersecurity trainers<br>D. Network engineers</span>","a":"B","why":"Ready-made tools."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-13.</strong> Advanced Persistent Threat (APT) refers to:<br>A. An unskilled attacker<br>B. A long-term, targeted cyber campaign by state-sponsored actors<br>C. A short-term malware infection<br>D. A form of defensive control</span>","a":"B","why":"Long and targeted."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-14.</strong> Which of the following is a network attack vector?<br>A. USB drive with malware<br>B. System backup<br>C. Firewall<br>D. Encryption tool</span>","a":"A","why":"The only one that is a way to attack."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-17.</strong> In Nmap, which option performs a stealth scan?<br>A. -sn<br>B. -Pn<br>C. -sS<br>D. -A</span>","a":"C","why":"Stealth."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-18.</strong> Service discovery helps security analysts by:<br>A. Identifying open ports, services, and OS types of hosts<br>B. Deleting inactive users<br>C. Installing patches<br>D. Encrypting emails</span>","a":"A","why":"Ports, services and OS."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-19.</strong> A Zero-day vulnerability is:<br>A. Exploited before a patch exists<br>B. Detected and fixed on the same day<br>C. A user error<br>D. Caused by legacy hardware</span>","a":"A","why":"Before a patch."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1A-20.</strong> Configuration vulnerabilities often include:<br>A. Strong password policies<br>B. Leaving default admin credentials unchanged<br>C. Multi-factor authentication<br>D. Encrypted protocols</span>","a":"B","why":"Default settings."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-6.</strong> The role of a CISO is to:<br>A. Maintain network cables<br>B. Lead cybersecurity strategy<br>C. Test apps<br>D. Manage building access</span>","a":"B","why":"Leads the strategy."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-13.</strong> Risk is defined as:<br>A. Incident<br>B. Likelihood and impact of attack<br>C. Control<br>D. Asset value</span>","a":"B","why":"Likelihood and impact."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-15.</strong> Data integrity threatened by:<br>A. DoS<br>B. Unauthorized modification<br>C. Power outage<br>D. Disk failure</span>","a":"B","why":"Modification."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-16.</strong> Availability compromised by:<br>A. Ransomware<br>B. Password sharing<br>C. Viewing data<br>D. Phishing</span>","a":"A","why":"It blocks access."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-17.</strong> Kali command to display current directory:<br>A. cd<br>B. ls<br>C. pwd<br>D. cat</span>","a":"C","why":"Print working directory."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-18.</strong> Command “sudo airmon-ng start wlan0” does:<br>A. Start packet capture<br>B. Enable monitor mode<br>C. Crack Wi-Fi passwords<br>D. Change MAC</span>","a":"B","why":"Wi-Fi monitor mode (from the lab)."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-19.</strong> Command “nmap -sV” used to:<br>A. Scan all ports<br>B. Identify service versions<br>C. Perform UDP scan<br>D. Disable firewall</span>","a":"B","why":"V = version."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1B-20.</strong> Masscan compared to Nmap:<br>A. Slower<br>B. Faster (scans millions pps)<br>C. GUI-only<br>D. Wi-Fi only</span>","a":"B","why":"Millions of packets per second."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-2.</strong> Which element is not part of the CIA Triad?<br>A. Confidentiality<br>B. Integrity<br>C. Accountability<br>D. Availability</span>","a":"C","why":"The A is Availability."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-6.</strong> Which is a managerial control example?<br>A. Security policy<br>B. Firewall<br>C. Antivirus<br>D. IDS</span>","a":"A","why":"Paper and management."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-12.</strong> Vulnerability scanning is used to:<br>A. Identify potential weaknesses before exploitation<br>B. Encrypt data<br>C. Hide network traffic<br>D. Add users</span>","a":"A","why":"Before anyone exploits it."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1C-19.</strong> Nmap command to scan with discard open ports:<br>A. nmap -sV<br>B. nmap -sn<br>C. nmap -Pn<br>D. nmap -p-</span>","a":"B","why":"\"Discard open ports\" = no port scan."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-6.</strong> Technical controls include:<br>A. Firewalls and access control lists<br>B. Security awareness<br>C. Hiring checks<br>D. Incident reports</span>","a":"A","why":"Both are technical."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-13.</strong> Configuration vulnerability:<br>A. Open remote desktop ports<br>B. Legacy platform<br>C. Updated firmware<br>D. Encrypted link</span>","a":"A","why":"An open port is configuration. Legacy is software."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-17.</strong> Command to list directory contents in Kali:<br>A. ls<br>B. pwd<br>C. cd<br>D. cat</span>","a":"A","why":"List."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-18.</strong> “airmon-ng check kill” is used to:<br>A. Stop interfering processes before monitor mode<br>B. Start monitor mode<br>C. Change MAC<br>D. Ping networks</span>","a":"A","why":"Stops interfering processes."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>1D-19.</strong> Nmap command to scan all ports:<br>A. nmap -p-<br>B. nmap -sV<br>C. nmap -sn<br>D. nmap --script vuln</span>","a":"A","why":"-p- is all ports."}]},"q2":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-1.</strong> A system’s default administrator/root account has a weak password and broad access. Which weakness is present?<br>A. Unsecured root account.<br>B. Detective control<br>C. Data exfiltration<br>D. Zero-day by definition</span>","a":"A","why":"[[root]] بباسورد ضعيف."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-2.</strong> An employee is responsible for implementing, maintaining, and monitoring security policy. Which role category best fits?<br>A. Technical or specialist staff<br>B. Customer<br>C. External threat actor<br>D. Non-technical staff only</span>","a":"A","why":"بينفذ ويراقب = [[technical/specialist]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-3.</strong> A student changes a grade in a shared file without approval. Which property has been violated?<br>A. Integrity<br>B. Confidentiality<br>C. Availability<br>D. Network discovery</span>","a":"A","why":"[[changes]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-4.</strong> An attacker transfers crypted data from a victim system to an external network without permission. Which term describes the method and event?<br>A. Data availability<br>B. Data exfiltration<br>C. Data breach<br>D. Data analysis</span>","a":"B","why":"[[to an external network]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-5.</strong> A company wants to ensure that only a limited group knows sensitive acquisition plans. Which control objective is most relevant?<br>A. Confidentiality<br>B. Availability<br>C. Host discovery<br>D. Recovery</span>","a":"A","why":"[[only a limited group knows]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-6.</strong> A system’s default settings leave management interfaces enabled, and an attacker may move through the network. Which weakness is most directly involved?<br>A. Configuration vulnerability<br>B. Human vulnerability only<br>C. Software vulnerability<br>D. Hardware vulnerability</span>","a":"A","why":"[[default settings]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-7.</strong> A university restores its learning platform quickly after equipment failure so authorized students can use it. Which CIA goal is most relevant?<br>A. Non-repudiation<br>B. Availability<br>C. Integrity<br>D. Confidentiality</span>","a":"B","why":"يستخدموها وقت الحاجة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-8.</strong> A network tool is needed to discover hosts and map how they are connected. What type of tool is appropriate?<br>A. Cryptographic recipe tool<br>B. Password manager<br>C. IP scanner<br>D. Malware analysis service</span>","a":"C","why":"[[host discovery]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-9.</strong> An employee mishandles sensitive information despite having legitimate access. Which vulnerability type is most relevant?<br>A. Hardware<br>B. Network port<br>C. Human<br>D. Software firmware</span>","a":"C","why":"تصرف غلط مع صلاحية سليمة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-10.</strong> A developer discovers a software flaw only after it has already been exploited and before a patch can be released. Which category is this?<br>A. Zero-day vulnerability<br>B. Legacy platform<br>C. Open permissions<br>D. Hardware flaw</span>","a":"A","why":"قبل الـ [[patch]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-1.</strong> A file is provided to all user groups with no distinction between read and write rights. Which weakness is this?<br>A. Weak encryption<br>B. Hardware flaw<br>C. Open permissions<br>D. Zero-day vulnerability</span>","a":"C","why":"مفيش فرق بين [[read]] و [[write]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-2.</strong> An outdated IoT device has a flaw in the physical device itself. Which category is involved?<br>A. Hardware vulnerability<br>B. Data breach<br>C. Open permissions<br>D. Attack vector</span>","a":"A","why":"[[in the physical device itself]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-3.</strong> A service sends cleartext and allows an attacker to intercept and modify traffic between endpoints. Which attack is enabled?<br>A. Rogue-host discovery<br>B. Data backup<br>C. Man-in-the-middle<br>D. Identity verification</span>","a":"C","why":"[[intercept and modify]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-4.</strong> A malicious person or event has the potential to harm an asset. Which concept best matches this potential harm?<br>A. Integrity<br>B. Recovery<br>C. Threat<br>D. Vulnerability</span>","a":"C","why":"[[potential harm]] = [[threat]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-5.</strong> A network service remains online, but an unauthorized user alters stored files. Which property failed?<br>A. Integrity<br>B. Confidentiality<br>C. Reconnaissance<br>D. Availability</span>","a":"A","why":"اتعدلت والخدمة شغالة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-6.</strong> A company uses a protocol that does not encrypt transmitted data. What can an attacker potentially do?<br>A. Prove non-repudiation<br>B. Prevent all host discovery<br>C. Intercept and modify communications<br>D. Automatically restore backups</span>","a":"C","why":"نفس فكرة 3."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-7.</strong> A network administrator uses an IP scanner to learn which hosts are present and how they connect. What is the broad activity?<br>A. Network reconnaissance<br>B. Incident recovery<br>C. Data breach<br>D. Identity theft</span>","a":"A","why":"أجهزة وشكل الشبكة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-8.</strong> A tester wants to scan a local area network for device discovery. Which tool is specifically described for LAN reconnaissance?<br>A. CyberChef<br>B. Netdiscover<br>C. VirusTotal<br>D. Bitwarden</span>","a":"B","why":"أداة الـ [[LAN]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-9.</strong> A team uses a supported patch to address a known software weakness. Which benefit of vulnerability management is most directly intended?<br>A. Reduced chance and impact of exploitation<br>B. Removal of the need for risk assessment<br>C. Guaranteed elimination of every threat actor<br>D. Increased attack surface</span>","a":"A","why":"تقليل مش [[guaranteed]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-10.</strong> A technician wants to test whether a host responds at a given IP address. Which tool sends ICMP probes?<br>A. netdiscover -h<br>B. ifconfig<br>C. ping<br>D. route -n</span>","a":"C","why":"[[ICMP]]."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-1.</strong> A system’s default administrator/root account has a weak password and broad access. Which weakness is present?<br>A. Unsecured root account.<br>B. Detective control<br>C. Data exfiltration<br>D. Zero-day by definition</span>","a":"A","why":"Root with a weak password."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-2.</strong> An employee is responsible for implementing, maintaining, and monitoring security policy. Which role category best fits?<br>A. Technical or specialist staff<br>B. Customer<br>C. External threat actor<br>D. Non-technical staff only</span>","a":"A","why":"Implements and monitors = technical/specialist."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-3.</strong> A student changes a grade in a shared file without approval. Which property has been violated?<br>A. Integrity<br>B. Confidentiality<br>C. Availability<br>D. Network discovery</span>","a":"A","why":"\"Changes\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-4.</strong> An attacker transfers crypted data from a victim system to an external network without permission. Which term describes the method and event?<br>A. Data availability<br>B. Data exfiltration<br>C. Data breach<br>D. Data analysis</span>","a":"B","why":"\"To an external network\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-5.</strong> A company wants to ensure that only a limited group knows sensitive acquisition plans. Which control objective is most relevant?<br>A. Confidentiality<br>B. Availability<br>C. Host discovery<br>D. Recovery</span>","a":"A","why":"\"Only a limited group knows\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-6.</strong> A system’s default settings leave management interfaces enabled, and an attacker may move through the network. Which weakness is most directly involved?<br>A. Configuration vulnerability<br>B. Human vulnerability only<br>C. Software vulnerability<br>D. Hardware vulnerability</span>","a":"A","why":"Default settings."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-7.</strong> A university restores its learning platform quickly after equipment failure so authorized students can use it. Which CIA goal is most relevant?<br>A. Non-repudiation<br>B. Availability<br>C. Integrity<br>D. Confidentiality</span>","a":"B","why":"Usable when needed."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-8.</strong> A network tool is needed to discover hosts and map how they are connected. What type of tool is appropriate?<br>A. Cryptographic recipe tool<br>B. Password manager<br>C. IP scanner<br>D. Malware analysis service</span>","a":"C","why":"Host discovery."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-9.</strong> An employee mishandles sensitive information despite having legitimate access. Which vulnerability type is most relevant?<br>A. Hardware<br>B. Network port<br>C. Human<br>D. Software firmware</span>","a":"C","why":"Wrong behaviour with valid access."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>2-10.</strong> A developer discovers a software flaw only after it has already been exploited and before a patch can be released. Which category is this?<br>A. Zero-day vulnerability<br>B. Legacy platform<br>C. Open permissions<br>D. Hardware flaw</span>","a":"A","why":"Before the patch."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-1.</strong> A file is provided to all user groups with no distinction between read and write rights. Which weakness is this?<br>A. Weak encryption<br>B. Hardware flaw<br>C. Open permissions<br>D. Zero-day vulnerability</span>","a":"C","why":"No distinction between read and write."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-2.</strong> An outdated IoT device has a flaw in the physical device itself. Which category is involved?<br>A. Hardware vulnerability<br>B. Data breach<br>C. Open permissions<br>D. Attack vector</span>","a":"A","why":"\"In the physical device itself\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-3.</strong> A service sends cleartext and allows an attacker to intercept and modify traffic between endpoints. Which attack is enabled?<br>A. Rogue-host discovery<br>B. Data backup<br>C. Man-in-the-middle<br>D. Identity verification</span>","a":"C","why":"Intercept and modify."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-4.</strong> A malicious person or event has the potential to harm an asset. Which concept best matches this potential harm?<br>A. Integrity<br>B. Recovery<br>C. Threat<br>D. Vulnerability</span>","a":"C","why":"Potential harm = threat."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-5.</strong> A network service remains online, but an unauthorized user alters stored files. Which property failed?<br>A. Integrity<br>B. Confidentiality<br>C. Reconnaissance<br>D. Availability</span>","a":"A","why":"Altered while the service is online."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-6.</strong> A company uses a protocol that does not encrypt transmitted data. What can an attacker potentially do?<br>A. Prove non-repudiation<br>B. Prevent all host discovery<br>C. Intercept and modify communications<br>D. Automatically restore backups</span>","a":"C","why":"The same idea as 3."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-7.</strong> A network administrator uses an IP scanner to learn which hosts are present and how they connect. What is the broad activity?<br>A. Network reconnaissance<br>B. Incident recovery<br>C. Data breach<br>D. Identity theft</span>","a":"A","why":"Hosts and structure."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-8.</strong> A tester wants to scan a local area network for device discovery. Which tool is specifically described for LAN reconnaissance?<br>A. CyberChef<br>B. Netdiscover<br>C. VirusTotal<br>D. Bitwarden</span>","a":"B","why":"The LAN tool."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-9.</strong> A team uses a supported patch to address a known software weakness. Which benefit of vulnerability management is most directly intended?<br>A. Reduced chance and impact of exploitation<br>B. Removal of the need for risk assessment<br>C. Guaranteed elimination of every threat actor<br>D. Increased attack surface</span>","a":"A","why":"Reduced, not guaranteed."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>3-10.</strong> A technician wants to test whether a host responds at a given IP address. Which tool sends ICMP probes?<br>A. netdiscover -h<br>B. ifconfig<br>C. ping<br>D. route -n</span>","a":"C","why":"ICMP."}]},"q4":{"choices":[{"v":"A","label":"A"},{"v":"B","label":"B"},{"v":"C","label":"C"},{"v":"D","label":"D"}],"ar":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-1.</strong> A user reuses a weak password and clicks a phishing link. Which broad vulnerability type is illustrated by these behaviors?<br>A. Hardware vulnerability<br>B. Software vulnerability<br>C. Human vulnerability<br>D. Hardware vulnerability</span>","a":"C","why":"تصرفين للمستخدم."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-2.</strong> A security team needs a central place to monitor critical assets, while a separate function may handle incident notifications. Which pairing is consistent?<br>A. SOC is a vulnerability; CIRT is a protocol<br>B. SOC encrypts all data; CIRT is a route command<br>C. SOC assigns student grades; CIRT scans only ports<br>D. SOC monitors assets; CIRT/CSIRT/CERT provides incident response contact</span>","a":"D","why":"[[SOC]] يراقب، [[CIRT]] يستجيب."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-3.</strong> An organization backs up critical data so it can restore operations after a damaging event. Which function is most relevant?<br>A. Detective<br>B. Preventive<br>C. Corrective<br>D. Deterrent</span>","a":"C","why":"[[restore]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-4.</strong> A tester needs a scanner that can identify open ports and services on a target. Which tool is used?<br>A. CyberChef<br>B. VirusTotal<br>C. Nmap<br>D. Bitwarden</span>","a":"C","why":"بورتات وخدمات."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-5.</strong> A company stores confidential data on a platform whose vendor no longer issues security patches. What is a suitable additional protection?<br>A. Removing all controls<br>B. More default interfaces<br>C. Public access to the host<br>D. Network isolation</span>","a":"D","why":"[[legacy]] = عزل."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-6.</strong> A communication protocol uses cleartext, making interception and modification possible. Which attack style is enabled by this weakness?<br>A. Rogue-host detection<br>B. Man-in-the-middle<br>C. Non-repudiation<br>D. Disaster recovery</span>","a":"B","why":"[[cleartext]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-7.</strong> An organization maintains backups and repairs hardware so authorized users can access information when needed. Which CIA property is being supported?<br>A. Availability<br>B. Confidentiality<br>C. Non-repudiation<br>D. Integrity</span>","a":"A","why":"[[when needed]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-8.</strong> A company wants proof that a particular user sent a file and cannot later deny it. Which property should it support?<br>A. Confidentiality<br>B. Non-repudiation<br>C. Asset discovery<br>D. Availability</span>","a":"B","why":"[[cannot deny]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-9.</strong> A technician needs the route table on a Linux host. Which command is suitable?<br>A. ping only<br>B. ip route<br>C. ipconfig<br>D. netdiscover -h</span>","a":"B","why":"[[ip route]] في [[Linux]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-10.</strong> A flaw in network architecture creates a weak point that a threat may exploit. Which term names the weak point?<br>A. Threat actor<br>B. Vulnerability<br>C. Motivation<br>D. Risk</span>","a":"B","why":"نقطة ضعف، مش اللي بيستغلها."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-1.</strong> A platform is maintained and repaired to ensure authorized users can access it when needed. Which property is emphasized?<br>A. Availability<br>B. Non-repudiation<br>C. Confidentiality<br>D. Intent</span>","a":"A","why":"[[when needed]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-2.</strong> A control restores systems or data after a disruptive event. Which functional category should be selected?<br>A. Corrective<br>B. Detective<br>C. Deterrent<br>D. Directive</span>","a":"A","why":"بعد الحدث."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-3.</strong> A vulnerable OS kernel flaw allows code to run with system-level rights. What consequence is highlighted in the lecture?<br>A. Automatic recovery<br>B. Improved confidentiality<br>C. Privilege escalation<br>D. Lower attack surface</span>","a":"C","why":"صلاحية أعلى."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-4.</strong> A tester wants to identify services and their versions on a target host. Which Nmap option matches that purpose?<br>A. -sV<br>B. -O<br>C. -h only<br>D. -sn</span>","a":"A","why":"[[V]] = [[version]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-5.</strong> A Windows technician wants to display the configuration assigned to network interfaces. Which command is appropriate?<br>A. ifconfig<br>B. ipconfig<br>C. route -n<br>D. nmap -sV</span>","a":"B","why":"[[Windows]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-6.</strong> A bank needs accurate transaction records, and unauthorized edits must be prevented. Which property is central?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Attack vector</span>","a":"A","why":"[[accurate]] و [[unauthorized edits]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-7.</strong> A firewall blocks an unauthorized connection attempt before access occurs. Which functional type is the best fit?<br>A. Preventive<br>B. Recovery<br>C. Corrective<br>D. Detective</span>","a":"A","why":"[[before access occurs]]."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-8.</strong> A threat actor uses an attachment as the means to compromise a system. What term describes the method or tool used?<br>A. Integrity<br>B. Availability<br>C. Asset<br>D. Attack vector</span>","a":"D","why":"الطريقة المستخدمة."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-9.</strong> A legacy machine cannot receive security patches from its vendor. Which protective approach is supported by the lecture?<br>A. Expose all its services to the internet<br>B. Isolate it on a network an attacker cannot physically connect to<br>C. Assume it is secure because it is old<br>D. Rely only on default settings</span>","a":"B","why":"عزل."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5-10.</strong> A vendor technician has been given permissions to a company system. Which access-based threat-actor category could apply if the technician misuses them?<br>A. Network service<br>B. Zero-day vulnerability<br>C. External actor by definition<br>D. Insider threat</span>","a":"D","why":"معاه صلاحية وأساء استخدامها."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>6-10.</strong> A security manager creates a formal statement that defines the means used to protect sensitive resources. What is the document?<br>A. Security policy<br>B. Asset list only<br>C. Attack vector<br>D. IP route table</span>","a":"A","why":"[[formal statement]]."}],"en":[{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-1.</strong> A user reuses a weak password and clicks a phishing link. Which broad vulnerability type is illustrated by these behaviors?<br>A. Hardware vulnerability<br>B. Software vulnerability<br>C. Human vulnerability<br>D. Hardware vulnerability</span>","a":"C","why":"Two user behaviours."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-2.</strong> A security team needs a central place to monitor critical assets, while a separate function may handle incident notifications. Which pairing is consistent?<br>A. SOC is a vulnerability; CIRT is a protocol<br>B. SOC encrypts all data; CIRT is a route command<br>C. SOC assigns student grades; CIRT scans only ports<br>D. SOC monitors assets; CIRT/CSIRT/CERT provides incident response contact</span>","a":"D","why":"SOC monitors, CIRT responds."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-3.</strong> An organization backs up critical data so it can restore operations after a damaging event. Which function is most relevant?<br>A. Detective<br>B. Preventive<br>C. Corrective<br>D. Deterrent</span>","a":"C","why":"Restore."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-4.</strong> A tester needs a scanner that can identify open ports and services on a target. Which tool is used?<br>A. CyberChef<br>B. VirusTotal<br>C. Nmap<br>D. Bitwarden</span>","a":"C","why":"Ports and services."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-5.</strong> A company stores confidential data on a platform whose vendor no longer issues security patches. What is a suitable additional protection?<br>A. Removing all controls<br>B. More default interfaces<br>C. Public access to the host<br>D. Network isolation</span>","a":"D","why":"Legacy = isolate."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-6.</strong> A communication protocol uses cleartext, making interception and modification possible. Which attack style is enabled by this weakness?<br>A. Rogue-host detection<br>B. Man-in-the-middle<br>C. Non-repudiation<br>D. Disaster recovery</span>","a":"B","why":"Cleartext."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-7.</strong> An organization maintains backups and repairs hardware so authorized users can access information when needed. Which CIA property is being supported?<br>A. Availability<br>B. Confidentiality<br>C. Non-repudiation<br>D. Integrity</span>","a":"A","why":"\"When needed\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-8.</strong> A company wants proof that a particular user sent a file and cannot later deny it. Which property should it support?<br>A. Confidentiality<br>B. Non-repudiation<br>C. Asset discovery<br>D. Availability</span>","a":"B","why":"\"Cannot deny\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-9.</strong> A technician needs the route table on a Linux host. Which command is suitable?<br>A. ping only<br>B. ip route<br>C. ipconfig<br>D. netdiscover -h</span>","a":"B","why":"ip route on Linux."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>4-10.</strong> A flaw in network architecture creates a weak point that a threat may exploit. Which term names the weak point?<br>A. Threat actor<br>B. Vulnerability<br>C. Motivation<br>D. Risk</span>","a":"B","why":"The weak point, not who exploits it."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-1.</strong> A platform is maintained and repaired to ensure authorized users can access it when needed. Which property is emphasized?<br>A. Availability<br>B. Non-repudiation<br>C. Confidentiality<br>D. Intent</span>","a":"A","why":"\"When needed\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-2.</strong> A control restores systems or data after a disruptive event. Which functional category should be selected?<br>A. Corrective<br>B. Detective<br>C. Deterrent<br>D. Directive</span>","a":"A","why":"After the event."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-3.</strong> A vulnerable OS kernel flaw allows code to run with system-level rights. What consequence is highlighted in the lecture?<br>A. Automatic recovery<br>B. Improved confidentiality<br>C. Privilege escalation<br>D. Lower attack surface</span>","a":"C","why":"Higher rights."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-4.</strong> A tester wants to identify services and their versions on a target host. Which Nmap option matches that purpose?<br>A. -sV<br>B. -O<br>C. -h only<br>D. -sn</span>","a":"A","why":"V = version."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-5.</strong> A Windows technician wants to display the configuration assigned to network interfaces. Which command is appropriate?<br>A. ifconfig<br>B. ipconfig<br>C. route -n<br>D. nmap -sV</span>","a":"B","why":"Windows."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-6.</strong> A bank needs accurate transaction records, and unauthorized edits must be prevented. Which property is central?<br>A. Integrity<br>B. Availability<br>C. Confidentiality<br>D. Attack vector</span>","a":"A","why":"Accurate, unauthorized edits."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-7.</strong> A firewall blocks an unauthorized connection attempt before access occurs. Which functional type is the best fit?<br>A. Preventive<br>B. Recovery<br>C. Corrective<br>D. Detective</span>","a":"A","why":"\"Before access occurs\"."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-8.</strong> A threat actor uses an attachment as the means to compromise a system. What term describes the method or tool used?<br>A. Integrity<br>B. Availability<br>C. Asset<br>D. Attack vector</span>","a":"D","why":"The method used."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5/6-9.</strong> A legacy machine cannot receive security patches from its vendor. Which protective approach is supported by the lecture?<br>A. Expose all its services to the internet<br>B. Isolate it on a network an attacker cannot physically connect to<br>C. Assume it is secure because it is old<br>D. Rely only on default settings</span>","a":"B","why":"Isolation."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>5-10.</strong> A vendor technician has been given permissions to a company system. Which access-based threat-actor category could apply if the technician misuses them?<br>A. Network service<br>B. Zero-day vulnerability<br>C. External actor by definition<br>D. Insider threat</span>","a":"D","why":"Has permission and misuses it."},{"t":"<span dir=\"ltr\" style=\"display:block;text-align:left\"><strong>6-10.</strong> A security manager creates a formal statement that defines the means used to protect sensitive resources. What is the document?<br>A. Security policy<br>B. Asset list only<br>C. Attack vector<br>D. IP route table</span>","a":"A","why":"A formal statement."}]}};
+const Q31T=SCN("Q31. Smart campus (5 marks)","Laboratory computers run an outdated operating system. A technician connected an unknown USB drive found in a corridor. Reconnaissance finds an unrecognized device. A management service is accessible from segments that do not need it. There is no documented procedure for reporting incidents.",[["1. Two weaknesses + category (3 marks, 1.5 each)","Outdated OS (legacy platform) = <strong>software</strong> vulnerability<br>Unknown USB drive = <strong>human</strong> vulnerability<br>Unnecessary service = <strong>weak network configuration</strong>"],["2. How a tool helps + the command (2 marks)","Nmap scans hosts and ports; Netdiscover discovers devices on the local network. They show the IP address, active host, open port/service.<br><code>nmap 198.168.16.1/24</code><br><code>netdiscover -r 198.168.16.1/24</code>"]]);
+const L6S=SCN("Q5. Hospital","A phishing email installs malware; patient data is altered and temporarily inaccessible.",[["Vulnerability","Human error or lack of security training"],["Threat","The external hacker using phishing and malware"],["Risk","Loss of integrity and availability"]])
++SCN("Q10. Bank","Weak passwords; malware through the cloud email service; online banking stops.",[["Attack vector","Cloud"],["Vulnerability","Weak password practices, poor authentication"],["Preventive","Strong password policies and MFA"],["Corrective","Data backups and system restoration"]])
++SCN("Q15. Unknown devices on 192.168.10.0/24","",[["Command","<code>netdiscover -r 192.168.10.0/24</code>"],["It shows","IP addresses, MAC addresses, vendor details"],["Why it helps","Identifies unauthorized (rogue) devices"]])
++SCN("Q20. Services on 172.16.0.0/24","",[["Command","<code>nmap -sS 172.16.0.0/24</code>"],["It shows","Open ports, running services, possibly the OS type"],["Why it helps","Find weak points and patch them before attackers exploit them"]]);
+const Q1S=SCN("Quiz 1 A. E-commerce company","Employees clicked a phishing email; malware stole credentials and encrypted customer data; outdated software and weak password policies.",[["Vulnerability","Outdated software (or weak passwords, or untrained staff)"],["Threat","Attackers sending phishing email with malware"],["Risk","Customer data stolen and lost, business stopped"],["Preventive / corrective","Awareness training, MFA, patching / restore from backups"],["CIA","Confidentiality (credentials stolen), availability (data encrypted), integrity (data changed without permission)"]])
++SCN("Quiz 1 B. Home network","Ports 21 (FTP) and 80 (HTTP) open; short Wi-Fi password.",[["Network vulnerability","Open ports with cleartext protocols (FTP, HTTP)"],["Wi-Fi vulnerability","Weak password"],["Preventive","Disable FTP or use SFTP, use HTTPS / long password with WPA3"],["Command","<code>nmap -sV -p 21,80 [host]</code>, or aircrack-ng for the Wi-Fi"]])
++SCN("Quiz 1 C. Fake IT email and open ports","\"Verify your login details\"; ports 22, 80, 445 open with default settings.",[["Human","Employees may trust the phishing email"],["Technical","Open ports with default settings"],["Preventive + detective (human)","Training, MFA + reporting and email monitoring"],["Preventive + detective (technical)","Change defaults, close ports + log monitoring / regular scans"],["Command","<code>nmap -sV [target]</code>"]])
++SCN("Quiz 1 D. Slow lab computers","Malware from a fake update site; no antivirus or patches for months.",[["Vulnerability","Unpatched systems, no antivirus"],["Threat","Malware from the fake update site"],["Preventive / corrective","Patching and antivirus / remove malware, restore clean backup"],["CIA","Availability: machines are slow and unusable. (Integrity is also affected by the unauthorized software.)"]]);
+const Q2S=SCN("Quiz 2. Employee denies approving a transfer","",[["Property","Non-repudiation"],["Control","Digital signature, or an authenticated approval system with an audit log that links the action to the user"]])
++SCN("Quiz 3. Hosts first, then a host that ignores ping","",[["Hosts, no ports","<code>nmap -sn 172.16.151.0/24</code>: host discovery without a port scan"],["Ports of the silent host","<code>nmap -Pn [host]</code>: skips host discovery and treats it as online"]])
++SCN("Quiz 4. ARP discovery, then services on one host","",[["Devices","<code>netdiscover -r 192.168.1.0/24</code>: fast ARP discovery on the LAN (IP, MAC, vendor)"],["Services","<code>nmap -sV 192.168.1.10</code>: open ports, services and versions"]])
++SCN("Quiz 5. Grading server disk fails in exam week","",[["CIA","Availability"],["Restore","Corrective: replace the disk, restore from backup"],["Maintain","Test backups regularly, apply pending updates, keep a recovery plan"]])
++SCN("Quiz 6. Unlocked workstation with a USB boot disk","",[["Attack vector","Direct access (with removable media)"],["Control","Preventive: automatic screen lock, disable USB boot, locked rooms, user training"]]);
+const KEYT=LTRB(`<table><tr><th>Quiz 1</th><th>1–5</th><th>6–10</th><th>11–15</th><th>16–20</th></tr><tr><td>A</td><td>B A B A A</td><td>B B B B B</td><td>A B B A A</td><td>B C A A B</td></tr><tr><td>B</td><td>B B B A C</td><td>B B B B B</td><td>A A B A B</td><td>A C B B B</td></tr><tr><td>C</td><td>B C A A A</td><td>A B B A B</td><td>B A A A A</td><td>A A A B A</td></tr><tr><td>D</td><td>A A A A A</td><td>A A A A A</td><td>A A A A A</td><td>A A A A A</td></tr></table>`);
+const DR=k=>`<div class="drill" data-drill="${k}"></div>`;
+const AR=[
+{id:"p1",title:"الامتحان بيسأل إزاي؟",
+idea:"[[Midterm]]: 30 سؤال اختياري (15 درجة) + سيناريو واحد (5 درجات). أغلب الأسئلة موقف صغير، مش تعريف.",
+body:TB(["النوع","بيتكرر","تجاوبه إزاي"],[["أي عنصر في الـ [[CIA]]؟","في كل امتحان وكل كويز","شاف = [[C]]، غيّر = [[I]]، مش قادر يوصل = [[A]]، أنكر = [[non-repudiation]]"],["أنهي أمر؟","في كلهم","[[Windows]] ولا [[Linux]]؟ أجهزة ولا بورتات ولا إصدارات؟"],["نوع الثغرة؟","في كلهم","تصرف، كود، جهاز، ولا ظبط"],["نوع الـ [[control]]؟","في كلهم","قبل، أثناء، بعد"],["سيناريو","سؤال مقالي","نوع + سبب + حل أو أمر"]])+`<p>مهم: الـ [[midterm]] غطى محاضرات 1 لـ 5. الـ [[final]] فيه كمان [[social engineering, malware, cryptography, authentication]]، ومالهمش كويزات في الملفات، فذاكرهم من صفحاتهم.</p><p>إجابات الـ [[midterm]] ومحاضرة 6 <strong>رسمية</strong>. إجابات الكويزات <strong>بتاعتنا</strong> لأن الملفات من غير حل.</p>`,
+example:"سؤال: \"الموقع شغال بس الدرجة اتغيرت\". الدكتور حاطط \"الموقع شغال\" عشان يلغي [[availability]] من دماغك.",
+mistake:"تقرا أول سطر وتجاوب. الكلمة الحاسمة غالباً في آخر الجملة.",
+linkback:"لو سؤال وقفك، ارجع لمحاضرته. رقم كل موضوع هو رقم المحاضرة.",
+q:{text:"كلمة definitely أو guarantees في اختيار غالباً معناها:",opts:["الاختيار ده غلط","الاختيار ده صح","السؤال ملغي","لازم أمر nmap"],correct:0,why:"زي Q22 و Q30: مفيش حاجة مؤكدة 100% في الأمن."}},
+{id:"p2",title:"Midterm: الأسئلة 1 لـ 15",
+idea:"[[CIA]]، السياسات، الـ [[controls]]، والـ [[attack vectors]]. جاوب الأول وبعدين شوف السبب.",
+body:`<p>أسئلة الامتحان بالنص، والإجابات من [[model answer]].</p>`+DR("m1"),
+example:"عامل نفسك في اللجنة: 15 سؤال في 20 دقيقة بالظبط.",
+mistake:"Q2 و Q3: الاتنين \"من غير تصريح\"، بس الأول <strong>شاف</strong> ([[confidentiality]]) والتاني <strong>غيّر</strong> ([[integrity]]).",
+linkback:"محاضرات 1 و 2 و 3.",
+q:{text:"Q10 سمّى الـ security review قبل النشر preventive control لأنه:",opts:["بيراقب الشبكة","بيرجع البيانات","بيمنع المشكلة قبل ما تحصل","مكتوب في ورقة"],correct:2,why:"التوقيت: قبل."}},
+{id:"p3",title:"Midterm: الأسئلة 16 لـ 30",
+idea:"[[Threat actors]]، [[risk]]، الأوامر، وأنواع الثغرات.",
+body:DR("m2"),
+example:"لو جبت 27 من 30 في الاتنين، انت جاهز في محاضرات 1 لـ 5.",
+mistake:"Q27: [[legacy]] إجابتها [[software vulnerability]]، مش [[hardware]] رغم إن الجهاز قديم. اللي قديم هو البرنامج.",
+linkback:"محاضرات 3 و 4 و 5.",
+q:{text:"في Q24 ليه مامسحناش الجهاز الغريب على طول؟",opts:["لأنه أكيد آمن","ممكن يكون جهاز مصرح بيه ومش مسجل، فلازم نتأكد","لأن الأداة مش بتمسح","لأن ده شغل الـ ISP"],correct:1,why:"[[verify, then investigate]]."}},
+{id:"p4",title:"Midterm Q31: السيناريو",
+idea:"حدد الضعف + <strong>سمي نوعه</strong> + اكتب الأمر. ده توزيع الدرجات بالظبط.",
+body:Q31T+`<p>الإجابة النموذجية قصيرة جداً. ماتكتبش صفحة.</p><p>لو سألك عن آخر نقطة (مفيش [[procedure]] للحوادث): ده غياب [[managerial control / policy]] (إضافي).</p>`,
+example:"\"Outdated OS\" لوحدها = نص الدرجة. \"Outdated OS (legacy) = software vulnerability\" = الدرجة كاملة.",
+mistake:"تكتب الأداة من غير الأمر. درجة كاملة من الاتنين على سطر الأمر.",
+linkback:"شجرة الأنواع في محاضرة 5 + أوامر محاضرة 4.",
+q:{text:"توصيل USB مجهول اتصنف في الإجابة النموذجية:",opts:["Hardware","Software","Weak network configuration","Human"],correct:3,why:"التصرف هو المشكلة، والـ [[USB]] هو الـ [[vector]]."}},
+{id:"p5",title:"محاضرة 6: أسئلة المراجعة",
+idea:"15 سؤال و 4 سيناريوهات من مراجعة الدكتور، بإجاباتها.",
+body:DR("l6")+L6S,
+example:"Q5 هو نفس شكل سيناريو كويز 1 A. الدكتور بيغير المكان ويسيب السؤال.",
+mistake:"تخلط الـ [[threat]] بالـ [[risk]]: الـ [[threat]] مين أو إيه اللي هيضر، والـ [[risk]] الخسارة نفسها.",
+linkback:"[[Vulnerability, threat, risk]] من محاضرة 3.",
+q:{text:"في Q5، \"المهاجم اللي بيستخدم phishing\" هو:",opts:["Threat","Vulnerability","Risk","Control"],correct:0,why:"الـ [[vulnerability]] هي نقص التدريب، والـ [[risk]] ضياع الـ [[integrity]] والـ [[availability]]."}},
+{id:"p6",title:"Quiz 1 (A, B, C, D)",
+idea:"80 سؤال أغلبهم مكرر. دول 30 المختلفين فيهم، ومعاهم جدول إجابات الأربع نماذج.",
+body:`<p>الإجابات بتاعتنا.</p>`+KEYT+DR("q1")+`<p>في 1C-19 كلمة [[discard open ports]] مكتوبة غريبة، والمقصود [[-sn]] زي جملة السلايد "[[discover without open port scan]]".</p>`,
+example:"أوامر [[pwd, ls, airmon-ng]] من المعمل، ومش في سلايدات المحاضرات. خدهم في 5 دقايق.",
+mistake:"\"[[Ransomware]] = [[confidentiality]]\". الكويزات كررتها 3 مرات: التأثير الأساسي [[availability]].",
+linkback:"محاضرات 1 لـ 5 كلها.",
+q:{text:"ls و pwd بالترتيب:",opts:["مكاني الحالي، ومحتوى الفولدر","تغيير الفولدر، ومسح ملف","محتوى الفولدر، ومكاني الحالي","عرض ملف، وعمل ملف"],correct:2,why:"[[list]] و [[print working directory]]."}},
+{id:"p7",title:"Quiz 2 و Quiz 3",
+idea:"20 سؤال مواقف. أقرب شكل لأسئلة الـ [[midterm]].",
+body:`<p>الإجابات بتاعتنا.</p>`+DR("q2"),
+example:"2-4: السؤال كاتب [[method and event]] مع بعض، و [[external network]] هي اللي بتحسم [[exfiltration]].",
+mistake:"3-5: \"[[remains online]]\" زي ما هي في الـ [[midterm]]: مصيدة [[availability]].",
+linkback:"محاضرات 2 و 4 و 5.",
+q:{text:"موظف عنده صلاحية وبعت ملف سري لحد غلط:",opts:["Hardware","Human","Zero-day","Open permissions"],correct:1,why:"زي 2-9: الصلاحية سليمة والتصرف غلط."}},
+{id:"p8",title:"Quiz 4 و 5 و 6",
+idea:"كويز 6 نسخة من كويز 5 ما عدا آخر سؤال والسيناريو.",
+body:`<p>الإجابات بتاعتنا.</p>`+DR("q4"),
+example:"نفس الـ 9 أسئلة اتكرروا في كويزين. ده بيقولك إيه اللي الدكتور شايفه مهم.",
+mistake:"4-10: \"نقطة ضعف\" = [[vulnerability]]، مش [[risk]]. الـ [[risk]] محتاج احتمال وأثر.",
+linkback:"محاضرات 2 و 4 و 5.",
+q:{text:"فني من شركة تانية معاه صلاحية وأساء استخدامها. ليه insider؟",opts:["لأنه موظف عندنا","لأنه بيستخدم malware","لأنه من دولة تانية","لأن التصنيف بالصلاحية مش بالوظيفة"],correct:3,why:"[[has been granted permissions]]."}},
+{id:"p9",title:"سيناريوهات الكويزات محلولة",
+idea:"9 سيناريوهات. كلهم نفس الأسئلة الأربعة: إيه الضعف؟ إيه التهديد؟ إيه اللي اتأثر؟ إيه الحل؟",
+body:`<p>إجابات بتاعتنا، بنفس أسلوب إجابات الدكتور.</p>`+Q1S+Q2S,
+example:"غطي عمود الإجابة وجاوب بصوت عالي، وبعدين قارن.",
+mistake:"تكتب [[corrective control]] = \"تدريب\". التدريب قبل الحادثة = [[preventive]]. الـ [[corrective]] بيصلح اللي حصل: [[backup, restore, remove]].",
+linkback:"الجزء 1: الجدول اللي فيه تجاوب إزاي.",
+q:{text:"جهاز متساب مفتوح وفيه USB boot disk. الـ attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"وصول مادي للجهاز، ومعاه [[removable media]]."}}
+];
+const EN=[
+{id:"p1",title:"How does the exam ask?",
+idea:"The midterm: 30 multiple choice (15 marks) + one scenario (5 marks). Most questions are a small situation, not a definition.",
+body:TB(["Kind","How often","How to answer"],[["Which part of CIA?","Every exam and quiz","Saw = C, changed = I, cannot reach = A, denied = non-repudiation"],["Which command?","All of them","Windows or Linux? Hosts, ports or versions?"],["Which vulnerability type?","All of them","Behaviour, code, device or setup"],["Which control type?","All of them","Before, during, after"],["Scenario","The written question","Type + reason + fix or command"]])+`<p>Important: the midterm covered Lectures 1 to 5. The final also has social engineering, malware, cryptography and authentication, and there are no quizzes on them in the files, so study their pages.</p><p>The midterm and Lecture 6 answers are <strong>official</strong>. The quiz answers are <strong>ours</strong>, because the files have no key.</p>`,
+example:"\"The site is online but the grade was changed.\" \"Online\" is there to remove availability from your mind.",
+mistake:"Reading the first line and answering. The deciding word is often at the end.",
+linkback:"If a question stops you, go back to its lecture.",
+q:{text:"The word \"definitely\" or \"guarantees\" in an option usually means:",opts:["That option is wrong","That option is right","The question is cancelled","You need an nmap command"],correct:0,why:"As in Q22 and Q30: nothing is 100% certain in security."}},
+{id:"p2",title:"Midterm: questions 1 to 15",
+idea:"CIA, policies, controls and attack vectors. Answer first, then read the reason.",
+body:`<p>The exam's own questions, with the official model answer.</p>`+DR("m1"),
+example:"Pretend you are in the exam hall: 15 questions in 20 minutes.",
+mistake:"Q2 and Q3 both say \"without permission\", but the first <strong>saw</strong> (confidentiality) and the second <strong>changed</strong> (integrity).",
+linkback:"Lectures 1, 2 and 3.",
+q:{text:"Q10 calls a security review before release a preventive control because it:",opts:["Monitors the network","Restores data","Stops the problem before it happens","Is written on paper"],correct:2,why:"The timing: before."}},
+{id:"p3",title:"Midterm: questions 16 to 30",
+idea:"Threat actors, risk, commands and vulnerability types.",
+body:DR("m2"),
+example:"27 out of 30 across both halves means you are ready on Lectures 1 to 5.",
+mistake:"Q27: legacy is a software vulnerability, not hardware, even though the machine is old. It is the software that is old.",
+linkback:"Lectures 3, 4 and 5.",
+q:{text:"In Q24, why not delete the unfamiliar device at once?",opts:["It is certainly safe","It may be authorized but unregistered, so verify first","The tool cannot delete","That is the ISP's job"],correct:1,why:"Verify, then investigate."}},
+{id:"p4",title:"Midterm Q31: the scenario",
+idea:"Name the weakness + <strong>name its type</strong> + write the command. That is exactly how marks are split.",
+body:Q31T+`<p>The model answer is very short. Do not write a page.</p><p>If asked about the last point (no incident procedure): it is a missing managerial control / policy (extra).</p>`,
+example:"\"Outdated OS\" alone is half the mark. \"Outdated OS (legacy) = software vulnerability\" is all of it.",
+mistake:"Naming the tool without the command. One of the two marks is for the command line.",
+linkback:"The type tree of Lecture 5 + the commands of Lecture 4.",
+q:{text:"Connecting an unknown USB was classified in the model answer as:",opts:["Hardware","Software","Weak network configuration","Human"],correct:3,why:"The behaviour is the problem; the USB is the vector."}},
+{id:"p5",title:"Lecture 6: the revision questions",
+idea:"15 questions and 4 scenarios from the lecturer's revision, with their answers.",
+body:DR("l6")+L6S,
+example:"Q5 has the same shape as the Quiz 1 A scenario. The place changes; the question stays.",
+mistake:"Mixing threat and risk: the threat is who or what will harm, the risk is the loss itself.",
+linkback:"Vulnerability, threat, risk from Lecture 3.",
+q:{text:"In Q5, \"the attacker using phishing\" is the:",opts:["Threat","Vulnerability","Risk","Control"],correct:0,why:"The vulnerability is lack of training; the risk is lost integrity and availability."}},
+{id:"p6",title:"Quiz 1 (A, B, C, D)",
+idea:"80 questions, mostly repeated. Here are the 30 different ones, plus the answer table for all four models.",
+body:`<p>The answers are ours.</p>`+KEYT+DR("q1")+`<p>In 1C-19 \"discard open ports\" is worded oddly; it means -sn, like the slide's \"discover without open port scan\".</p>`,
+example:"The commands pwd, ls and airmon-ng are from the lab, not the lecture slides. Give them five minutes.",
+mistake:"\"Ransomware = confidentiality.\" The quizzes repeat it three times: its main effect is on availability.",
+linkback:"All of Lectures 1 to 5.",
+q:{text:"ls and pwd, in order:",opts:["Current location, folder contents","Change folder, delete file","Folder contents, current location","Show file, create file"],correct:2,why:"List, and print working directory."}},
+{id:"p7",title:"Quiz 2 and Quiz 3",
+idea:"20 situation questions, the closest in style to the midterm.",
+body:`<p>The answers are ours.</p>`+DR("q2"),
+example:"2-4 asks for method and event together; \"external network\" decides exfiltration.",
+mistake:"3-5: \"remains online\", just as in the midterm, is the availability trap.",
+linkback:"Lectures 2, 4 and 5.",
+q:{text:"An employee with valid access sends a secret file to the wrong person:",opts:["Hardware","Human","Zero-day","Open permissions"],correct:1,why:"Like 2-9: valid access, wrong behaviour."}},
+{id:"p8",title:"Quizzes 4, 5 and 6",
+idea:"Quiz 6 is a copy of Quiz 5 except for the last question and the scenario.",
+body:`<p>The answers are ours.</p>`+DR("q4"),
+example:"The same nine questions appear in two quizzes. That shows what the lecturer considers important.",
+mistake:"4-10: a \"weak point\" is a vulnerability, not a risk. Risk needs likelihood and impact.",
+linkback:"Lectures 2, 4 and 5.",
+q:{text:"A technician from another company has access and misuses it. Why an insider?",opts:["They are our employee","They use malware","They are from another country","The category depends on access, not on the job"],correct:3,why:"Has been granted permissions."}},
+{id:"p9",title:"The quiz scenarios, solved",
+idea:"Nine scenarios, all asking the same four things: what is weak, what is the threat, what was affected, what is the fix?",
+body:`<p>Our answers, in the style of the lecturer's.</p>`+Q1S+Q2S,
+example:"Cover the answer column, answer aloud, then compare.",
+mistake:"Writing \"training\" as a corrective control. Training comes before the incident = preventive. Corrective repairs what happened: backup, restore, remove.",
+linkback:"Part 1: the table on how to answer.",
+q:{text:"A machine left unlocked with a USB boot disk in it. The attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"Physical access to the machine, with removable media."}}
+];
+const LECTURE=EX({key:"cyber-security/r01",title:"Cyber Security - Solved midterm and quizzes",course:CRS,number:1,
+meta:META("Midterm و Quizzes محلولين","Midterm Fall 2026 + Lecture 6 + Quizzes 1–6","Mid-term exam model answer, Lec 6 Revision and Quizzes 1-6"),parts:{ar:AR,en:EN},
+drills:EXAM,
+final:{ar:[
+{text:"شاف درجات زميله من غير تصريح:",opts:["Integrity","Confidentiality","Availability","Non-repudiation"],correct:1,part:"p2",why:"شاف."},
+{text:"السيرفر وقع يوم التسجيل:",opts:["Integrity","Confidentiality","Availability","Non-repudiation"],correct:2,part:"p2",why:"مش قادرين يوصلوا."},
+{text:"مدير أنكر إنه وافق ومفيش دليل. الناقص:",opts:["Non-repudiation","Availability","Integrity","Recovery"],correct:0,part:"p9",why:"والحل [[digital signature]]."},
+{text:"الأمر لاكتشاف الأجهزة من غير بورتات:",opts:["nmap -Pn","nmap -p-","nmap -sV","nmap -sn"],correct:3,part:"p9",why:"سيناريو كويز 3."},
+{text:"نظام legacy تصنيفه:",opts:["Hardware","Software","Human","Configuration"],correct:1,part:"p3",why:"Q27."},
+{text:"backup بعد ransomware نوعه:",opts:["Preventive","Detective","Corrective","Deterrent"],correct:2,part:"p5",why:"Q6 في المراجعة."},
+{text:"واجهة إدارة متاحة لكل الشبكة:",opts:["Weak network configuration","Human","Zero-day","Hardware defect"],correct:0,part:"p3",why:"Q28."},
+{text:"في سيناريو، \"فقدان بيانات العملاء وتوقف الشغل\" هو:",opts:["Vulnerability","Threat","Control","Risk"],correct:3,part:"p5",why:"الخسارة نفسها."},
+{text:"Quiz 5: قرص سيرفر الدرجات تلف. أول إجراء:",opts:["تدريب الموظفين","restore من backup واستبدال القرص","تغيير الباسوردات","nmap -sS"],correct:1,part:"p9",why:"[[corrective]]."},
+{text:"SOC و CIRT:",opts:["الاتنين تشفير","SOC يستجيب و CIRT يراقب","SOC يراقب و CIRT يستجيب","الاتنين أوامر"],correct:2,part:"p8",why:"4-2."}],
+en:[
+{text:"Someone saw a colleague's grades without authorization:",opts:["Integrity","Confidentiality","Availability","Non-repudiation"],correct:1,part:"p2",why:"Saw."},
+{text:"The server goes down on registration day:",opts:["Integrity","Confidentiality","Availability","Non-repudiation"],correct:2,part:"p2",why:"They cannot reach it."},
+{text:"A manager denies approving and there is no proof. Missing:",opts:["Non-repudiation","Availability","Integrity","Recovery"],correct:0,part:"p9",why:"The fix is a digital signature."},
+{text:"The command for discovering hosts without ports:",opts:["nmap -Pn","nmap -p-","nmap -sV","nmap -sn"],correct:3,part:"p9",why:"The Quiz 3 scenario."},
+{text:"A legacy system is classified as:",opts:["Hardware","Software","Human","Configuration"],correct:1,part:"p3",why:"Q27."},
+{text:"A backup after ransomware is what type of control?",opts:["Preventive","Detective","Corrective","Deterrent"],correct:2,part:"p5",why:"Q6 in the revision."},
+{text:"An admin interface open to the whole network:",opts:["Weak network configuration","Human","Zero-day","Hardware defect"],correct:0,part:"p3",why:"Q28."},
+{text:"In a scenario, \"customer data lost and business stopped\" is the:",opts:["Vulnerability","Threat","Control","Risk"],correct:3,part:"p5",why:"The loss itself."},
+{text:"Quiz 5: the grading server's disk failed. The first action:",opts:["Train staff","Replace the disk and restore from backup","Change passwords","nmap -sS"],correct:1,part:"p9",why:"Corrective."},
+{text:"SOC and CIRT:",opts:["Both are encryption","SOC responds and CIRT monitors","SOC monitors and CIRT responds","Both are commands"],correct:2,part:"p8",why:"4-2."}]},
+keyPoints:{ar:["شاف [[C]] · غيّر [[I]] · مش قادر يوصل [[A]] · أنكر [[non-repudiation]].","سيناريو: الضعف + نوعه + الأمر أو الحل.","[[Vulnerability]] الضعف · [[threat]] اللي هيضر · [[risk]] الخسارة.","[[Preventive]] قبل · [[detective]] أثناء · [[corrective]] بعد.","\"[[remains online]]\" = مش [[availability]]. \"[[guarantee / definitely]]\" = غالباً غلط."],
+en:["Saw = C, changed = I, cannot reach = A, denied = non-repudiation.","Scenario: the weakness + its type + the command or fix.","Vulnerability = the weakness, threat = what harms, risk = the loss.","Preventive before, detective during, corrective after.","\"Remains online\" = not availability. \"Guarantee / definitely\" = usually wrong."]},
+glossary:[["Model answer","الإجابة النموذجية","The official answer"],["SOC","بيراقب","Security operations center"],["CIRT / CSIRT / CERT","بيستجيب للحوادث","Incident response team"],["airmon-ng","أداة monitor mode للـ Wi-Fi","Wi-Fi monitor mode tool"],["pwd","مكاني الحالي","Print working directory"],["ls","محتوى الفولدر","List directory"]]
+});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
