@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering - Lecture 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Software Engineering · Lecture 3 · Requirements engineering. Source: Lect 3 Req Eng.pdf */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const IG=(s,c)=>FG(`<img src="${s}" alt="${c.replace(/<[^>]+>|\[\[|\]\]|"/g,"")}">`,c);
+const TB=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const TREE=(()=>{const b=(x,y,w,t,f)=>`<rect x="${x}" y="${y}" width="${w}" height="25" rx="6" fill="${f?"var(--accent-soft)":"none"}" stroke="${f?"var(--accent)":"currentColor"}"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle">${t}</text>`;
+const col=(x,h,kids)=>b(x,60,150,h,1)+kids.map(([t,d],i)=>{const y=95+i*32,k=x+14+d*20;return b(k,y,136-d*20,t)+`<path d="M${k-8} ${d?y-(kids[i-1][1]?32:0)-7:y-(i?32:10)}V${y+12}H${k}" fill="none" stroke="currentColor"/>`}).join("");
+return `<svg viewBox="0 0 520 290" width="100%" style="max-width:560px" role="img" aria-label="Tree of non-functional requirements: product, organizational and external with their sub types"><g font-family="system-ui" font-size="12.5" fill="currentColor"><path d="M260 31V46M80 60V46H440V60M260 46V60" fill="none" stroke="currentColor"/>${b(165,6,190,"Non-functional requirements",1)+col(5,"Product",[["Usability",0],["Efficiency",0],["Performance",1],["Space",1],["Dependability",0],["Security",0]])+col(185,"Organizational",[["Environmental",0],["Operational",0],["Development",0]])+col(365,"External",[["Regulatory",0],["Ethical",0],["Legislative",0],["Accounting",1],["Safety/security",1]])}<path d="M11 85V${95+5*32+12}M371 85V${95+2*32+12}M191 85V${95+2*32+12}" fill="none" stroke="currentColor"/></g></svg>`})();
+const CYC=(()=>{const b=(x,y,t)=>`<rect x="${x-78}" y="${y}" width="156" height="38" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>`+t.split("|").map((s,i)=>`<text x="${x}" y="${y+16+i*14}" text-anchor="middle">${s}</text>`).join("");const l=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#a3)"/>`;
+return `<svg viewBox="0 0 440 190" width="100%" style="max-width:440px" role="img" aria-label="Elicitation cycle: discovery, classification and organization, prioritization and negotiation, specification, back to discovery"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs><g font-family="system-ui" font-size="11.5" fill="currentColor">${b(220,5,"1. Requirements|discovery")+b(355,75,"2. Classification|and organization")+b(220,145,"3. Prioritization|and negotiation")+b(85,75,"4. Requirements|specification")}${l("M298 24Q355 30 355 73")+l("M355 113Q355 160 300 164")+l("M142 164Q85 160 85 115")+l("M85 75Q85 30 140 24")}</g></svg>`})();
+const USR=[["1","The MHC-PMS shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month."]];
+const SYS=[["1.1","On the last working day of each month, a summary of the drugs prescribed, their cost and the prescribing clinics shall be generated."],["1.2","The system shall automatically generate the report for printing after 17.30 on the last working day of the month."],["1.3","A report shall be created for each clinic and shall list the individual drug names, the total number of prescriptions, the number of doses prescribed and the total cost of the prescribed drugs."],["1.4","If drugs are available in different dose units (e.g. 10mg, 20mg) separate reports shall be created for each dose unit."],["1.5","Access to all cost reports shall be restricted to authorized users listed on a management access control list."]];
+const MET=[["Speed","Processed transactions/second · user/event response time · screen refresh time"],["Size","Mbytes · number of ROM chips"],["Ease of use","Training time · number of help frames"],["Reliability","Mean time to failure · probability of unavailability · rate of failure occurrence · availability"],["Robustness","Time to restart after failure · % of events causing failure · probability of data corruption on failure"],["Portability","% of target dependent statements · number of target systems"]];
+const FORM=[["Function","Compute insulin dose: safe sugar level."],["Description","Computes the dose of insulin to be delivered when the current measured sugar level is in the safe zone between 3 and 7 units."],["Inputs","Current sugar reading (r2); the previous two readings (r0 and r1)."],["Source","Current sugar reading from sensor. Other readings from memory."],["Outputs","CompDose, the dose in insulin to be delivered."],["Destination","Main control loop."],["Action","Zero if the level is stable or falling, or rising with a decreasing rate. If rising with an increasing rate: (current − previous) ÷ 4, rounded; if that rounds to zero, the minimum dose."],["Requirements","Two previous readings so the rate of change can be computed."],["Pre-condition","The reservoir contains at least the maximum allowed single dose."],["Post-condition","r0 is replaced by r1, then r1 is replaced by r2."],["Side effects","None."]];
+const DOSE=[["Falling (r2 &lt; r1)","CompDose = 0"],["Stable (r2 = r1)","CompDose = 0"],["Increasing, rate decreasing: (r2 − r1) &lt; (r1 − r0)","CompDose = 0"],["Increasing, rate stable or increasing: (r2 − r1) ≥ (r1 − r0)","CompDose = round((r2 − r1)/4); if 0 then MinimumDose"]];
+
+const AR=[
+{id:"p1",title:"Requirements engineering يعني إيه وليه",
+ idea:"العملية اللي بتحدد بيها <strong>الخدمات</strong> اللي العميل عايزها و<strong>القيود</strong> اللي النظام بيشتغل ويتطور تحتها.",
+ body:`<p>التعريف: <em>[[the process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed]]</em>.</p><p>والـ [[requirements]] نفسها: وصف الخدمات والقيود اللي طلعت من العملية دي.</p><p>ليه مهمة؟ اقتباس السلايد: [["Without requirements or design, programming is the art of adding bugs to an empty text file."]] (Louis Srygley).</p>`,
+ example:"خياط بيبدأ يقص القماش قبل ما ياخد مقاسك. ممكن يبقى شاطر جداً والبدلة برضه تطلع غلط.",
+ mistake:"تنسى نص التعريف التاني: [[services]] <strong>و</strong>[[constraints]].",
+ linkback:"ده نشاط [[specification]] في Lecture 1 p4 بالتفصيل.",
+ q:{text:"\"النظام لازم يشتغل على أجهزة البنك القديمة\" دي:",opts:["Service","Constraint","Design","Test case"],correct:1,why:"قيد على تشغيل النظام، مش خدمة بيقدمها."}},
+{id:"p2",title:"Requirement واحد، وظيفتين",
+ idea:"الـ [[requirement]] ممكن يبقى جملة عامة أو مواصفة رياضية دقيقة، حسب هيستخدم في إيه.",
+ body:`<p>بيتراوح من [[high-level abstract statement]] لحد [[detailed mathematical functional specification]]. وده طبيعي لأن له [[dual function]]:</p>`+TB(["بيستخدم كـ","يبقى لازم"],[["أساس [[bid for a contract]] (مناقصة)","[[open to interpretation]]: عام، عشان كل شركة تقترح حلها"],["أساس [[the contract itself]]","[[defined in detail]]: مفصل، عشان يتحاسبوا عليه"]]),
+ example:"\"عايز شقة حوالي 3 أوض في مدينة نصر\" وانت بتدور. في العقد بيتكتب المساحة والدور ورقم الشقة.",
+ mistake:"تقول إن العام غلط والمفصل صح. الاتنين اسمهم [[requirements]].",
+ linkback:"الخدمات والقيود بتوع p1 بمستويات تفصيل مختلفة.",
+ q:{text:"وزارة نازلة مناقصة وعايزة أفكار مختلفة من الشركات. الـ requirements تتكتب:",opts:["بمعادلات دقيقة","مفتوحة للتفسير","زي كود","مفيش داعي تتكتب"],correct:1,why:"[[Basis for a bid]] لازم يبقى [[open to interpretation]]."}},
+{id:"p3",title:"User requirements و system requirements",
+ idea:"[[User]]: لغة طبيعية ورسومات، مكتوبة للعميل. [[System]]: وثيقة منظمة مفصلة بتحدد إيه اللي يتنفذ، وممكن تبقى جزء من العقد.",
+ body:`<h3>[[User requirement]] من نظام MHC-PMS (نظام مرضى العيادات النفسية)</h3>${TB(["#","[[Definition]]"],USR)}<h3>نفس الطلب كـ [[system requirements]]</h3>${TB(["#","[[Specification]]"],SYS)}<h3>مين بيقرا إيه</h3>`+TB(["النوع","القراء"],[["[[User requirements]]","[[client managers, system end-users, client engineers, contractor managers, system architects]]"],["[[System requirements]]","[[system end-users, client engineers, system architects, software developers]]"]]),
+ example:"\"عايز كشف حساب شهري\" [[user]]. \"PDF بيتبعت يوم 1 الساعة 8 لكل عميل رصيده أكبر من صفر\" [[system]].",
+ mistake:"تفتكر الفرق إن دي [[functional]] ودي [[non-functional]]. الفرق في <strong>مستوى التفصيل والقارئ</strong>.",
+ linkback:"نفس فكرة العام والمفصل في p2 بس بأسماء رسمية.",
+ q:{text:"مين بيقرا الـ system requirements بس مش الـ user requirements حسب الرسمة؟",opts:["Client managers","Software developers","Contractor managers","System architects"],correct:1,why:"[[Software developers]] في قائمة الـ [[system]] بس. المديرين في قائمة الـ [[user]] بس، والـ [[architects]] في الاتنين."}},
+{id:"p4",title:"Functional، non-functional، domain",
+ idea:"[[Functional]]: النظام يعمل <strong>إيه</strong>. [[Non-functional]]: قيود على <strong>إزاي</strong> بيعمله. [[Domain]]: قيود جاية من المجال نفسه.",
+ body:TB(["النوع","التعريف"],[["[[Functional]]","الخدمات، رد الفعل على [[inputs]] معينة، والسلوك في مواقف معينة. وممكن تقول النظام <strong>ميعملش</strong> إيه"],["[[Non-functional]]","[[constraints on the services or functions]]: توقيت، عملية التطوير، معايير. غالباً على <strong>النظام كله</strong> مش [[feature]] واحدة"],["[[Domain]]","[[constraints from the domain of operation]]"]])+`<h3>صنّف</h3><div class="drill" data-drill="fn"></div>`,
+ example:"مطعم توصيل: \"أقدر ألغي الطلب\" [[functional]]، \"الصفحة تفتح في ثانيتين\" [[non-functional]]، \"لازم رقم ضريبي في الفاتورة\" [[domain]].",
+ mistake:"\"النظام لا يسمح لأي حد غير الدكتور يعدل الروشتة\": فيها نفي بس هي [[functional]]، لأنها سلوك محدد.",
+ linkback:"[[Services]] في p1 هي الـ [[functional]]، و[[constraints]] هي الـ [[non-functional]].",
+ q:{text:"\"النظام يستحمل 5000 مستخدم في نفس الوقت\":",opts:["Functional","Non-functional","Domain","User interface"],correct:1,why:"قيد أداء على النظام كله، مش خدمة جديدة."}},
+{id:"p5",title:"الغموض: مثال search",
+ idea:"لو الـ [[requirement]] مش دقيق، المستخدم والمبرمج هيفهموا حاجتين مختلفتين والاتنين هيفتكروا إنهم متفقين.",
+ body:`<h3>[[Functional requirements]] في MHC-PMS</h3><ul><li>[[A user shall be able to search the appointments lists for all clinics.]]</li><li>[[The system shall generate each day, for each clinic, a list of patients who are expected to attend appointments that day.]]</li><li>[[Each staff member shall be uniquely identified by an 8-digit employee number.]]</li></ul><h3>كلمة [[search]] اتفهمت إزاي</h3>`+TB(["مين","فهم إيه"],[["المستخدم","يدور على اسم المريض في <strong>كل</strong> العيادات مرة واحدة"],["المبرمج","يختار عيادة <strong>الأول</strong> وبعدين يدور فيها"]]),
+ example:"\"قابلني عند المترو\": انت على باب وهو على الباب التاني، والاتنين التزموا بالاتفاق.",
+ mistake:"تفتكر الغموض بيبان وقت الكتابة. بيبان غالباً وقت التسليم، لما يبقى غالي.",
+ linkback:"دي [[functional]] من p4، بس محتاجة دقة الـ [[system requirements]] في p3.",
+ q:{text:"أحسن إصلاح للـ requirement الأول:",opts:["نشيل كلمة search","نكتب: search بالاسم في مواعيد كل العيادات مرة واحدة","نسيبه للمبرمج","نحوله non-functional"],correct:1,why:"كده فيه معنى واحد بس."}},
+{id:"p6",title:"تقسيم الـ non-functional",
+ idea:"تلات عائلات: [[product]] (سلوك المنتج)، [[organizational]] (سياسة المؤسسة)، [[external]] (من بره: قانون، أنظمة تانية).",
+ body:FG(TREE,"شجرة Figure 4.3 من السلايد")+TB(["العيلة","مثال من MHC-PMS"],[["[[Product]]","متاح لكل العيادات ساعات العمل (Mon-Fri, 08.30-17.30)، والـ [[downtime]] ميزيدش عن 5 ثواني في اليوم"],["[[Organizational]]","المستخدمين يثبتوا هويتهم بـ [[health authority identity card]]"],["[[External]]","تطبيق خصوصية المرضى حسب [[HStan-03-2006-priv]]"]])+`<p>ملاحظتين من السلايد: ممكن تفرض [[IDE]] أو لغة أو طريقة تطوير ([[process requirements]])، وممكن تكون <strong>أهم</strong> من الـ [[functional]]: لو متحققتش النظام [[may be useless]].</p><h3>صنّف</h3><div class="drill" data-drill="nf"></div>`,
+ example:"كافيه: القهوة تطلع في 3 دقايق ([[product]])، لازم الفواتير على سيستم الشركة ([[organizational]])، ولازم شهادة صحية ([[external]]).",
+ mistake:"[[Security]] موجودة تحت [[product]]، و[[safety/security]] تحت [[legislative]] في [[external]]. اسأل: مصدرها المنتج ولا القانون؟",
+ linkback:"تفصيل الصف التاني من جدول p4.",
+ q:{text:"\"لازم يتكتب بـ Java لأن ده معيار الشركة\":",opts:["Product","Organizational","External","Functional"],correct:1,why:"جاية من سياسة المؤسسة ([[development requirements]])."}},
+{id:"p7",title:"خليه قابل للقياس",
+ idea:"[[Non-functional]] من غير رقم اسمه [[goal]] مش [[requirement]] تقدر تختبره.",
+ body:TB(["[[Property]]","[[Measures]]"],MET)+`<h3>نفس الطلب مرتين</h3>`+TB(["[[Goal]]","[[Testable requirement]]"],[["النظام سهل للـ [[medical staff]] ومنظم بحيث يقلل الأخطاء","الـ [[medical staff]] يقدروا يستخدموا كل الوظايف بعد <strong>4 ساعات</strong> تدريب، وبعدها متوسط أخطاء المستخدم الخبير ميزيدش عن <strong>2 في الساعة</strong>"]]),
+ example:"\"هخس\" [[goal]]. \"هنزل 4 كيلو في شهرين\" حاجة ممكن تتأكد منها.",
+ mistake:"كلمات زي [[fast, easy, reliable]] لوحدها. في الامتحان حوّلها لرقم ووحدة.",
+ linkback:"علاج غموض p5، بس للـ [[non-functional]].",
+ q:{text:"أنهي واحد testable؟",opts:["النظام يبقى سريع جداً","النظام يرد على 95% من الطلبات في أقل من 2 ثانية","واجهة جذابة","أداء ممتاز وقت الزحمة"],correct:1,why:"فيه نسبة ورقم ووحدة زمن. الباقي [[goals]]."}},
+{id:"p8",title:"Domain requirements ومشاكلها",
+ idea:"طلبات بيفرضها المجال نفسه، ومشكلتها إن أهل المجال <strong>بينسوا يقولوها</strong> والمبرمجين <strong>مش فاهمينها</strong>.",
+ body:`<ul><li>مثال: نظام تحكم في قطر لازم يحسب خصائص الفرملة في الأجواء المختلفة.</li><li>ممكن تكون [[new functional requirements]]، أو [[constraints on existing requirements]]، أو [[specific computations]].</li><li>لو متحققتش النظام ممكن يبقى [[unworkable]].</li></ul>`+TB(["المشكلة","معناها"],[["[[Understandability]]","مكتوبة بلغة المجال، ومهندس الـ [[software]] مش فاهمها"],["[[Implicitness]]","الخبير شايفها بديهية فمبيقولهاش"]]),
+ example:"محاسب بيقولك \"احسب المرتب\" وناسي يقولك إن فيه تأمينات وضرايب بشرايح. بالنسباله ده معروف.",
+ mistake:"تلخبط المشكلتين: لو <strong>اتقالت</strong> ومحدش فهمها [[understandability]]، لو <strong>متقالتش</strong> أصلاً [[implicitness]].",
+ linkback:"النوع التالت من p4، والـ [[domain]] اتعرّف في Lecture 1 p3.",
+ q:{text:"بعد التسليم الدكتور قال: \"طبعاً مينفعش الدواين دول مع بعض، ده معروف!\" ومكانش مكتوب. المشكلة:",opts:["Understandability","Implicitness","Conflict","Verifiability"],correct:1,why:"الخبير افترضها ومقالهاش."}},
+{id:"p9",title:"وثيقة الـ requirements (SRD) ومين بيستخدمها",
+ idea:"البيان الرسمي للي مطلوب من المطورين. بتقول <strong>[[WHAT]]</strong> مش <strong>[[HOW]]</strong>، فهي مش [[design document]].",
+ body:`<p>فيها [[user requirements]] (تعريف) و[[system requirements]] (مواصفة).</p>`+TB(["القارئ","بيستخدمها في"],[["[[System customers]]","يحددوا الطلبات ويتأكدوا إنها مناسبة ويطلبوا تغييرات"],["[[Managers]]","تخطيط الـ [[bid]] وتخطيط عملية التطوير"],["[[System engineers]]","فهم النظام اللي هيتبني"],["[[System test engineers]]","عمل [[validation tests]]"],["[[System maintenance engineers]]","فهم النظام والعلاقات بين أجزائه"]]),
+ example:"رسومات الشقة قبل البنا: صاحبها والمقاول والكهربائي كل واحد بيبص على حاجة مختلفة في نفس الورق.",
+ mistake:"تكتب فيها \"هنستخدم [[MySQL]] وجدول اسمه [[users]]\". ده [[design]].",
+ linkback:"بتجمع كل أنواع p3 وp4 في مكان واحد.",
+ q:{text:"مين بيستخدم الوثيقة عشان يعمل validation tests؟",opts:["Managers","System customers","System test engineers","Maintenance engineers"],correct:2,why:"نص الرسمة. الـ [[maintenance engineers]] عايزين يفهموا العلاقات بين الأجزاء."}},
+{id:"p10",title:"فصول الوثيقة",
+ idea:"عشر فصول بترتيب ثابت: [[Preface, Introduction, Glossary, User requirements definition, System architecture, System requirements specification, System models, System evolution, Appendices, Index]].",
+ body:TB(["[[Chapter]]","فيه إيه"],[["[[Preface]]","القراء المتوقعين، و[[version history]] وسبب كل نسخة"],["[[Introduction]]","ليه محتاجين النظام، وظايفه باختصار، علاقته بأنظمة تانية وأهداف المؤسسة"],["[[Glossary]]","المصطلحات التقنية من غير ما تفترض خبرة القارئ"],["[[User requirements definition]]","الخدمات للمستخدم + الـ [[non-functional]]، بلغة العميل، والمعايير"],["[[System architecture]]","نظرة عامة: توزيع الوظايف على الـ [[modules]]، وتمييز المكونات المعاد استخدامها"],["[[System requirements specification]]","الـ [[functional]] والـ [[non-functional]] بالتفصيل، والـ [[interfaces]]"],["[[System models]]","رسومات للعلاقات: [[object, data-flow, semantic data models]]"],["[[System evolution]]","الافتراضات الأساسية والتغييرات المتوقعة"],["[[Appendices]]","تفاصيل خاصة: وصف الـ [[hardware]] والـ [[database]]"],["[[Index]]","فهرس أبجدي، وفهارس للرسومات والوظايف"]]),
+ example:"كتالوج غسالة: مقدمة، مصطلحات، إزاي تستخدمها، رسومات، وفي الآخر مواصفات الكهربا.",
+ mistake:"[[Version history]] مكانها [[Preface]] مش [[Introduction]]. والتغييرات المتوقعة في [[System evolution]] مش [[Appendices]].",
+ linkback:"بتنظم اللي p9 قال إنها فيها.",
+ q:{text:"\"متوقعين الأجهزة تتغير خلال 3 سنين\" تتكتب في:",opts:["Preface","System models","System evolution","Appendices"],correct:2,why:"[[anticipated changes due to hardware evolution, changing user needs]]."}},
+{id:"p11",title:"طرق كتابة الـ specification",
+ idea:"خمس طرق من الأسهل فهماً للأدق: [[natural language, structured natural language, design description languages, graphical notations, mathematical specifications]].",
+ body:TB(["الطريقة","الفكرة","ملاحظة"],[["[[Natural language]]","جمل مرقمة، كل جملة [[requirement]] واحد","سهلة بس ممكن تبقى غامضة"],["[[Structured natural language]]","[[form/template]] ثابت","كل خانة معلومة"],["[[Design description languages]]","شبه لغة برمجة بس مجردة","<strong>[[rarely used]]</strong> دلوقتي، مفيدة للـ [[interfaces]]"],["[[Graphical notations]]","رسومات + ملاحظات: [[UML use case, sequence]]","للـ [[functional]]"],["[[Mathematical specifications]]","[[finite-state machines, sets]]","مش غامضة، بس العميل مش بيفهمها فبيتردد يقبلها كعقد"]])+`<p>كتابة المواصفات نفسها ([[requirements specification]]): الـ [[user requirements]] مفهومة لغير التقنيين، والـ [[system]] أكثر تفصيلاً، وممكن تكون جزء من العقد فلازم تبقى [[as complete as possible]].</p>`,
+ example:"توصف مكان بيتك: كلام، أو استمارة عنوان، أو خريطة، أو إحداثيات [[GPS]]. الإحداثيات أدق حاجة ومحدش بيفهمها بعينه.",
+ mistake:"تقول إن الـ [[mathematical]] أحسن اختيار للعميل لأنها دقيقة. الدقة مش بتفيد لو العميل مش قادر يراجعها.",
+ linkback:"الغموض في p5 هو سبب إن فيه بدايل للـ [[natural language]].",
+ q:{text:"ليه العملاء بيترددوا يقبلوا formal specification كعقد؟",opts:["عشان غامضة","عشان مش بيفهموها ومش قادرين يتأكدوا منها","عشان طويلة","عشان ممنوعة"],correct:1,why:"هي [[unambiguous]]، بس مش قادرين يتأكدوا إنها بتمثل اللي عايزينه."}},
+{id:"p12",title:"Guidelines والعلاقة بالـ design",
+ idea:"شكل ثابت، [[shall]] للإجباري و[[should]] للمرغوب، من غير [[jargon]]، ومع كل طلب سببه.",
+ body:`<h3>خمس إرشادات</h3><ol><li>[[Standard format]] لكل الـ [[requirements]].</li><li>لغة ثابتة: <strong>[[shall]] = [[mandatory]]</strong>، <strong>[[should]] = [[desirable]]</strong>.</li><li>[[Text highlighting]] للأجزاء المهمة.</li><li>تجنب [[computer jargon]].</li><li>[[Rationale]]: ليه الطلب ضروري.</li></ol><h3>مثال [[insulin pump]]</h3><p>[[3.2 The system shall measure the blood sugar and deliver insulin, if required, every 10 minutes.]] والسبب: السكر بيتغير ببطء، فأكتر من كده مالوش لازمة، وأقل من كده ممكن يعلّي السكر.</p><p>[[3.6 The system shall run a self-test routine every minute]]. السبب: يكتشف مشاكل الـ [[hardware]] والـ [[software]] وينبه المستخدم.</p><h3>[[Requirements]] و[[design]]</h3><p>من حيث المبدأ: الأولى [[what]] والتانية [[how]]. <strong>عملياً مش بينفصلوا</strong>: الـ [[architecture]] ممكن تنظم الطلبات، والنظام بيتعامل مع أنظمة تانية بتفرض تصميم، ومعمارية معينة ممكن تبقى [[domain requirement]] بسبب [[regulatory requirement]].</p>`,
+ example:"\"لازم تيجي 9\" غير \"يا ريت تيجي 9\". [[shall]] و[[should]].",
+ mistake:"تستخدم [[should]] لحاجة إجبارية. ممكن المطور يعتبرها اختيارية وله حق.",
+ linkback:"قواعد عشان الـ [[natural language]] في p11 تبقى واضحة.",
+ q:{text:"\"The system should support dark mode\" معناها:",opts:["إجباري","مرغوب مش إجباري","ممنوع","Non-functional دايماً"],correct:1,why:"[[should = desirable]]."}},
+{id:"p13",title:"Structured و tabular specification",
+ idea:"بدل الكلام الحر: استمارة ثابتة الخانات، وجدول شروط وأفعال لما يكون فيه بدايل كتير.",
+ body:`<p>[[Structured specifications]] بتحد من حرية الكاتب. كويسة لـ [[embedded control systems]]، بس أحياناً <strong>[[too rigid]]</strong> لأنظمة الـ [[business]].</p><p>[[Form-based]] فيها: تعريف الوظيفة، المدخلات ومصدرها، المخرجات ووجهتها، المعلومات المطلوبة، الـ [[action]]، [[pre/post conditions]]، الـ [[side effects]].</p>${TB(["Insulin Pump/SRS/3.3.2",""],FORM)}<h3>[[Tabular specification]]</h3><p>بتكمل الـ [[natural language]] لما يكون فيه [[alternative courses of action]].</p>${TB(["[[Condition]]","[[Action]]"],DOSE)}<p>مثال محسوب: [[r0 = 4, r1 = 5, r2 = 8]]. الزيادة الأخيرة 3 أكبر من اللي قبلها 1، فـ [[CompDose = round(3/4) = 1]].</p>`,
+ example:"ورقة تحويل في البنك: خانات ثابتة، مينفعش تكتب قصة.",
+ mistake:"السكر <strong>بيزيد</strong> يبقى لازم جرعة؟ لأ. لو <strong>معدل</strong> الزيادة بيقل الجرعة صفر.",
+ linkback:"الطريقة التانية من جدول p11 متطبقة على [[insulin pump]] بتاع p12.",
+ q:{text:"[[r0 = 3, r1 = 6, r2 = 7]] الـ CompDose تساوي:",opts:["0","round(1/4) ثم minimum dose","1","round(3/4)"],correct:0,why:"الزيادة الأخيرة 1 أقل من اللي قبلها 3، يعني المعدل بيقل، فالجرعة صفر."}},
+{id:"p14",title:"عمليات الـ RE والشكل الحلزوني",
+ idea:"أربع أنشطة: [[elicitation, analysis, validation, management]]. متداخلين ومتكررين، مش ورا بعض.",
+ body:`<p>العمليات بتختلف حسب [[application domain]] والناس والمؤسسة، بس الأربعة مشتركين. وفي الواقع [[RE is an iterative activity in which these processes are interleaved]].</p><h3>[[Spiral view]]</h3><p>السلايد بترسم حلزون متقسم 3 قطاعات: [[specification, validation, elicitation]]. كل لفة أوسع وأكثر تفصيلاً:</p>`+TB(["اللفة","[[Specification]]","[[Validation]]","[[Elicitation]]"],[["الجوانية","[[business requirements]]","[[feasibility study]]","[[user requirements]]"],["الوسطى","[[user requirements]]","[[prototyping]]","[[system requirements]]"],["البرانية","[[system requirements + modeling]]","[[reviews]]","الناتج: [[system requirements document]]"]]),
+ example:"رسام بيعمل اسكتش، يوريه للعميل، يعدّل، يزود تفاصيل، يوريه تاني.",
+ mistake:"تكتبهم كخطوات بتخلص واحدة وتبدأ التانية. الكلمة المطلوبة [[interleaved]].",
+ linkback:"شبه [[incremental]] في Lecture 1 بس مطبق على الطلبات.",
+ q:{text:"في اللفة الجوانية من الـ spiral، الـ validation بتبقى على شكل:",opts:["Prototyping","Reviews","Feasibility study","Unit testing"],correct:2,why:"الأول بتسأل الفكرة ممكنة أصلاً؟ بعدها [[prototype]]، بعدها [[reviews]]."}},
+{id:"p15",title:"Elicitation and analysis: الدورة والصعوبات",
+ idea:"تقعد مع الـ [[stakeholders]] وتلف في أربع خطوات: تكتشف، تصنف، ترتب وتتفاوض، تكتب.",
+ body:FG(CYC,"Figure 4.13")+`<p>[[Stakeholders]]: كل اللي ليه علاقة: [[end-users, managers, engineers, domain experts, trade unions]]. اسمها كمان [[requirements discovery]].</p><h3>ليه صعبة</h3><ul><li>الـ [[stakeholders]] مش عارفين هما عايزين إيه بالظبط.</li><li>بيتكلموا بلغتهم.</li><li>طلباتهم ممكن تتعارض.</li><li>عوامل [[organisational and political]].</li><li>الطلبات بتتغير أثناء التحليل، وناس جديدة بتظهر.</li></ul><h3>[[Stakeholders]] نظام MHC-PMS</h3><p>[[Patients, doctors, nurses, medical receptionists, IT staff, medical ethics manager, health care managers, medical records staff]].</p>`,
+ example:"رحلة عيلة: كل واحد عايز مكان. تسمع، تجمع الاقتراحات، تتفقوا، وتحجز.",
+ mistake:"تفتكر الـ [[stakeholder]] هو المستخدم بس. مسؤول الأخلاقيات الطبية مش بيستخدم النظام بس هو [[stakeholder]].",
+ linkback:"نشاط [[elicitation]] و[[analysis]] من p14.",
+ q:{text:"الحسابات عايزة موافقة على كل طلب والمبيعات عايزة سرعة من غير موافقات. بنحلها في خطوة:",opts:["Discovery","Classification and organization","Prioritization and negotiation","Specification"],correct:2,why:"التعارض بيتحل بالتفاوض وترتيب الأولويات."}},
+{id:"p16",title:"تجمع الطلبات إزاي: أربع طرق",
+ idea:"[[Interviews]] تسأل، [[scenarios]] تحكي قصة، [[use cases]] ترسم التفاعل، [[ethnography]] تتفرج.",
+ body:`<h3>[[Interviewing]]</h3><ul><li>[[Closed]]: قائمة أسئلة محددة مسبقاً. [[Open]]: مناقشة مفتوحة.</li><li>المقابلة الفعالة: [[open-minded]] من غير أفكار مسبقة، وابدأ بـ [[springboard question]] أو اقتراح أو [[prototype]].</li></ul><h3>[[Scenarios]]</h3><p>أمثلة واقعية للاستخدام، فيها خمس حاجات: الوضع في البداية، [[normal flow]]، [[what can go wrong]]، الأنشطة المتزامنة، والحالة في النهاية.</p><h3>[[Use cases]]</h3><p>تقنية [[scenario based]] في [[UML]] بتحدد الـ [[actors]] والتفاعل. المجموعة كلها المفروض توصف <strong>كل</strong> التفاعلات الممكنة، و[[sequence diagrams]] بتزود التفاصيل.</p><h3>[[Ethnography]]</h3><p>[[Social scientist]] بيقعد وقت طويل يتفرج على الناس وهي بتشتغل. الميزة: الناس <strong>مش محتاجة تشرح</strong> شغلها، وبيبان العوامل الاجتماعية. والشغل الحقيقي طلع أغنى وأعقد من النماذج البسيطة.</p>`,
+ example:"عايز تعرف والدتك بتعمل المحشي إزاي؟ اسألها هتقولك \"بالبركة\". اقف جنبها واتفرج: دي [[ethnography]].",
+ mistake:"تنسى في الـ [[scenario]] جزء [[what can go wrong]]. ده أكتر جزء بيضيع في الإجابات.",
+ linkback:"أدوات خطوة [[discovery]] في p15. والـ [[use cases]] موضوع Lecture 4 كله.",
+ q:{text:"الموظفين بيعملوا خطوات تلقائي ومش بيعرفوا يوصفوها. أنسب طريقة:",opts:["Closed interview","Ethnography","Mathematical specification","Requirements review"],correct:1,why:"[[People do not have to explain or articulate their work]]."}},
+{id:"p17",title:"Requirements validation",
+ idea:"تتأكد إن الـ [[requirements]] بتوصف النظام اللي العميل عايزه فعلاً، لأن غلطة هنا بعد التسليم ممكن تكلف <strong>100 مرة</strong> قد غلطة كود.",
+ body:TB(["[[Check]]","السؤال"],[["[[Validity]]","الوظايف دي هي الأفضل لاحتياج العميل؟"],["[[Consistency]]","فيه تعارض؟"],["[[Completeness]]","كل المطلوب موجود؟"],["[[Realism]]","ينفع بالميزانية والتكنولوجيا المتاحة؟"],["[[Verifiability]]","نقدر نتأكد منه؟"]])+`<h3>تلات تقنيات</h3><ul><li>[[Requirements reviews]]: تحليل يدوي منظم.</li><li>[[Prototyping]]: [[executable model]] يتجرب.</li><li>[[Test-case generation]]: لو مش عارف تكتب [[test]] للطلب، غالباً فيه مشكلة.</li></ul><h3>أنهي [[check]]؟</h3><div class="drill" data-drill="vc"></div>`,
+ example:"تراجع طلب الأكل قبل ما تدوس تأكيد. دقيقة دلوقتي أحسن من أوردر غلط بعد ساعة.",
+ mistake:"[[Validity]] غير [[verifiability]]. الأولى: ده اللي العميل محتاجه؟ التانية: نقدر نقيسه؟",
+ linkback:"[[Verifiability]] هي نفس فكرة [[testable]] في p7.",
+ q:{text:"طلب بيقول التقارير يومية وطلب تاني بيقول أسبوعية بس. أنهي check بيمسكها؟",opts:["Realism","Completeness","Consistency","Verifiability"],correct:2,why:"تعارض بين طلبين."}},
+{id:"p18",title:"الـ requirements بتتطور",
+ idea:"فهمك للمشكلة بيتغير مع الوقت، فالطلبات بتتغير معاه. وده طبيعي ولازم يتدار.",
+ body:`<p>رسمة السلايد على محور الزمن: [[initial understanding of problem → initial requirements]]، ومع الوقت [[changed understanding of problem → changed requirements]].</p><p>إدارة التغيير ده هي نشاط [[requirements management]] اللي في p14.</p>`,
+ example:"أول ما بدأت تذاكر المادة كنت فاكر الصعب هو الحفظ. بعد أسبوعين فهمت إن الصعب الرسم، فغيرت خطتك.",
+ mistake:"تعتبر تغير الطلبات غلطة من الفريق. الفهم اتحسن فالطلبات اتغيرت.",
+ linkback:"نفس سبب إن [[waterfall]] مش مناسب لمعظم أنظمة الـ [[business]] في Lecture 1 p8.",
+ q:{text:"في الرسمة، إيه اللي بيغير الـ requirements؟",opts:["تغير لغة البرمجة","تغير فهم المشكلة","انتهاء الميزانية","زيادة الفريق"],correct:1,why:"[[changed understanding]] بيؤدي لـ [[changed requirements]]."}}
+];
+
+const EN=[
+{id:"p1",title:"What requirements engineering is, and why",
+ idea:"The process of establishing the <strong>services</strong> the customer requires and the <strong>constraints</strong> under which the system operates and is developed.",
+ body:`<p>Definition: <em>the process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed</em>.</p><p>The requirements themselves are the descriptions of those services and constraints generated by the process.</p><p>Why it matters, from the slide: "Without requirements or design, programming is the art of adding bugs to an empty text file." (Louis Srygley).</p>`,
+ example:"A tailor who cuts the cloth before measuring you. The tailor may be excellent and the suit will still be wrong.",
+ mistake:"Forgetting half of the definition: services <strong>and</strong> constraints.",
+ linkback:"This is the specification activity of Lecture 1 p4 in detail.",
+ q:{text:"\"The system must run on the bank's old machines\" is a:",opts:["Service","Constraint","Design","Test case"],correct:1,why:"It limits how the system operates; it is not a service it offers."}},
+{id:"p2",title:"One requirement, two functions",
+ idea:"A requirement may be a general statement or a precise mathematical specification, depending on its use.",
+ body:`<p>It ranges from a high-level abstract statement to a detailed mathematical functional specification. This is inevitable because requirements serve a dual function:</p>`+TB(["Used as","So it must be"],[["Basis for a bid for a contract","Open to interpretation, so each company can propose its solution"],["Basis for the contract itself","Defined in detail, so it can be enforced"]]),
+ example:"\"I want about 3 rooms in Nasr City\" while searching. The contract states the area, floor and flat number.",
+ mistake:"Saying the general one is wrong and the detailed one right. Both are called requirements.",
+ linkback:"The services and constraints of p1 at different levels of detail.",
+ q:{text:"A ministry opens a tender and wants different ideas from companies. The requirements should be:",opts:["Precise equations","Open to interpretation","Written like code","Not written at all"],correct:1,why:"The basis for a bid must be open to interpretation."}},
+{id:"p3",title:"User requirements and system requirements",
+ idea:"User: natural language and diagrams, written for customers. System: a structured detailed document defining what to implement, possibly part of a contract.",
+ body:`<h3>A user requirement from the MHC-PMS (mental health clinics' patient system)</h3>${TB(["#","Definition"],USR)}<h3>The same request as system requirements</h3>${TB(["#","Specification"],SYS)}<h3>Who reads what</h3>`+TB(["Type","Readers"],[["User requirements","Client managers, system end-users, client engineers, contractor managers, system architects"],["System requirements","System end-users, client engineers, system architects, software developers"]]),
+ example:"\"I want a monthly statement\" is a user requirement. \"A PDF sent on the 1st at 8:00 to every customer with a balance above zero\" is a system requirement.",
+ mistake:"Thinking one is functional and the other non-functional. They differ in <strong>level of detail and reader</strong>.",
+ linkback:"The general-versus-detailed idea of p2 with official names.",
+ q:{text:"According to the figure, who reads system requirements but not user requirements?",opts:["Client managers","Software developers","Contractor managers","System architects"],correct:1,why:"Developers appear only in the system list. Managers appear only in the user list, and architects in both."}},
+{id:"p4",title:"Functional, non-functional, domain",
+ idea:"Functional: <strong>what</strong> the system does. Non-functional: constraints on <strong>how</strong> it does it. Domain: constraints coming from the field itself.",
+ body:TB(["Type","Definition"],[["Functional","Services, reactions to particular inputs, behaviour in particular situations. May also state what the system should <strong>not</strong> do"],["Non-functional","Constraints on the services or functions: timing, development process, standards. Often apply to the <strong>whole system</strong>, not one feature"],["Domain","Constraints from the domain of operation"]])+`<h3>Classify</h3><div class="drill" data-drill="fn"></div>`,
+ example:"Food delivery: \"I can cancel an order\" is functional, \"the page opens in two seconds\" is non-functional, \"invoices must carry a tax number\" is domain.",
+ mistake:"\"The system shall not let anyone but a doctor edit a prescription\" contains a negation but is functional: it is a specific behaviour.",
+ linkback:"The services in p1 are functional; the constraints are non-functional.",
+ q:{text:"\"The system supports 5000 simultaneous users\" is:",opts:["Functional","Non-functional","Domain","User interface"],correct:1,why:"A performance constraint on the whole system, not a new service."}},
+{id:"p5",title:"Imprecision: the search example",
+ idea:"If a requirement is imprecise, the user and the developer understand two different things and both believe they agree.",
+ body:`<h3>Functional requirements for the MHC-PMS</h3><ul><li>A user shall be able to search the appointments lists for all clinics.</li><li>The system shall generate each day, for each clinic, a list of patients who are expected to attend appointments that day.</li><li>Each staff member shall be uniquely identified by an 8-digit employee number.</li></ul><h3>How the word search was understood</h3>`+TB(["Who","Understood"],[["User","Search for a patient name across <strong>all</strong> clinics at once"],["Developer","Choose a clinic <strong>first</strong>, then search in it"]]),
+ example:"\"Meet me at the metro\": you stand at one exit and they at the other, both keeping the agreement.",
+ mistake:"Expecting ambiguity to show while writing. It usually shows at delivery, when it is expensive.",
+ linkback:"These are p4's functional requirements, needing the precision of p3's system requirements.",
+ q:{text:"The best fix for the first requirement:",opts:["Remove the word search","Write: search by name across all clinics' appointments at once","Leave it to the developer","Make it non-functional"],correct:1,why:"Now it has only one meaning."}},
+{id:"p6",title:"Classifying non-functional requirements",
+ idea:"Three families: product (its behaviour), organizational (company policy), external (outside: law, other systems).",
+ body:FG(TREE,"The tree of Figure 4.3 from the slide")+TB(["Family","MHC-PMS example"],[["Product","Available to all clinics in working hours (Mon-Fri, 08.30-17.30); downtime no more than five seconds in any one day"],["Organizational","Users authenticate with their health authority identity card"],["External","Patient privacy provisions as set out in HStan-03-2006-priv"]])+`<p>Two notes from the slide: they may mandate an IDE, language or method (process requirements), and they may be <strong>more critical</strong> than functional ones: if not met, the system may be useless.</p><h3>Classify</h3><div class="drill" data-drill="nf"></div>`,
+ example:"A café: coffee within 3 minutes (product), invoices on the company system (organizational), a health certificate (external).",
+ mistake:"Security sits under product, while safety/security sits under legislative in external. Ask: does it come from the product or the law?",
+ linkback:"The second row of p4's table in detail.",
+ q:{text:"\"It must be written in Java because that is the company standard\" is:",opts:["Product","Organizational","External","Functional"],correct:1,why:"It comes from the organization's policy (development requirements)."}},
+{id:"p7",title:"Make it measurable",
+ idea:"A non-functional statement with no number is a goal, not a requirement you can test.",
+ body:TB(["Property","Measures"],MET)+`<h3>The same wish twice</h3>`+TB(["Goal","Testable requirement"],[["The system should be easy for medical staff and organized to minimize user errors","Medical staff shall be able to use all functions after <strong>four hours</strong> of training; after that, experienced users' average errors shall not exceed <strong>two per hour</strong>"]]),
+ example:"\"I will lose weight\" is a goal. \"4 kilos in two months\" can be checked.",
+ mistake:"Words such as fast, easy, reliable on their own. In the exam turn them into a number and a unit.",
+ linkback:"The cure for p5's ambiguity, for non-functional requirements.",
+ q:{text:"Which is testable?",opts:["The system shall be very fast","The system answers 95% of requests in under 2 seconds","An attractive interface","Excellent performance at peak times"],correct:1,why:"It has a percentage, a number and a time unit. The rest are goals."}},
+{id:"p8",title:"Domain requirements and their problems",
+ idea:"Requirements imposed by the field itself; the trouble is that experts <strong>forget to say them</strong> and engineers <strong>do not understand them</strong>.",
+ body:`<ul><li>Example: a train control system must consider braking characteristics in different weather.</li><li>They may be new functional requirements, constraints on existing requirements, or specific computations.</li><li>If not satisfied, the system may be unworkable.</li></ul>`+TB(["Problem","Meaning"],[["Understandability","Written in the language of the domain, which software engineers do not understand"],["Implicitness","Specialists find it so obvious that they do not make it explicit"]]),
+ example:"An accountant says \"calculate the salary\" and forgets to mention insurance and tax brackets. To them it is common knowledge.",
+ mistake:"Mixing the two: <strong>said</strong> but not understood is understandability; <strong>never said</strong> is implicitness.",
+ linkback:"The third type of p4; domain was defined in Lecture 1 p3.",
+ q:{text:"After delivery the doctor says \"of course these two drugs cannot be combined, everyone knows that!\" It was never written. The problem:",opts:["Understandability","Implicitness","Conflict","Verifiability"],correct:1,why:"The expert assumed it and never said it."}},
+{id:"p9",title:"The requirements document (SRD) and its users",
+ idea:"The official statement of what is required of developers. It says <strong>WHAT</strong>, not <strong>HOW</strong>, so it is not a design document.",
+ body:`<p>It includes a definition of user requirements and a specification of system requirements.</p>`+TB(["Reader","Uses it to"],[["System customers","Specify requirements, check they meet their needs, request changes"],["Managers","Plan a bid and plan the development process"],["System engineers","Understand what system is to be developed"],["System test engineers","Develop validation tests"],["System maintenance engineers","Understand the system and the relationships between its parts"]]),
+ example:"House drawings: owner, contractor and electrician each look for something different on the same paper.",
+ mistake:"Writing \"we will use MySQL with a users table\" in it. That is design.",
+ linkback:"It gathers all the types of p3 and p4 in one place.",
+ q:{text:"Who uses the document to develop validation tests?",opts:["Managers","System customers","System test engineers","Maintenance engineers"],correct:2,why:"As in the figure. Maintenance engineers use it to understand relationships between parts."}},
+{id:"p10",title:"Chapters of the document",
+ idea:"Ten chapters: Preface, Introduction, Glossary, User requirements definition, System architecture, System requirements specification, System models, System evolution, Appendices, Index.",
+ body:TB(["Chapter","Contents"],[["Preface","Expected readership; version history with the rationale of each version"],["Introduction","Need for the system, its functions briefly, relation to other systems and business objectives"],["Glossary","Technical terms, with no assumption about the reader's expertise"],["User requirements definition","Services for the user and non-functional requirements in customer language, plus standards"],["System architecture","High-level overview: functions across modules; reused components highlighted"],["System requirements specification","Functional and non-functional requirements in detail; interfaces"],["System models","Graphical models: object, data-flow, semantic data models"],["System evolution","Fundamental assumptions and anticipated changes"],["Appendices","Specific details: hardware and database descriptions"],["Index","Alphabetic index, plus indexes of diagrams and functions"]]),
+ example:"A washing machine manual: introduction, terms, how to use it, diagrams, and electrical specifications at the end.",
+ mistake:"Version history belongs in the Preface, not the Introduction. Anticipated changes go in System evolution, not Appendices.",
+ linkback:"It organizes what p9 said the document contains.",
+ q:{text:"\"We expect the hardware to change within 3 years\" belongs in:",opts:["Preface","System models","System evolution","Appendices"],correct:2,why:"Anticipated changes due to hardware evolution and changing user needs."}},
+{id:"p11",title:"Ways of writing the specification",
+ idea:"Five ways: natural language, structured natural language, design description languages, graphical notations, mathematical specifications.",
+ body:TB(["Way","Idea","Note"],[["Natural language","Numbered sentences, one requirement each","Easy but may be ambiguous"],["Structured natural language","A standard form or template","Each field gives one aspect"],["Design description languages","Like a programming language but more abstract","<strong>Rarely used</strong> now; useful for interfaces"],["Graphical notations","Models with text annotations: UML use case, sequence","For functional requirements"],["Mathematical specifications","Finite-state machines, sets","Unambiguous, but customers do not understand them and hesitate to accept them as a contract"]])+`<p>Requirements specification is the process of writing user and system requirements down: user requirements must be understandable to non-technical people, system requirements are more detailed, and since they may be part of a contract they must be as complete as possible.</p>`,
+ example:"Describing where you live: in words, on an address form, with a map, or as GPS coordinates. Coordinates are the most exact and nobody can read them by eye.",
+ mistake:"Saying mathematical is best for customers because it is precise. Precision does not help if they cannot check it.",
+ linkback:"The ambiguity of p5 is why alternatives to natural language exist.",
+ q:{text:"Why are customers reluctant to accept a formal specification as a contract?",opts:["It is ambiguous","They do not understand it and cannot check it","It is long","It is forbidden"],correct:1,why:"It is unambiguous, but they cannot check that it represents what they want."}},
+{id:"p12",title:"Guidelines, and the link with design",
+ idea:"A standard format, shall for mandatory and should for desirable, no jargon, and a reason with every requirement.",
+ body:`<h3>Five guidelines</h3><ol><li>A standard format for all requirements.</li><li>Consistent language: <strong>shall = mandatory</strong>, <strong>should = desirable</strong>.</li><li>Text highlighting for key parts.</li><li>Avoid computer jargon.</li><li>Rationale: why the requirement is necessary.</li></ol><h3>The insulin pump example</h3><p>3.2 The system shall measure the blood sugar and deliver insulin, if required, every 10 minutes. Reason: changes are slow, so more often is unnecessary, and less often could let sugar rise too high.</p><p>3.6 The system shall run a self-test routine every minute. Reason: it can discover hardware and software problems and alert the user.</p><h3>Requirements and design</h3><p>In principle the first says what and the second how. <strong>In practice they are inseparable</strong>: an architecture may structure the requirements, other systems impose design, and a specific architecture may be a domain requirement because of a regulation.</p>`,
+ example:"\"You must come at 9\" differs from \"it would be nice if you came at 9\". Shall and should.",
+ mistake:"Using should for something mandatory. The developer may rightly treat it as optional.",
+ linkback:"Rules that keep the natural language of p11 clear.",
+ q:{text:"\"The system should support dark mode\" means it is:",opts:["Mandatory","Desirable, not mandatory","Forbidden","Always non-functional"],correct:1,why:"Should means desirable."}},
+{id:"p13",title:"Structured and tabular specification",
+ idea:"Instead of free text: a form with fixed fields, and a table of conditions and actions when there are many alternatives.",
+ body:`<p>Structured specifications limit the writer's freedom. Good for embedded control systems, but sometimes <strong>too rigid</strong> for business systems.</p><p>A form-based specification has: function definition, inputs and their source, outputs and their destination, information needed, action, pre and post conditions, side effects.</p>${TB(["Insulin Pump/SRS/3.3.2",""],FORM)}<h3>Tabular specification</h3><p>Supplements natural language when there are alternative courses of action.</p>${TB(["Condition","Action"],DOSE)}<p>Worked example: r0 = 4, r1 = 5, r2 = 8. The last rise 3 is larger than the previous rise 1, so CompDose = round(3/4) = 1.</p>`,
+ example:"A bank transfer slip: fixed boxes, no room for a story.",
+ mistake:"Sugar <strong>rising</strong> means a dose? Not always. If the <strong>rate</strong> of rise is decreasing, the dose is zero.",
+ linkback:"The second way of p11 applied to the insulin pump of p12.",
+ q:{text:"r0 = 3, r1 = 6, r2 = 7. CompDose is:",opts:["0","round(1/4), then the minimum dose","1","round(3/4)"],correct:0,why:"The last rise 1 is less than the previous 3, so the rate is decreasing and the dose is zero."}},
+{id:"p14",title:"RE processes and the spiral view",
+ idea:"Four activities: elicitation, analysis, validation, management. They are interleaved and repeated, not sequential.",
+ body:`<p>Processes vary with the application domain, the people and the organization, but these four are common. In practice RE is an iterative activity in which these processes are interleaved.</p><h3>Spiral view</h3><p>The slide draws a spiral in three sectors: specification, validation, elicitation. Each turn is wider and more detailed:</p>`+TB(["Turn","Specification","Validation","Elicitation"],[["Inner","Business requirements","Feasibility study","User requirements"],["Middle","User requirements","Prototyping","System requirements"],["Outer","System requirements + modeling","Reviews","Output: system requirements document"]]),
+ example:"An artist sketches, shows the client, corrects, adds detail and shows it again.",
+ mistake:"Writing them as steps that finish one after another. The word to use is interleaved.",
+ linkback:"Like incremental development in Lecture 1, applied to requirements.",
+ q:{text:"In the innermost turn of the spiral, validation takes the form of:",opts:["Prototyping","Reviews","Feasibility study","Unit testing"],correct:2,why:"First you ask if the idea is possible at all; then prototype; then review."}},
+{id:"p15",title:"Elicitation and analysis: the cycle and its difficulties",
+ idea:"Sit with stakeholders and loop through four steps: discover, classify, prioritize and negotiate, write.",
+ body:FG(CYC,"Figure 4.13")+`<p>Stakeholders are everyone involved: end-users, managers, engineers, domain experts, trade unions. It is also called requirements discovery.</p><h3>Why it is hard</h3><ul><li>Stakeholders do not know what they really want.</li><li>They express requirements in their own terms.</li><li>Different stakeholders may conflict.</li><li>Organisational and political factors have influence.</li><li>Requirements change during analysis, and new stakeholders emerge.</li></ul><h3>MHC-PMS stakeholders</h3><p>Patients, doctors, nurses, medical receptionists, IT staff, a medical ethics manager, health care managers, medical records staff.</p>`,
+ example:"A family trip: everyone wants a different place. You listen, group the ideas, agree, and book.",
+ mistake:"Thinking a stakeholder is only a user. The medical ethics manager may never use the system and is still a stakeholder.",
+ linkback:"The elicitation and analysis activities of p14.",
+ q:{text:"Accounting wants approval of every order; sales wants speed without approvals. Which step resolves it?",opts:["Discovery","Classification and organization","Prioritization and negotiation","Specification"],correct:2,why:"Conflicts are resolved by negotiating and prioritizing."}},
+{id:"p16",title:"Four ways to gather requirements",
+ idea:"Interviews ask, scenarios tell a story, use cases draw the interaction, ethnography watches.",
+ body:`<h3>Interviewing</h3><ul><li>Closed: a pre-determined list of questions. Open: issues explored freely.</li><li>Effective: be open-minded with no pre-conceived ideas, and prompt with a springboard question, a proposal or a prototype.</li></ul><h3>Scenarios</h3><p>Real-life examples of use, with five parts: starting situation, normal flow, what can go wrong, concurrent activities, final state.</p><h3>Use cases</h3><p>A scenario-based UML technique identifying the actors and the interaction. The full set should describe <strong>all</strong> possible interactions; sequence diagrams add detail.</p><h3>Ethnography</h3><p>A social scientist spends considerable time observing how people actually work. People <strong>do not have to explain</strong> their work, and social factors become visible. Real work turned out richer and more complex than simple models suggest.</p>`,
+ example:"To learn how your mother cooks, ask and she will say \"by feel\". Stand beside her and watch: that is ethnography.",
+ mistake:"Leaving out what can go wrong from a scenario. It is the part most often missing in answers.",
+ linkback:"The tools of the discovery step in p15. Use cases are the whole of Lecture 4.",
+ q:{text:"Staff perform steps automatically and cannot describe them. Best technique:",opts:["Closed interview","Ethnography","Mathematical specification","Requirements review"],correct:1,why:"People do not have to explain or articulate their work."}},
+{id:"p17",title:"Requirements validation",
+ idea:"Check that the requirements define the system the customer really wants, because fixing such an error after delivery may cost up to <strong>100 times</strong> an implementation error.",
+ body:TB(["Check","Question"],[["Validity","Do these functions best support the customer's needs?"],["Consistency","Are there conflicts?"],["Completeness","Is everything required included?"],["Realism","Is it possible with the budget and technology?"],["Verifiability","Can it be checked?"]])+`<h3>Three techniques</h3><ul><li>Requirements reviews: systematic manual analysis.</li><li>Prototyping: an executable model to check requirements.</li><li>Test-case generation: if you cannot write a test for it, there is probably a problem.</li></ul><h3>Which check?</h3><div class="drill" data-drill="vc"></div>`,
+ example:"Reviewing your food order before confirming. A minute now beats a wrong order in an hour.",
+ mistake:"Validity is not verifiability. The first asks whether the customer needs it; the second whether you can measure it.",
+ linkback:"Verifiability is the testable idea of p7.",
+ q:{text:"One requirement says reports are daily, another says weekly only. Which check catches it?",opts:["Realism","Completeness","Consistency","Verifiability"],correct:2,why:"Two requirements conflict."}},
+{id:"p18",title:"Requirements evolve",
+ idea:"Your understanding of the problem changes over time, so requirements change with it. This is normal and must be managed.",
+ body:`<p>The slide's picture on a time axis: initial understanding of problem → initial requirements; later, changed understanding of problem → changed requirements.</p><p>Handling this is the requirements management activity of p14.</p>`,
+ example:"When you began the course you thought memorising was the hard part. Two weeks later you saw it was the diagrams, so you changed your plan.",
+ mistake:"Treating changing requirements as the team's error. Understanding improved, so requirements changed.",
+ linkback:"The same reason waterfall does not suit most business systems (Lecture 1 p8).",
+ q:{text:"In the figure, what makes the requirements change?",opts:["A new programming language","A changed understanding of the problem","Running out of budget","A bigger team"],correct:1,why:"Changed understanding leads to changed requirements."}}
+];
+
+const LECTURE=EX({
+key:"software-engineering/03",
+title:"Software Engineering - Lecture 3",
+course:{ar:"Software Engineering",en:"Software Engineering"},
+number:3,
+meta:{
+ ar:{title:"مذاكرة Software Engineering · Lecture 3",sub:"Requirements Engineering · CSC3201 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى كله مأخوذ من سلايدات [[Software Engineering 1, Lecture 3]].'},
+ en:{title:"Software Engineering · Lecture 3",sub:"Requirements Engineering · CSC3201 · study guide",foot:"All content comes from the Software Engineering 1, Lecture 3 slides."}
+},
+parts:{ar:AR,en:EN},
+drills:{
+ fn:{choices:[{v:"F",label:"Functional"},{v:"N",label:"Non-functional"},{v:"D",label:"Domain"}],
+  ar:[{t:"الطالب يقدر يضيف ويحذف مادة",a:"F",why:"خدمة."},{t:"النظام متاح 99.9% من الوقت",a:"N",why:"قيد [[availability]]."},{t:"حساب مسافة فرملة القطر على سكة مبلولة",a:"D",why:"مثال السلايد: حساب بيفرضه المجال."},{t:"النظام يرفض السحب لو الرصيد مش كفاية",a:"F",why:"رد فعل على موقف معين."},{t:"كلمات السر لازم تتشفر",a:"N",why:"قيد [[security]] على النظام."}],
+  en:[{t:"A student can add and drop a course",a:"F",why:"A service."},{t:"The system is available 99.9% of the time",a:"N",why:"An availability constraint."},{t:"Computing train braking distance on wet rails",a:"D",why:"The slide's example: a computation the domain imposes."},{t:"The system refuses a withdrawal when the balance is too low",a:"F",why:"Behaviour in a particular situation."},{t:"Passwords must be encrypted",a:"N",why:"A security constraint on the system."}]},
+ nf:{choices:[{v:"P",label:"Product"},{v:"O",label:"Organizational"},{v:"E",label:"External"}],
+  ar:[{t:"الرد في أقل من ثانية",a:"P",why:"[[Efficiency / performance]]."},{t:"المشروع يتعمل بـ Scrum لأن ده نظام الشركة",a:"O",why:"[[Development requirement]]."},{t:"الالتزام بقانون حماية البيانات",a:"E",why:"[[Legislative]]."},{t:"يتبادل بيانات مع نظام وزارة الصحة",a:"E",why:"[[Interoperability]] مذكورة تحت [[external]]."},{t:"ميستخدمش أكتر من 512MB",a:"P",why:"[[Space]]."},{t:"الدخول بكارت الموظف بتاع الهيئة",a:"O",why:"مثال السلايد."}],
+  en:[{t:"Response in under one second",a:"P",why:"Efficiency / performance."},{t:"The project uses Scrum because the company requires it",a:"O",why:"A development requirement."},{t:"Compliance with the data protection law",a:"E",why:"Legislative."},{t:"Exchanges data with the ministry's system",a:"E",why:"Interoperability is listed under external."},{t:"Uses no more than 512 MB",a:"P",why:"Space."},{t:"Login with the authority's staff card",a:"O",why:"The slide's example."}]},
+ vc:{choices:[{v:"V",label:"Validity"},{v:"C",label:"Consistency"},{v:"M",label:"Completeness"},{v:"R",label:"Realism"},{v:"Y",label:"Verifiability"}],
+  ar:[{t:"\"النظام يبقى ممتع\"، محدش عارف يختبرها",a:"Y",why:"مش قابلة للقياس."},{t:"نسينا طلب إلغاء الحجز",a:"M",why:"حاجة ناقصة."},{t:"عايزين ذكاء اصطناعي كامل بميزانية 5000 جنيه",a:"R",why:"الميزانية مش كفاية."},{t:"الوظيفة موجودة بس مش اللي العميل محتاجه",a:"V",why:"مش بتخدم احتياجه."},{t:"طلب بيسمح للضيف بالشراء وطلب بيمنعه",a:"C",why:"تعارض."}],
+  en:[{t:"\"The system shall be fun\", which nobody can test",a:"Y",why:"Not measurable."},{t:"We forgot the cancel-booking requirement",a:"M",why:"Something is missing."},{t:"Full AI on a budget of 5000 pounds",a:"R",why:"The budget cannot support it."},{t:"The function exists but is not what the customer needs",a:"V",why:"It does not support their need."},{t:"One requirement lets guests buy, another forbids it",a:"C",why:"A conflict."}]}},
+final:{ar:[
+ {text:"RE بتحدد:",opts:["الكود والـ tests","الخدمات والقيود","الـ classes","الميزانية بس"],correct:1,part:"p1",why:"[[services and constraints]]."},
+ {text:"Requirement هيبقى أساس العقد نفسه، يبقى:",opts:["Open to interpretation","Defined in detail","شفوي","اختياري"],correct:1,part:"p2",why:"عشان يتحاسبوا عليه."},
+ {text:"الـ user requirements مكتوبة لـ:",opts:["المطورين بس","العملاء","الـ compiler","المختبرين"],correct:1,part:"p3",why:"[[Written for customers]]."},
+ {text:"أنهي نوع غالباً بينطبق على النظام كله؟",opts:["Functional","Non-functional","User story","Test case"],correct:1,part:"p4",why:"[[apply to the system as a whole]]."},
+ {text:"[[Mean time to failure]] بيقيس:",opts:["Speed","Size","Reliability","Portability"],correct:2,part:"p7",why:"من جدول الـ [[metrics]]."},
+ {text:"Training time بيقيس:",opts:["Ease of use","Robustness","Speed","Reliability"],correct:0,part:"p7",why:"مع [[number of help frames]]."},
+ {text:"Legislative requirements تبع:",opts:["Product","Organizational","External","Functional"],correct:2,part:"p6",why:"جاية من بره النظام والمؤسسة."},
+ {text:"الـ SRD مش:",opts:["وثيقة رسمية","فيها user requirements","Design document","فيها system requirements"],correct:2,part:"p9",why:"[[It is NOT a design document]]."},
+ {text:"Version history بتتكتب في:",opts:["Introduction","Preface","Index","System evolution"],correct:1,part:"p10",why:"نص الجدول."},
+ {text:"أنهي طريقة كتابة قليلة الاستخدام دلوقتي؟",opts:["Natural language","Graphical notations","Design description languages","Structured natural language"],correct:2,part:"p11",why:"[[now rarely used]]، مفيدة للـ [[interfaces]]."},
+ {text:"[[r0 = 2, r1 = 4, r2 = 8]] الجرعة تساوي:",opts:["0","1","2","4"],correct:1,part:"p13",why:"الزيادة 4 أكبر من 2، فـ [[round(4/4) = 1]]."},
+ {text:"بعد Classification and organization بييجي:",opts:["Discovery","Prioritization and negotiation","Specification","Validation"],correct:1,part:"p15",why:"ترتيب الدورة: 1 [[discovery]]، 2 [[classification]]، 3 [[prioritization]]، 4 [[specification]]."},
+ {text:"Interview بقائمة أسئلة جاهزة اسمه:",opts:["Open","Closed","Ethnography","Scenario"],correct:1,part:"p16",why:"[[pre-determined list of questions]]."},
+ {text:"استخدام executable model لمراجعة الطلبات:",opts:["Requirements review","Prototyping","Test-case generation","Ethnography"],correct:1,part:"p17",why:"تعريف الـ [[prototyping]]."}],
+ en:[
+ {text:"RE establishes:",opts:["Code and tests","Services and constraints","Classes","Only the budget"],correct:1,part:"p1",why:"Services and constraints."},
+ {text:"A requirement that will be the contract itself must be:",opts:["Open to interpretation","Defined in detail","Verbal","Optional"],correct:1,part:"p2",why:"So that it can be enforced."},
+ {text:"User requirements are written for:",opts:["Developers only","Customers","The compiler","Testers"],correct:1,part:"p3",why:"The slide: written for customers."},
+ {text:"Which type often applies to the whole system?",opts:["Functional","Non-functional","User story","Test case"],correct:1,part:"p4",why:"They apply to the system as a whole."},
+ {text:"Mean time to failure measures:",opts:["Speed","Size","Reliability","Portability"],correct:2,part:"p7",why:"From the metrics table."},
+ {text:"Training time measures:",opts:["Ease of use","Robustness","Speed","Reliability"],correct:0,part:"p7",why:"Together with number of help frames."},
+ {text:"Legislative requirements are:",opts:["Product","Organizational","External","Functional"],correct:2,part:"p6",why:"They come from outside the system and organization."},
+ {text:"The SRD is not:",opts:["An official document","A place for user requirements","A design document","A place for system requirements"],correct:2,part:"p9",why:"The slide states it is NOT a design document."},
+ {text:"Version history is written in the:",opts:["Introduction","Preface","Index","System evolution"],correct:1,part:"p10",why:"As in the table."},
+ {text:"Which way of writing is now rarely used?",opts:["Natural language","Graphical notations","Design description languages","Structured natural language"],correct:2,part:"p11",why:"Rarely used now, though useful for interfaces."},
+ {text:"r0=2, r1=4, r2=8. The dose is:",opts:["0","1","2","4"],correct:1,part:"p13",why:"The rise 4 is larger than 2, so round(4/4) = 1."},
+ {text:"After Classification and organization comes:",opts:["Discovery","Prioritization and negotiation","Specification","Validation"],correct:1,part:"p15",why:"The cycle: discovery, classification, prioritization, specification."},
+ {text:"An interview with a prepared list of questions is:",opts:["Open","Closed","Ethnography","Scenario"],correct:1,part:"p16",why:"A pre-determined list of questions."},
+ {text:"Using an executable model to check requirements is:",opts:["Requirements review","Prototyping","Test-case generation","Ethnography"],correct:1,part:"p17",why:"The definition of prototyping."}]},
+keyPoints:{ar:[
+ "[[RE = services + constraints]].",
+ "[[User requirements]] للعميل بلغة طبيعية، [[system requirements]] مفصلة وممكن تبقى عقد.",
+ "[[Functional]] = إيه، [[non-functional]] = قيود، [[domain]] = من المجال (مشاكلها [[understandability]] و[[implicitness]]).",
+ "[[Non-functional]]: [[product, organizational, external]]، ولازم تتقاس برقم.",
+ "الوثيقة [[WHAT]] مش [[HOW]]. [[shall]] إجباري، [[should]] مرغوب.",
+ "دورة الـ [[elicitation]]: [[discovery → classification → prioritization → specification]].",
+ "تجميع: [[interviews, scenarios, use cases, ethnography]].",
+ "[[Validation checks]]: [[validity, consistency, completeness, realism, verifiability]]. تقنيات: [[reviews, prototyping, test-case generation]]."],
+ en:[
+ "RE = services + constraints.",
+ "User requirements: natural language for customers. System requirements: detailed, possibly a contract.",
+ "Functional = what, non-functional = constraints, domain = from the field (problems: understandability and implicitness).",
+ "Non-functional: product, organizational, external, and must be measured with a number.",
+ "The document says WHAT, not HOW. Shall is mandatory, should is desirable.",
+ "Elicitation cycle: discovery → classification → prioritization → specification.",
+ "Gathering: interviews, scenarios, use cases, ethnography.",
+ "Validation checks: validity, consistency, completeness, realism, verifiability. Techniques: reviews, prototyping, test-case generation."]},
+glossary:[
+ ["Functional requirement","خدمة أو سلوك محدد","A service or specific behaviour"],
+ ["Non-functional requirement","قيد على النظام أو تطويره","A constraint on the system or its development"],
+ ["Domain requirement","قيد جاي من المجال","A constraint from the domain of operation"],
+ ["User requirements","طلبات بلغة العميل","Requirements in customer language"],
+ ["System requirements","مواصفة مفصلة لما يتنفذ","Detailed definition of what to implement"],
+ ["SRD","وثيقة الطلبات الرسمية","Software requirements document"],
+ ["Stakeholder","أي حد ليه علاقة بالنظام","Anyone affected by or involved with the system"],
+ ["Elicitation","استخراج الطلبات من الناس","Finding out the requirements from people"],
+ ["Ethnography","مراقبة الناس وهي بتشتغل","Observing how people actually work"],
+ ["Scenario","مثال واقعي للاستخدام","A real-life example of use"],
+ ["Prototype","نموذج شغال للتجربة","Executable model used to check requirements"],
+ ["Verifiability","ينفع نتأكد من الطلب","Whether the requirement can be checked"],
+ ["Rationale","سبب وجود الطلب","Why the requirement is necessary"]],
+tables:[{title:{ar:"مقاييس الـ non-functional",en:"Non-functional metrics"},head:{ar:["Property","Measure"],en:["Property","Measure"]},en:[0,1],rows:MET}]
+});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
