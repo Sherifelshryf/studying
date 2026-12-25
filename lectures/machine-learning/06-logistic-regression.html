@@ -190,7 +190,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <script>
 /* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
 /* Machine Learning · Lecture 6 · Logistic Regression (Fall 2025)
-   Source: "Lec 6 - Logistic Rergression.pdf" (26 slides) + Sheet 2 (Q6). */
+   Source: "Lec 6 - Logistic Rergression.pdf" (26 slides; p15 from the updated 34-slide version) + Sheet 2 (Q3). */
 
 const SVG_SIG=`<svg viewBox="0 0 340 170" width="100%" style="max-width:380px" direction="ltr" role="img" aria-label="Sigmoid curve">
 <g font-family="system-ui" font-size="12" fill="currentColor">
@@ -200,6 +200,15 @@ const SVG_SIG=`<svg viewBox="0 0 340 170" width="100%" style="max-width:380px" d
 <path d="${Array.from({length:61},(_,i)=>{const z=-6+i*0.2;const g=1/(1+Math.exp(-z));return (i?"L":"M")+(170+z*25).toFixed(1)+" "+(140-g*120).toFixed(1);}).join(" ")}" fill="none" stroke="#c00000" stroke-width="2.5"/>
 <text x="174" y="76">0.5</text><text x="174" y="16">1</text><text x="300" y="156">z = θᵀx</text><text x="176" y="156">0</text>
 <text x="40" y="128">predict 0</text><text x="240" y="40">predict 1</text></g></svg>`;
+
+const GD6=`<table dir="ltr"><tr><th>x1</th><th>x2</th><th>y</th><th>z = 0 + x1 + x2</th><th>h</th><th>h − y</th></tr><tr><td>2</td><td>1</td><td>1</td><td>3</td><td>0.952574</td><td>−0.047426</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0.5</td><td>+0.5</td></tr></table>
+<pre dir="ltr"><code>J  = −½ [ln(0.952) + ln(1 − 0.5)] = −½ [−0.049 − 0.693] = 0.37
+θ0 = 0 − (0.5/2)[−0.047426 + 0.5]           = −0.113144
+θ1 = 1 − (0.5/2)[(−0.047426)(2) + (0.5)(0)] =  1.023713
+θ2 = 1 − (0.5/2)[(−0.047426)(1) + (0.5)(0)] =  1.011856
+new h(2, 1) = g(2.946138)  = 0.950081
+new h(0, 0) = g(−0.113144) = 0.471744
+new J = −½ [−0.051208 − 0.638175] = 0.344692</code></pre>`;
 
 /* ============ المحتوى بالعربي ============ */
 const AR=[
@@ -370,7 +379,7 @@ const AR=[
  linkback:"Macro-F1 (Lecture 2) كان بيتعامل مع multi-class بنفس الروح: كل class لوحده.",
  q:{text:"one-vs-all على 4 classes: عدد الـ binary classifiers:",opts:["4","1","3","6"],correct:0,why:"واحد لكل class."}},
 
-{id:"p14",title:"مسألة Sheet 2 Q6: Overweight",
+{id:"p14",title:"مسألة Sheet 2 Q3: Overweight",
  idea:"θ0 = −6، θ1 = 0.05 (height)، θ2 = 0.04 (weight). height 70، weight 100: z = −6 + 3.5 + 4 = 1.5 ← p = 1/(1 + e^(−1.5)) ≈ 0.818 ← Class = 1 (overweight).",
  body:`<p><span class="qt">After training the model we got the following weights: θ0 = −6, θ1 = 0.05, θ2 = 0.04. … predict whether an individual with height 70 inches and weight 100 pounds is overweight.</span></p>
  <h3>الحل (حسابنا)</h3>
@@ -380,7 +389,15 @@ const AR=[
  example:"نفس طريقة مثال البنك (p9) بـ featureين.",
  mistake:"نسيان θ0، أو كتابة e^(+1.5) في المقام: p = 1/(1 + e^(−z)).",
  linkback:"z = θᵀx (p5) ثم sigmoid (p8).",
- q:{text:"بنفس الأوزان، height 60 و weight 50: الـ class:",opts:["0 (z = −1)","1","0.5","مش ممكن"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}}
+ q:{text:"بنفس الأوزان، height 60 و weight 50: الـ class:",opts:["0 (z = −1)","1","0.5","مش ممكن"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}},
+
+{id:"p15",title:"مثال السلايد: iteration كامل بالأرقام",
+ idea:"نقطتين (2، 1) ← 1 و (0، 0) ← 0، البداية θ = (0، 1، 1) و α = 0.5. بعد iteration: θ = (−0.113، 1.024، 1.012) و J نزلت من 0.37 لـ 0.344.",
+ body:`<p>الخطوات في السلايد: (1) احسب h بالـ sigmoid، (2) احسب J، (3) حدّث الأوزان، (4) احسب h و J تاني.</p>${GD6}<p>السلايد: <span class="qt">Cost is decreased from 0.37 to 0.344, showing that gradient descent is making progress.</span></p><p>لاحظ إن السلايد بيستخدم <strong>ln</strong>. تدريب أكبر (4 عملاء، iterationين): <a href="r07-solved-sheets.html">Sheet 2 Q4 محلولة</a>.</p>`,
+ example:"النقطة (0، 0) مبتحركش θ1 و θ2 خالص لأن x بتاعتها صفر؛ بتحرك الـ bias بس. زي حد غايب عن الاجتماع: مأثرش في غير الموعد.",
+ mistake:"تحديث θ1 وبعدين استخدام قيمتها الجديدة وانت بتحسب θ2. كل الأوزان بتتحدث بنفس الـ h القديمة.",
+ linkback:"قاعدة p12 والـ cost بتاع p11، بالأرقام.",
+ q:{text:"احتمال النقطة (2، 1) قل من 0.952 لـ 0.950 مع إن الصح 1. هل ده غلط؟",opts:["لأ، المهم J الكلية قلت؛ النقطة التانية اتحسنت أكتر","أيوه، α سالبة","أيوه، لازم كل نقطة تتحسن","لأ، لأن h لازم تقل"],correct:0,why:"الـ GD بيقلل متوسط الـ cost. النقطة (0، 0) راحت من 0.5 لـ 0.472 ودي كسبت أكتر."}}
 ];
 
 /* ============ English ============ */
@@ -552,7 +569,7 @@ const EN=[
  linkback:"Macro-F1 (Lecture 2) treated multi-class in the same spirit: each class on its own.",
  q:{text:"One-vs-all on 4 classes: number of binary classifiers:",opts:["4","1","3","6"],correct:0,why:"One per class."}},
 
-{id:"p14",title:"Sheet 2 Q6: overweight",
+{id:"p14",title:"Sheet 2 Q3: overweight",
  idea:"θ0 = −6, θ1 = 0.05 (height), θ2 = 0.04 (weight). Height 70, weight 100: z = −6 + 3.5 + 4 = 1.5 → p = 1/(1 + e^(−1.5)) ≈ 0.818 → class 1 (overweight).",
  body:`<p><span class="qt">After training the model we got the following weights: θ0 = −6, θ1 = 0.05, θ2 = 0.04. … predict whether an individual with height 70 inches and weight 100 pounds is overweight.</span></p>
  <h3>Solution (ours)</h3>
@@ -562,7 +579,15 @@ const EN=[
  example:"The same method as the bank example (p9), with two features.",
  mistake:"Forgetting θ0, or writing e^(+1.5) in the denominator: p = 1/(1 + e^(−z)).",
  linkback:"z = θᵀx (p5), then the sigmoid (p8).",
- q:{text:"Same weights, height 60 and weight 50: class:",opts:["0 (z = −1)","1","0.5","Impossible"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}}
+ q:{text:"Same weights, height 60 and weight 50: class:",opts:["0 (z = −1)","1","0.5","Impossible"],correct:0,why:"−6 + 3 + 2 = −1 < 0."}},
+
+{id:"p15",title:"The slide's example: one full iteration",
+ idea:"Two points (2, 1) → 1 and (0, 0) → 0, starting at θ = (0, 1, 1) with α = 0.5. After one iteration θ = (−0.113, 1.024, 1.012) and J falls from 0.37 to 0.344.",
+ body:`<p>The slide's steps: (1) compute h with the sigmoid, (2) compute J, (3) update the weights, (4) recompute h and J.</p>${GD6}<p>The slide: <span class="qt">Cost is decreased from 0.37 to 0.344, showing that gradient descent is making progress.</span></p><p>Note that the slide uses <strong>ln</strong>. A larger exercise (4 applicants, two iterations): <a href="r07-solved-sheets.html">Sheet 2 Q4 solved</a>.</p>`,
+ example:"The point (0, 0) does not move θ1 or θ2 at all, because its x values are zero; it only moves the bias.",
+ mistake:"Updating θ1 and then using its new value while computing θ2. All weights update from the same old h.",
+ linkback:"The rule in p12 and the cost in p11, with numbers.",
+ q:{text:"The probability for (2, 1) fell from 0.952 to 0.950 though the target is 1. Is that a mistake?",opts:["No, the total J fell; the other point improved more","Yes, α is negative","Yes, every point must improve","No, because h must always fall"],correct:0,why:"GD lowers the average cost. The point (0, 0) went from 0.5 to 0.472, which gained more."}}
 ];
 
 const LECTURE={
@@ -574,10 +599,10 @@ math:true,
 meta:{
  ar:{title:"مذاكرة Machine Learning · Lecture 6",
      sub:"Logistic Regression · Fall 2025 · شرح بالعامية والمصطلحات بالإنجليزي",
-     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 6: Logistic Regression</span>، ومسألة <span class="en">Sheet 2 Q6</span>.'},
+     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 6: Logistic Regression</span>، ومسألة <span class="en">Sheet 2 Q3</span>.'},
  en:{title:"Machine Learning · Lecture 6",
      sub:"Logistic regression · Fall 2025 · study guide",
-     foot:'Content from the <span class="en">Lecture 6: Logistic Regression</span> slides, plus <span class="en">Sheet 2 Q6</span>.'}
+     foot:'Content from the <span class="en">Lecture 6: Logistic Regression</span> slides, plus <span class="en">Sheet 2 Q3</span>.'}
 },
 parts:{ar:AR,en:EN},
 drills:{
@@ -601,7 +626,8 @@ ar:[
  {text:"Cost لـ y = 1 لما hθ ← 0:",opts:["← ∞","← 0","= 1","سالب"],correct:0,part:"p11",why:"−log h."},
  {text:"Cost function الـ logistic regression:",opts:["−(1/m) Σ [y log h + (1 − y) log(1 − h)]","(1/2m) Σ (h − y)²","1 − Σ p²","Σ |h − y|"],correct:0,part:"p11",why:"Log loss."},
  {text:"One-vs-all بيختار:",opts:["الـ class صاحب أكبر hθ (winner takes all)","الأغلبية","أول classifier","المتوسط"],correct:0,part:"p13",why:"argmax fₖ(x)."},
- {text:"Sheet 2 Q6 (70، 100): p(overweight) ≈",opts:["0.818 ← 1","0.182 ← 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."}],
+ {text:"Sheet 2 Q3 (70، 100): p(overweight) ≈",opts:["0.818 ← 1","0.182 ← 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."},
+ {text:"θ = (0، 1، 1)، نقط (2، 1) ← 1 و (0، 0) ← 0، α = 0.5. θ0 الجديدة:",opts:["−0.113","0.113","0","−0.45"],correct:0,part:"p15",why:"0 − 0.25(−0.0474 + 0.5)."}],
 en:[
  {text:"Logistic regression is a:",opts:["Classification model","Regression model","Clustering method","Dimensionality reduction"],correct:0,part:"p3",why:"Despite its name."},
  {text:"The drawback of linear regression for classification:",opts:["Output can be > 1 or < 0","It is slow","There is no threshold","It cannot use features"],correct:0,part:"p2",why:"Non-probabilistic output."},
@@ -617,7 +643,8 @@ en:[
  {text:"Cost for y = 1 as hθ → 0:",opts:["→ ∞","→ 0","= 1","Negative"],correct:0,part:"p11",why:"−log h."},
  {text:"The cost function of logistic regression:",opts:["−(1/m) Σ [y log h + (1 − y) log(1 − h)]","(1/2m) Σ (h − y)²","1 − Σ p²","Σ |h − y|"],correct:0,part:"p11",why:"Log loss."},
  {text:"One-vs-all picks:",opts:["The class with the largest hθ (winner takes all)","The majority","The first classifier","The average"],correct:0,part:"p13",why:"argmax fₖ(x)."},
- {text:"Sheet 2 Q6 (70, 100): p(overweight) ≈",opts:["0.818 → 1","0.182 → 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."}]
+ {text:"Sheet 2 Q3 (70, 100): p(overweight) ≈",opts:["0.818 → 1","0.182 → 0","1.5","0.5"],correct:0,part:"p14",why:"z = 1.5."},
+ {text:"θ = (0, 1, 1), points (2, 1) → 1 and (0, 0) → 0, α = 0.5. The new θ0:",opts:["−0.113","0.113","0","−0.45"],correct:0,part:"p15",why:"0 − 0.25(−0.0474 + 0.5)."}]
 },
 keyPoints:{
 ar:[
@@ -628,7 +655,7 @@ ar:[
  "MLE: maximize Π h^y (1 − h)^(1−y). Cost: J = −(1/m) Σ [y log h + (1 − y) log(1 − h)].",
  "GD: نفس شكل linear (θj −= α/m Σ(h − y)xj) مع h sigmoid.",
  "Multiclass: one-vs-all، K classifiers، argmax (winner takes all).",
- "Sheet 2 Q6: z = −6 + 3.5 + 4 = 1.5 ← p ≈ 0.818 ← overweight."],
+ "Sheet 2 Q3: z = −6 + 3.5 + 4 = 1.5 ← p ≈ 0.818 ← overweight."],
 en:[
  "Linear regression for classification outputs values > 1 or < 0 → logistic regression (classification despite the name).",
  "hθ(x) = g(θᵀx) = 1/(1 + e^(−θᵀx)) = P(y = 1 | x). P(y = 0) = 1 − hθ.",
@@ -637,7 +664,7 @@ en:[
  "MLE: maximise Π h^y (1 − h)^(1−y). Cost: J = −(1/m) Σ [y log h + (1 − y) log(1 − h)].",
  "GD: same form as linear (θj −= α/m Σ(h − y)xj) with a sigmoid h.",
  "Multiclass: one-vs-all, K classifiers, argmax (winner takes all).",
- "Sheet 2 Q6: z = −6 + 3.5 + 4 = 1.5 → p ≈ 0.818 → overweight."]
+ "Sheet 2 Q3: z = −6 + 3.5 + 4 = 1.5 → p ≈ 0.818 → overweight."]
 },
 glossary:[
  ["Classification","function بتدّي category لكل input","A function assigning a category to each input"],

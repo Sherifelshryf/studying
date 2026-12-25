@@ -1,5 +1,5 @@
 /* Machine Learning · Lecture 8 · Introduction to Clustering (Fall 2025)
-   Source: "Lec 8 - Clustering.pdf" (49 slides). */
+   Source: "Lec 8 - Clustering.pdf" (49 slides; p13, p14 and the unsupervised types from the updated 51-slide version). */
 
 const T_KM=`<table dir="ltr"><tr><th>Instance</th><th>X</th><th>Y</th></tr><tr><td>1</td><td>185</td><td>72</td></tr><tr><td>2</td><td>170</td><td>56</td></tr><tr><td>3</td><td>168</td><td>60</td></tr><tr><td>4</td><td>179</td><td>68</td></tr><tr><td>5</td><td>182</td><td>72</td></tr><tr><td>6</td><td>188</td><td>77</td></tr></table>`;
 const T_IT1=`<table dir="ltr"><tr><th>Point</th><th>d(c1 = (185, 72))</th><th>d(c2 = (170, 56))</th><th>Cluster</th></tr>
@@ -39,7 +39,9 @@ const AR=[
  <li>الهدف: نحدد <strong>natural groupings</strong> في الداتا حسب الـ similarity، بـ <strong>minimal prior knowledge</strong>.</li>
  <li>Clustering هو "the process of organizing objects into groups whose members are similar in some way".</li></ul>
  <h3>Cluster</h3>
- <ul><li>مجموعة data objects:</li><li><strong>Similar</strong> (or related) لبعض جوه نفس المجموعة.</li><li><strong>Dissimilar</strong> (or unrelated) عن الـ objects في المجموعات التانية.</li></ul>`,
+ <ul><li>مجموعة data objects:</li><li><strong>Similar</strong> (or related) لبعض جوه نفس المجموعة.</li><li><strong>Dissimilar</strong> (or unrelated) عن الـ objects في المجموعات التانية.</li></ul>
+ <p>الـ clustering الجيد: <strong>high intra-cluster similarity</strong> (النقط جوه الـ cluster شبه بعض) و <strong>low inter-cluster similarity</strong> (الـ clusters مختلفة عن بعض).</p>
+ <h3>Main types of unsupervised learning</h3><ul><li><span class="en">Clustering</span></li><li><span class="en">Dimensionality reduction</span></li><li><span class="en">Association rule mining</span></li><li><span class="en">Anomaly detection</span></li></ul>`,
  example:"لو عندك صور 1000 عميل من غير أي تصنيف، الـ clustering ممكن يطلّعلك \"طلبة\"، \"عائلات\"، \"رجال أعمال\" من سلوكهم، من غير ما حد يقوله الأسماء دي.",
  mistake:"افتكار إن الـ clustering بيحتاج labels. هو unsupervised: مفيش y خالص.",
  linkback:"Lecture 1: unsupervised = \"دول بيروحوا مع بعض\". هنا أول algorithms فعلية للفكرة دي.",
@@ -212,7 +214,27 @@ const AR=[
  example:"زي ما تجمّع صحابك: الأقرب لبعض الأول (A و C)، وبعدين اللي بعدهم، لحد ما الكل يبقى مجموعة واحدة.",
  mistake:"في single linkage استخدام max أو average بدل min وأنت بتحدّث الـ matrix.",
  linkback:"خطوات p11 بالأرقام.",
- q:{text:"لو استخدمنا complete linkage، d(AC, B) =",opts:["2.24","2.00","1.00","5.10"],correct:0,why:"max(2.00, 2.24)."}}
+ q:{text:"لو استخدمنا complete linkage، d(AC, B) =",opts:["2.24","2.00","1.00","5.10"],correct:0,why:"max(2.00, 2.24)."}},
+
+{id:"p13",title:"اختيار K: الـ Elbow method",
+ idea:"شغّل k-means لكذا K، احسب WCSS لكل واحدة، وارسمها. خد الـ K اللي بعدها النزول بقى بسيط. في رسمة السلايد K = 3.",
+ body:`$$WCSS = \\sum_{j=1}^{K}\\sum_{x_i \\in C_j}\\lVert x_i - \\mu_j\\rVert^2$$
+ <ul><li>لكل نقطة: مربع بُعدها عن centroid بتاعها، ونجمع الكل.</li><li><span class="qt">As K increases, WCSS generally decreases.</span></li><li>الهدف: النقطة اللي بعدها زيادة clusters بتدي تحسن بسيط.</li></ul>
+ <p>رسمة السلايد: من حوالي 900 عند K = 1 لحوالي 420 عند 2 ثم 170 عند 3، وبعدها الخط شبه مسطح. مسألة كاملة: <a href="r07-solved-sheets.html">Sheet 3 Q3</a>.</p>`,
+ example:"أول كاشيرين في السوبر ماركت بيفرقوا جداً، والرابع مبتحسش بيه.",
+ mistake:"اختيار أقل WCSS. أقل قيمة هي صفر لما كل نقطة تبقى cluster لوحدها.",
+ linkback:"حل لعيب \"لازم تختار K مقدماً\" (p9).",
+ q:{text:"WCSS لـ cluster فيه 4 و 8 (centroid = 6):",opts:["8","4","2","16"],correct:0,why:"(4 − 6)² + (8 − 6)² = 4 + 4."}},
+
+{id:"p14",title:"اختيار K: الـ Silhouette score",
+ idea:"s(i) = (b − a)/max(a، b): a = متوسط البعد عن نقط الـ cluster بتاعها، b = أقل متوسط بعد عن cluster تاني. من −1 لـ 1، والأكبر أحسن.",
+ body:`$$s(i) = \\frac{b(i) - a(i)}{\\max(a(i), b(i))}$$
+ <table dir="ltr"><tr><th>s(i)</th><th>Meaning on the slide</th></tr><tr><td>close to +1</td><td>Well-separated cluster membership</td></tr><tr><td>close to 0</td><td>Point lies near a cluster boundary</td></tr><tr><td>negative</td><td>Point may fit better in another cluster</td></tr></table>
+ <p>بيقيس حاجتين: <strong>compactness</strong> (a) و <strong>separation</strong> (b). مسألة كاملة: <a href="r07-solved-sheets.html">Sheet 3 Q2</a>.</p>`,
+ example:"قاعد مع شلة: a = قد إيه انت بعيد عن شلتك، b = قد إيه بعيد عن أقرب شلة تانية.",
+ mistake:"تحط النقطة نفسها في متوسط a. لو الـ cluster فيه 3 نقط بنقسم على 2.",
+ linkback:"الـ elbow (p13) بيبص على الـ compactness بس، ده بيضيف الـ separation.",
+ q:{text:"a = 3 و b = 12. s(i) =",opts:["0.75","−0.75","0.25","9"],correct:0,why:"(12 − 3)/12."}}
 ];
 
 /* ============ English ============ */
@@ -224,7 +246,9 @@ const EN=[
  <li>The goal: identify <strong>natural groupings</strong> based on similarity, with <strong>minimal prior knowledge</strong>.</li>
  <li>Clustering is \"the process of organizing objects into groups whose members are similar in some way\".</li></ul>
  <h3>Cluster</h3>
- <ul><li>A collection of data objects:</li><li><strong>Similar</strong> (or related) to one another within the same group.</li><li><strong>Dissimilar</strong> (or unrelated) to the objects in other groups.</li></ul>`,
+ <ul><li>A collection of data objects:</li><li><strong>Similar</strong> (or related) to one another within the same group.</li><li><strong>Dissimilar</strong> (or unrelated) to the objects in other groups.</li></ul>
+ <p>A good clustering has <strong>high intra-cluster similarity</strong> (points inside a cluster are alike) and <strong>low inter-cluster similarity</strong> (different clusters differ).</p>
+ <h3>Main types of unsupervised learning</h3><ul><li>Clustering</li><li>Dimensionality reduction</li><li>Association rule mining</li><li>Anomaly detection</li></ul>`,
  example:"Given 1000 unlabelled customers, clustering might reveal \"students\", \"families\" and \"business people\" from their behaviour, without anyone naming those groups.",
  mistake:"Thinking clustering needs labels. It is unsupervised: there is no y at all.",
  linkback:"Lecture 1: unsupervised = \"these belong together\". These are the first real algorithms for that idea.",
@@ -397,7 +421,27 @@ const EN=[
  example:"Grouping friends: the closest two first (A and C), then the next closest, until everyone is in one group.",
  mistake:"Using max or average instead of min when updating the matrix under single linkage.",
  linkback:"The p11 steps with numbers.",
- q:{text:"With complete linkage, d(AC, B) =",opts:["2.24","2.00","1.00","5.10"],correct:0,why:"max(2.00, 2.24)."}}
+ q:{text:"With complete linkage, d(AC, B) =",opts:["2.24","2.00","1.00","5.10"],correct:0,why:"max(2.00, 2.24)."}},
+
+{id:"p13",title:"Choosing K: the elbow method",
+ idea:"Run k-means for several K, compute the WCSS for each, and plot them. Take the K after which the drop becomes small. In the slide's plot, K = 3.",
+ body:`$$WCSS = \\sum_{j=1}^{K}\\sum_{x_i \\in C_j}\\lVert x_i - \\mu_j\\rVert^2$$
+ <ul><li>For each point: the squared distance to its centroid, all added up.</li><li><span class="qt">As K increases, WCSS generally decreases.</span></li><li>The goal: the point beyond which more clusters bring little improvement.</li></ul>
+ <p>The slide's plot: about 900 at K = 1, about 420 at 2, about 170 at 3, then almost flat. A full problem: <a href="r07-solved-sheets.html">Sheet 3 Q3</a>.</p>`,
+ example:"The first two supermarket cashiers make a big difference; you barely notice the fourth.",
+ mistake:"Choosing the lowest WCSS. It reaches zero when every point is its own cluster.",
+ linkback:"A remedy for \"K must be chosen in advance\" (p9).",
+ q:{text:"WCSS of a cluster holding 4 and 8 (centroid = 6):",opts:["8","4","2","16"],correct:0,why:"(4 − 6)² + (8 − 6)² = 4 + 4."}},
+
+{id:"p14",title:"Choosing K: the silhouette score",
+ idea:"s(i) = (b − a)/max(a, b): a = mean distance to its own cluster's points, b = lowest mean distance to another cluster. From −1 to 1, larger is better.",
+ body:`$$s(i) = \\frac{b(i) - a(i)}{\\max(a(i), b(i))}$$
+ <table dir="ltr"><tr><th>s(i)</th><th>Meaning on the slide</th></tr><tr><td>close to +1</td><td>Well-separated cluster membership</td></tr><tr><td>close to 0</td><td>Point lies near a cluster boundary</td></tr><tr><td>negative</td><td>Point may fit better in another cluster</td></tr></table>
+ <p>It measures two things: <strong>compactness</strong> (a) and <strong>separation</strong> (b). A full problem: <a href="r07-solved-sheets.html">Sheet 3 Q2</a>.</p>`,
+ example:"Sitting with a group of friends: a = how far you are from your own group, b = how far from the nearest other group.",
+ mistake:"Including the point itself in the mean for a. In a cluster of 3 points, divide by 2.",
+ linkback:"The elbow (p13) only looks at compactness; this adds separation.",
+ q:{text:"a = 3 and b = 12. s(i) =",opts:["0.75","−0.75","0.25","9"],correct:0,why:"(12 − 3)/12."}}
 ];
 
 const LECTURE={
@@ -439,7 +483,9 @@ ar:[
  {text:"في الـ dendrogram، الدمج الأوطى معناه:",opts:["المجموعات أشبه ببعض","أبعد","آخر خطوة","outliers"],correct:0,part:"p10",why:"The lower the merge point, the more similar."},
  {text:"ميزة hierarchical على K-means:",opts:["مش محتاج تحدد عدد الـ clusters","أسرع للداتا الكبيرة","مش حساس للـ linkage","بيستخدم labels"],correct:0,part:"p11",why:"Does not require K."},
  {text:"Complete linkage:",opts:["أكبر مسافة بين نقط الـ clusterين","أقل مسافة","المتوسط","مسافة الـ centroids"],correct:0,part:"p11",why:"max."},
- {text:"المثال الـ hierarchical: أول دمج:",opts:["A و C (1.00)","D و E (1.41)","A و B (2.00)","B و D"],correct:0,part:"p12",why:"أقل مسافة في الـ matrix."}],
+ {text:"المثال الـ hierarchical: أول دمج:",opts:["A و C (1.00)","D و E (1.41)","A و B (2.00)","B و D"],correct:0,part:"p12",why:"أقل مسافة في الـ matrix."},
+ {text:"في الـ elbow method بناخد:",opts:["الـ K اللي بعدها التحسن في WCSS بسيط","الـ K صاحبة أقل WCSS","أكبر K","K = 2 دايماً"],correct:0,part:"p13",why:"الكوع، مش أقل رقم."},
+ {text:"Silhouette سالب معناه:",opts:["النقطة غالباً أنسب لـ cluster تاني","تصنيف ممتاز","على الحدود بالظبط","K صغيرة"],correct:0,part:"p14",why:"a > b."}],
 en:[
  {text:"Clustering is:",opts:["Unsupervised","Supervised","Reinforcement","Regression"],correct:0,part:"p1",why:"No labels."},
  {text:"A good cluster's members are:",opts:["Similar inside and dissimilar to other clusters","Different inside","All outliers","Sharing the same label"],correct:0,part:"p1",why:"Similar inside, dissimilar outside."},
@@ -455,7 +501,9 @@ en:[
  {text:"In a dendrogram, a lower merge means:",opts:["The groups are more similar","Farther apart","The last step","Outliers"],correct:0,part:"p10",why:"The lower the merge point, the more similar."},
  {text:"Hierarchical's advantage over k-means:",opts:["No need to specify the number of clusters","Faster on large data","Not sensitive to linkage","Uses labels"],correct:0,part:"p11",why:"Does not require K."},
  {text:"Complete linkage:",opts:["Largest distance between the clusters' points","Smallest distance","The average","Distance between centroids"],correct:0,part:"p11",why:"max."},
- {text:"Hierarchical example: the first merge:",opts:["A and C (1.00)","D and E (1.41)","A and B (2.00)","B and D"],correct:0,part:"p12",why:"Smallest distance in the matrix."}]
+ {text:"Hierarchical example: the first merge:",opts:["A and C (1.00)","D and E (1.41)","A and B (2.00)","B and D"],correct:0,part:"p12",why:"Smallest distance in the matrix."},
+ {text:"In the elbow method you choose:",opts:["The K after which WCSS improves only slightly","The K with the lowest WCSS","The largest K","Always K = 2"],correct:0,part:"p13",why:"The elbow, not the lowest number."},
+ {text:"A negative silhouette means:",opts:["The point probably fits another cluster better","Excellent clustering","Exactly on the boundary","K is too small"],correct:0,part:"p14",why:"a > b."}]
 },
 keyPoints:{
 ar:[
@@ -466,7 +514,8 @@ ar:[
  "Distances: Euclidean 5.66، Squared 32، Manhattan 8، Chebyshev max، Normalized (1/σ²)، Minkowski.",
  "مثال K-means: {1, 4, 5, 6} و {2, 3}؛ centroids (183.5, 72.25) و (169, 58).",
  "K-means: سهل، scalable، converges؛ لكن لازم K، حساس للـ outliers والـ initialization (local optimum).",
- "Hierarchical: dendrogram، single = min، complete = max، average. مثال: (((A, C), B), (D, E)) عند 1.00، 1.41، 2.00، 5.10."],
+ "Hierarchical: dendrogram، single = min، complete = max، average. مثال: (((A, C), B), (D, E)) عند 1.00، 1.41، 2.00، 5.10.",
+ "اختيار K: elbow (WCSS، خد الكوع) و silhouette = (b − a)/max(a، b)، الأكبر أحسن."],
 en:[
  "Clustering: unsupervised grouping of similar items. A cluster is similar inside, different outside.",
  "Applications: documents, customer segmentation, cyber profiling, image segmentation.",
@@ -475,7 +524,8 @@ en:[
  "Distances: Euclidean 5.66, squared 32, Manhattan 8, Chebyshev max, normalised (1/σ²), Minkowski.",
  "K-means example: {1, 4, 5, 6} and {2, 3}; centroids (183.5, 72.25) and (169, 58).",
  "K-means: easy, scalable, converges; but needs K, sensitive to outliers and initialisation (local optimum).",
- "Hierarchical: dendrogram; single = min, complete = max, average. Example: (((A, C), B), (D, E)) at 1.00, 1.41, 2.00, 5.10."]
+ "Hierarchical: dendrogram; single = min, complete = max, average. Example: (((A, C), B), (D, E)) at 1.00, 1.41, 2.00, 5.10.",
+ "Choosing K: elbow (WCSS, take the elbow) and silhouette = (b − a)/max(a, b), larger is better."]
 },
 glossary:[
  ["Clustering","تجميع النقط المتشابهة من غير labels","Grouping similar points without labels"],

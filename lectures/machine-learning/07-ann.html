@@ -190,7 +190,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <script>
 /* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
 /* Machine Learning · Lecture 7 · Artificial Neural Network (Fall 2025)
-   Source: "Lec 7 - ANN.pdf" (49 slides) + Sheet 2 (Q2, Q3). */
+   Source: "Lec 7 - ANN.pdf" (49 slides) + Sheet 4 (Q1, Q2). */
 
 const NET=(labels)=>`<svg viewBox="0 0 420 220" width="100%" style="max-width:460px" direction="ltr" role="img" aria-label="2-2-2 network">
 <g font-family="system-ui" font-size="12" fill="currentColor" stroke="currentColor">
@@ -281,7 +281,7 @@ const AR=[
  linkback:"خوارزمية p4 بالأرقام.",
  q:{text:"بالـ weights النهائية (−2, 2, 2)، النقطة (x1, x2) = (2, 1):",opts:["1 (Net = 4)","−1","0","مش معروف"],correct:0,why:"−2 + 4 + 2 = 4 ≥ 0."}},
 
-{id:"p6",title:"مسألة Sheet 2 Q3: Perceptron",
+{id:"p6",title:"مسألة Sheet 4 Q1: Perceptron",
  idea:"Data: (−1, 1) → 1، (−1, −1) → 1، (0, 0) → 0، (1, 0) → 0. w = (0, −1, 1)، η = 1، f = 1 لو net > 0. Epoch 1: تحديثين ← (0, −2, 0). Epoch 2 كله صح. [1, 1]: net = −2 ← 0.",
  body:`<p><span class="qt">Assuming initial weights (w0 = 0, w1 = −1, w2 = 1): a. Train a Single Layer Perceptron to find the Final Weights using learning rate = 1, and f(net) = 1 if net > 0, 0 if net ≤ 0. b. Predict the class label for the input [1,1].</span></p>
  <h3>الحل (حسابنا)</h3>
@@ -296,7 +296,7 @@ const AR=[
  example:"نفس طريقة p5، بس هنا الـ labels 0/1 والـ f بيدّي 1 لو net > 0 (أكبر تماماً).",
  mistake:"اعتبار net = 0 ← 1. هنا الشرط net > 0، فـ net = 0 ← 0 (عكس مثال المحاضرة اللي كان ≥ 0).",
  linkback:"الخوارزمية من p4.",
- q:{text:"في Sheet 2 Q3، ليه العينة (−1, −1) اتحدّثت في epoch 1؟",opts:["net = 0 ← y' = 0 والصح 1","net سالب","الـ label 0","مش اتحدّثت"],correct:0,why:"f = 1 بس لو net > 0."}},
+ q:{text:"في Sheet 4 Q1، ليه العينة (−1, −1) اتحدّثت في epoch 1؟",opts:["net = 0 ← y' = 0 والصح 1","net سالب","الـ label 0","مش اتحدّثت"],correct:0,why:"f = 1 بس لو net > 0."}},
 
 {id:"p7",title:"عيوب الـ SLP، و OR / AND / NOT",
  idea:"SLP مبيعرفش يعمل complex relationships ولا non-linear problems زي XOR، عشان كده MLP. لكن OR و AND و NOT ينفعوا بـ neuron واحد: OR = g(−10 + 20x1 + 20x2)، AND = g(−30 + 20x1 + 20x2)، NOT = g(10 − 20x1).",
@@ -442,7 +442,7 @@ const AR=[
  linkback:"Chain rule من p12 على شبكة.",
  q:{text:"لـ w6 (h2 ← o1)، الحد الأخير ∂net_o1/∂w6 =",opts:["out_h2 = 0.596884378","out_h1","out_o1","1"],correct:0,why:"net_o1 = w5·out_h1 + w6·out_h2 + b2."}},
 
-{id:"p16",title:"مسألة Sheet 2 Q2: Backprop",
+{id:"p16",title:"مسألة Sheet 4 Q2: Backprop",
  idea:"x = (0.10, 0.20)، w1 = .25، w2 = .35 (h1)، w3 = .30، w4 = .35 (h2)، w5 = .40، w6 = .45، b_h = .35، b_o = .60، target .01، η = 0.1. out_h1 ≈ 0.6094، out_h2 ≈ 0.6106، output ≈ 0.7537، E ≈ 0.2766. w5 ≈ 0.3916، w6 ≈ 0.4416.",
  body:`<p><span class="qt">Given an input vector of {x1=0.10, x2=0.20}, a target output of {0.01}, and learning rate {0.1}: a. Calculate the final output using the sigmoid activation function. b. Compute the total squared error. c. Find the updated weights of w5 and w6.</span></p>
  <h3>الحل (حسابنا)</h3>
@@ -458,7 +458,7 @@ const AR=[
  example:"نفس طريقة p14 و p15 بالظبط، بأرقام تانية و output واحد.",
  mistake:"استخدام α = 0.5 من مثال المحاضرة. هنا η = 0.1.",
  linkback:"p14 (forward) و p15 (backward).",
- q:{text:"في Sheet 2 Q2، ليه w5 و w6 قلّوا؟",opts:["لأن الـ output (0.75) أكبر بكتير من الهدف (0.01)","لأن η سالبة","لأن الـ bias كبير","مقلّوش"],correct:0,why:"gradient موجب ← w − η × موجب."}}
+ q:{text:"في Sheet 4 Q2، ليه w5 و w6 قلّوا؟",opts:["لأن الـ output (0.75) أكبر بكتير من الهدف (0.01)","لأن η سالبة","لأن الـ bias كبير","مقلّوش"],correct:0,why:"gradient موجب ← w − η × موجب."}}
 ];
 
 /* ============ English ============ */
@@ -541,7 +541,7 @@ const EN=[
  linkback:"The p4 algorithm with numbers.",
  q:{text:"With the final weights (−2, 2, 2), the point (x1, x2) = (2, 1):",opts:["1 (Net = 4)","−1","0","Unknown"],correct:0,why:"−2 + 4 + 2 = 4 ≥ 0."}},
 
-{id:"p6",title:"Sheet 2 Q3: perceptron",
+{id:"p6",title:"Sheet 4 Q1: perceptron",
  idea:"Data: (−1, 1) → 1, (−1, −1) → 1, (0, 0) → 0, (1, 0) → 0. w = (0, −1, 1), η = 1, f = 1 if net > 0. Epoch 1: two updates → (0, −2, 0). Epoch 2 all correct. [1, 1]: net = −2 → 0.",
  body:`<p><span class="qt">Assuming initial weights (w0 = 0, w1 = −1, w2 = 1): a. Train a Single Layer Perceptron to find the Final Weights using learning rate = 1, and f(net) = 1 if net > 0, 0 if net ≤ 0. b. Predict the class label for the input [1,1].</span></p>
  <h3>Solution (ours)</h3>
@@ -556,7 +556,7 @@ const EN=[
  example:"The same method as p5, but here the labels are 0/1 and f gives 1 only if net > 0 (strictly).",
  mistake:"Treating net = 0 as 1. Here the condition is net > 0, so net = 0 → 0 (unlike the lecture's example, which used ≥ 0).",
  linkback:"The algorithm from p4.",
- q:{text:"In Sheet 2 Q3, why was sample (−1, −1) updated in epoch 1?",opts:["net = 0 → y' = 0 but the target is 1","net was negative","Its label is 0","It wasn't"],correct:0,why:"f = 1 only if net > 0."}},
+ q:{text:"In Sheet 4 Q1, why was sample (−1, −1) updated in epoch 1?",opts:["net = 0 → y' = 0 but the target is 1","net was negative","Its label is 0","It wasn't"],correct:0,why:"f = 1 only if net > 0."}},
 
 {id:"p7",title:"SLP limitations, and OR / AND / NOT",
  idea:"An SLP cannot model complex relationships or non-linear problems like XOR, hence MLPs. But OR, AND and NOT work with one neuron: OR = g(−10 + 20x1 + 20x2), AND = g(−30 + 20x1 + 20x2), NOT = g(10 − 20x1).",
@@ -702,7 +702,7 @@ const EN=[
  linkback:"The chain rule of p12 on a network.",
  q:{text:"For w6 (h2 → o1), the last term ∂net_o1/∂w6 =",opts:["out_h2 = 0.596884378","out_h1","out_o1","1"],correct:0,why:"net_o1 = w5·out_h1 + w6·out_h2 + b2."}},
 
-{id:"p16",title:"Sheet 2 Q2: backpropagation",
+{id:"p16",title:"Sheet 4 Q2: backpropagation",
  idea:"x = (0.10, 0.20), w1 = .25, w2 = .35 (h1), w3 = .30, w4 = .35 (h2), w5 = .40, w6 = .45, b_h = .35, b_o = .60, target .01, η = 0.1. out_h1 ≈ 0.6094, out_h2 ≈ 0.6106, output ≈ 0.7537, E ≈ 0.2766. w5 ≈ 0.3916, w6 ≈ 0.4416.",
  body:`<p><span class="qt">Given an input vector of {x1=0.10, x2=0.20}, a target output of {0.01}, and learning rate {0.1}: a. Calculate the final output using the sigmoid activation function. b. Compute the total squared error. c. Find the updated weights of w5 and w6.</span></p>
  <h3>Solution (ours)</h3>
@@ -718,7 +718,7 @@ const EN=[
  example:"Exactly the p14 and p15 method with other numbers and a single output.",
  mistake:"Using α = 0.5 from the lecture example. Here η = 0.1.",
  linkback:"p14 (forward) and p15 (backward).",
- q:{text:"In Sheet 2 Q2, why did w5 and w6 decrease?",opts:["The output (0.75) is far above the target (0.01)","η is negative","The bias is large","They didn't"],correct:0,why:"Positive gradient → w − η × positive."}}
+ q:{text:"In Sheet 4 Q2, why did w5 and w6 decrease?",opts:["The output (0.75) is far above the target (0.01)","η is negative","The bias is large","They didn't"],correct:0,why:"Positive gradient → w − η × positive."}}
 ];
 
 const LECTURE={
@@ -730,10 +730,10 @@ math:true,
 meta:{
  ar:{title:"مذاكرة Machine Learning · Lecture 7",
      sub:"Artificial Neural Networks · Fall 2025 · شرح بالعامية والمصطلحات بالإنجليزي",
-     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 7: Artificial Neural Network</span>، ومسائل <span class="en">Sheet 2 Q2, Q3</span>.'},
+     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 7: Artificial Neural Network</span>، ومسائل <span class="en">Sheet 4 Q2, Q3</span>.'},
  en:{title:"Machine Learning · Lecture 7",
      sub:"Artificial neural networks · Fall 2025 · study guide",
-     foot:'Content from the <span class="en">Lecture 7: Artificial Neural Network</span> slides, plus <span class="en">Sheet 2 Q2 and Q3</span>.'}
+     foot:'Content from the <span class="en">Lecture 7: Artificial Neural Network</span> slides, plus <span class="en">Sheet 4 Q1 and Q2</span>.'}
 },
 parts:{ar:AR,en:EN},
 drills:{
@@ -748,7 +748,7 @@ ar:[
  {text:"Single Layer Perceptron فيه:",opts:["input و output، من غير hidden","hidden layers كتير","output بس","input بس"],correct:0,part:"p4",why:"No hidden layers."},
  {text:"Perceptron update لما y' ≠ y:",opts:["w = w + η(y − y')x","w = w − ηx","w = 0","w = w + η"],correct:0,part:"p4",why:"من الخوارزمية."},
  {text:"المثال في المحاضرة: الـ final weights:",opts:["(−2, 2, 2)","(0, 0, 0)","(2, −2, −2)","(−1, 1, 1)"],correct:0,part:"p5",why:"تحديث واحد في العينة 3."},
- {text:"Sheet 2 Q3: الـ final weights:",opts:["(0, −2, 0)","(0, −1, 1)","(1, −2, 0)","(−2, 2, 2)"],correct:0,part:"p6",why:"تحديثين في epoch 1."},
+ {text:"Sheet 4 Q1: الـ final weights:",opts:["(0, −2, 0)","(0, −1, 1)","(1, −2, 0)","(−2, 2, 2)"],correct:0,part:"p6",why:"تحديثين في epoch 1."},
  {text:"SLP مبيعرفش يحل:",opts:["XOR","OR","AND","NOT"],correct:0,part:"p7",why:"non-linear."},
  {text:"OR = g(−10 + 20x1 + 20x2). (0, 1) ←",opts:["g(10) ≈ 1","g(−10) ≈ 0","g(30)","g(0) = 0.5"],correct:0,part:"p7",why:"−10 + 20."},
  {text:"XNOR =",opts:["(x1 AND x2) OR (NOT x1 AND NOT x2)","x1 OR x2","NOT (x1 AND x2)","x1 AND NOT x2"],correct:0,part:"p8",why:"من السلايد."},
@@ -764,7 +764,7 @@ en:[
  {text:"A single layer perceptron has:",opts:["Input and output, no hidden layer","Many hidden layers","Only an output","Only an input"],correct:0,part:"p4",why:"No hidden layers."},
  {text:"Perceptron update when y' ≠ y:",opts:["w = w + η(y − y')x","w = w − ηx","w = 0","w = w + η"],correct:0,part:"p4",why:"From the algorithm."},
  {text:"The lecture example's final weights:",opts:["(−2, 2, 2)","(0, 0, 0)","(2, −2, −2)","(−1, 1, 1)"],correct:0,part:"p5",why:"One update at sample 3."},
- {text:"Sheet 2 Q3 final weights:",opts:["(0, −2, 0)","(0, −1, 1)","(1, −2, 0)","(−2, 2, 2)"],correct:0,part:"p6",why:"Two updates in epoch 1."},
+ {text:"Sheet 4 Q1 final weights:",opts:["(0, −2, 0)","(0, −1, 1)","(1, −2, 0)","(−2, 2, 2)"],correct:0,part:"p6",why:"Two updates in epoch 1."},
  {text:"An SLP cannot solve:",opts:["XOR","OR","AND","NOT"],correct:0,part:"p7",why:"Non-linear."},
  {text:"OR = g(−10 + 20x1 + 20x2). (0, 1) →",opts:["g(10) ≈ 1","g(−10) ≈ 0","g(30)","g(0) = 0.5"],correct:0,part:"p7",why:"−10 + 20."},
  {text:"XNOR =",opts:["(x1 AND x2) OR (NOT x1 AND NOT x2)","x1 OR x2","NOT (x1 AND x2)","x1 AND NOT x2"],correct:0,part:"p8",why:"From the slide."},
@@ -779,21 +779,21 @@ keyPoints:{
 ar:[
  "Neuron: z = f(b + Σ xᵢwᵢ). Activations: tanh، ReLU = max(0, z)، sigmoid. السبب: non-linearity + range مفيد.",
  "SLP: input + output، مفيش hidden. Update لما y' ≠ y: w = w + η(y − y')x (x0 = 1).",
- "مثال المحاضرة ← (−2, 2, 2). Sheet 2 Q3 ← (0, −2, 0) و [1, 1] ← 0.",
+ "مثال المحاضرة ← (−2, 2, 2). Sheet 4 Q1 ← (0, −2, 0) و [1, 1] ← 0.",
  "SLP بيعمل OR (−10, 20, 20)، AND (−30, 20, 20)، NOT (10, −20)، لكن مش XOR ← hidden layer (XNOR = AND OR (NOT AND NOT)).",
  "Architecture: fully connected؛ \"2-layer\" = 1 hidden. Inputs = features، outputs = classes (binary 1). Θ⁽ʲ⁾ = s(j+1) × (s(j) + 1).",
  "Learning: Forward ← Loss ½(y − ŷ)² ← Backward (chain rule) ← W −= α ∂L/∂W.",
  "∂L/∂W = (ŷ − y) · ŷ(1 − ŷ) · x. مثال: W1 0.51326، W2 −0.38011. 2-2-2: w5 0.35891648.",
- "Sheet 2 Q2: out ≈ 0.7537، E ≈ 0.2766، w5 ≈ 0.3916، w6 ≈ 0.4416."],
+ "Sheet 4 Q2: out ≈ 0.7537، E ≈ 0.2766، w5 ≈ 0.3916، w6 ≈ 0.4416."],
 en:[
  "Neuron: z = f(b + Σ xᵢwᵢ). Activations: tanh, ReLU = max(0, z), sigmoid. Why: non-linearity + a useful range.",
  "SLP: input + output, no hidden. Update when y' ≠ y: w = w + η(y − y')x (x0 = 1).",
- "Lecture example → (−2, 2, 2). Sheet 2 Q3 → (0, −2, 0) and [1, 1] → 0.",
+ "Lecture example → (−2, 2, 2). Sheet 4 Q1 → (0, −2, 0) and [1, 1] → 0.",
  "An SLP does OR (−10, 20, 20), AND (−30, 20, 20), NOT (10, −20), but not XOR → hidden layer (XNOR = AND OR (NOT AND NOT)).",
  "Architecture: fully connected; \"2-layer\" = 1 hidden. Inputs = features, outputs = classes (binary 1). Θ⁽ʲ⁾ = s(j+1) × (s(j) + 1).",
  "Learning: forward → loss ½(y − ŷ)² → backward (chain rule) → W −= α ∂L/∂W.",
  "∂L/∂W = (ŷ − y) · ŷ(1 − ŷ) · x. Example: W1 0.51326, W2 −0.38011. 2-2-2: w5 0.35891648.",
- "Sheet 2 Q2: out ≈ 0.7537, E ≈ 0.2766, w5 ≈ 0.3916, w6 ≈ 0.4416."]
+ "Sheet 4 Q2: out ≈ 0.7537, E ≈ 0.2766, w5 ≈ 0.3916, w6 ≈ 0.4416."]
 },
 glossary:[
  ["ANN","شبكة neurons متوصلة في layers","Network of connected neurons in layers"],

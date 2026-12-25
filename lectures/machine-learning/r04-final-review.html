@@ -190,7 +190,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <script>
 /* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
 /* Machine Learning · Final Review · Lectures 1-9 (labs not included)
-   Source: the nine lecture pages of this course, "Midterm Revision.pdf" and Sheets 1-2.
+   Source: the nine lecture pages of this course, "Midterm Revision.pdf" and Sheets 1-4.
    Parts p14-p18 are practice problems written for this page (not from the course material). */
 
 const LNK=(n,t)=>`<a href="${n}.html">${t}</a>`;
@@ -337,7 +337,7 @@ const AR=[
  <li><strong>خط</strong>: θ = [−5، 1، 1] ← x1 + x2 ≥ 5 ← y = 1.</li>
  <li><strong>دايرة</strong>: θ = [−0.6، 0، 0، 1، 1] مع x1² و x2² ← x1² + x2² ≥ 0.6.</li>
  <li><strong>Odds</strong> = p/(1 − p)، و log(odds) = θᵀx (أي رقم حقيقي).</li>
- <li>البنك: credit 8000 ← z = −0.06134 ← p = 0.4846 ← default = 0. الـ overweight (Sheet 2 Q6): z = 1.5 ← 0.818 ← 1.</li></ul>
+ <li>البنك: credit 8000 ← z = −0.06134 ← p = 0.4846 ← default = 0. الـ overweight (Sheet 2 Q3): z = 1.5 ← 0.818 ← 1.</li></ul>
  <p>التفاصيل: ${LNK("06-logistic-regression","Lecture 6")}</p>`,
  example:"احتمال إنك تنجح حسب ساعات المذاكرة: 0 ساعات قريب من 0، 20 ساعة قريب من 1، وفي النص منحنى S.",
  mistake:"فاكر إن الـ boundary عند z = 0.5. لأ: h = 0.5 عند z = 0.",
@@ -360,7 +360,7 @@ const AR=[
 {id:"p9",title:"Lecture 7: الـ neuron والـ perceptron والـ gates",
  idea:"Neuron: f(b + Σ wx). SLP: input و output بس؛ لو y' ≠ y: w = w + η(y − y')x. بيحل OR / AND / NOT، ومبيحلش XOR ← hidden layer.",
  body:`<ul><li><strong>Activations</strong>: tanh (−1 لـ 1)، ReLU = max(0، z)، sigmoid (0 لـ 1). ليه؟ non-linearity + مدى مفيد.</li>
- <li><strong>مثال المحاضرة</strong>: أوزان نهائية (−2، 2، 2) (f = 1 لو net ≥ 0). <strong>Sheet 2 Q3</strong>: (0، −2، 0)، و [1، 1] ← 0 (f = 1 لو net &gt; 0).</li></ul>
+ <li><strong>مثال المحاضرة</strong>: أوزان نهائية (−2، 2، 2) (f = 1 لو net ≥ 0). <strong>Sheet 4 Q1</strong>: (0، −2، 0)، و [1، 1] ← 0 (f = 1 لو net &gt; 0).</li></ul>
  ${T_GATE}
  <p>XNOR = (x1 AND x2) OR ((NOT x1) AND (NOT x2)): الـ hidden layer بتحسب الجزئين والـ output بيعمل OR.</p>
  <p>التفاصيل: ${LNK("07-ann","Lecture 7")}</p>`,
@@ -377,7 +377,7 @@ const AR=[
  ${T_CHAIN}
  <ul><li><strong>Neuron واحد</strong> (x = 2، 3): ŷ ≈ 0.69 ← W1 = 0.51326، W2 = −0.38011.</li>
  <li><strong>شبكة 2-2-2</strong>: out_o1 = 0.75136507، E = 0.298371109، w5 = 0.4 − 0.5(0.082167041) = 0.35891648.</li>
- <li><strong>Sheet 2 Q2</strong>: out ≈ 0.7537، E ≈ 0.2766، w5 ≈ 0.3916، w6 ≈ 0.4416.</li></ul>
+ <li><strong>Sheet 4 Q2</strong>: out ≈ 0.7537، E ≈ 0.2766، w5 ≈ 0.3916، w6 ≈ 0.4416.</li></ul>
  <p>لوزن بين hidden و output، "الـ input بتاعه" = <strong>out</strong> بتاع الـ hidden node (مش net).</p>`,
  example:"فريق كورة خسر: بتسأل كل لاعب ساهم في الغلط بقد إيه، وتعدّل على قد مساهمته. ده الـ gradient.",
  mistake:"نسيان ŷ(1 − ŷ)، أو ضرب في net بدل out.",
@@ -394,7 +394,9 @@ const AR=[
  ${T_DIST}
  <ul><li><strong>K-means المحاضرة</strong> (K = 2): {1، 4، 5، 6} و {2، 3}؛ الـ centroids (183.5، 72.25) و (169، 58).</li>
  <li><strong>Hierarchical المحاضرة</strong> (single): A-C عند 1.00، D-E عند 1.41، AC-B عند 2.00، والكل عند 5.10 ← <bdi dir="ltr">(((A, C), B), (D, E))</bdi>.</li>
- <li>في الـ dendrogram: كل ما الدمج أوطى، المجموعتين أشبه.</li></ul>
+ <li>في الـ dendrogram: كل ما الدمج أوطى، المجموعتين أشبه.</li>
+ <li><strong>اختيار K</strong>: Elbow = WCSS (مجموع مربعات البعد عن الـ centroid)، خد الـ K اللي بعدها التحسن بسيط. Silhouette = <bdi dir="ltr">(b − a)/max(a, b)</bdi> من −1 لـ 1، الأكبر أحسن: a جوه الـ cluster، b لأقرب cluster تاني.</li>
+ <li>مسائل كاملة: ${LNK("r07-solved-sheets","حل Sheet 3")}.</li></ul>
  <p>تطبيقات: document classification، customer segmentation، cyber profiling، image segmentation. التفاصيل: ${LNK("08-clustering","Lecture 8")}</p>`,
  example:"محل هدوم بيقسم المقاسات S و M و L من أطوال وأوزان الزباين: k-means بـ K = 3.",
  mistake:"\"K-means بيوصل دايماً\" ≠ \"بيوصل للأحسن\". ممكن يقف عند local optimum.",
@@ -422,7 +424,7 @@ const AR=[
  <tr><td>7, F 3, S 2</td><td>(7 − 3)/2 + 1</td><td>3</td></tr>
  <tr><td>7, F 3, S 1, P 1</td><td>(7 + 2 − 3)/1 + 1</td><td>7</td></tr>
  <tr><td>32 × 32 × 3, ten 5 × 5, P 2</td><td>(5·5·3 + 1)·10</td><td>32 × 32 × 10, 760 params</td></tr>
- <tr><td>Sheet 2 Q4: 128 × 128 × 3, 32 of 5 × 5, P 2</td><td>76 · 32</td><td>128 × 128 × 32, 2432 params; pool → 64 × 64 × 32</td></tr></table>
+ <tr><td>Sheet 4 Q3: 128 × 128 × 3, 32 of 5 × 5, P 2</td><td>76 · 32</td><td>128 × 128 × 32, 2432 params; pool → 64 × 64 × 32</td></tr></table>
  <ul><li><strong>الـ convolution</strong>: ضرب element-wise ثم جمع، من غير قلب الـ filter.</li>
  <li><strong>Max</strong> = أكبر قيمة، <strong>mean</strong> = المتوسط، <strong>sub-sampling</strong> = input وواحد لأ.</li>
  <li>مثال المحاضرة: 1 × 28 × 28 ← 26 ← 13 ← 11 ← 5 ← flatten 64 × 5 × 5 = 1600.</li></ul>
@@ -444,7 +446,7 @@ const AR=[
  <li><strong>One-vs-all</strong>: 3 classifiers طلّعوا A 0.30، B 0.72، C 0.55 ← <strong>B</strong> (مش لازم مجموعهم 1).</li></ol>`,
  example:"زي ما بتحسب نقط الثانوية وتشوف هتعدي الحد ولا لأ: z هي النقط، والحد صفر.",
  mistake:"علامة الأس: p = 1/(1 + e^(−z)). مع z = −0.5 الأس بيبقى +0.5.",
- linkback:"نفس طريقة Sheet 2 Q6 (p7).",
+ linkback:"نفس طريقة Sheet 2 Q3 (p7).",
  q:{text:"في نفس الموديل، طالب ذاكر 2 ساعة. كام assignment محتاج عشان يبقى p ≥ 0.5؟",opts:["3","2","4","1"],correct:0,why:"−4 + 1 + x2 ≥ 0 ← x2 ≥ 3."}},
 
 {id:"p15",title:"تدريب تاني: تدريب perceptron خطوة بخطوة",
@@ -456,7 +458,7 @@ const AR=[
  <p><strong>الأوزان النهائية (0، 1، 2)</strong>. توقع (3، −2): net = 0 + 3 − 4 = −1 ← <strong>0</strong>.</p>`,
  example:"زي ما تظبط وصفة أكل: بتغيّر بس لما الطعم يطلع غلط، ولما كله يعجب الناس تثبّتها.",
  mistake:"تقف بعد epoch واحد فيه تعديل. لازم epoch كامل نضيف (epoch 2 هنا).",
- linkback:"قاعدة p9، ونفس فورمة Sheet 2 Q3.",
+ linkback:"قاعدة p9، ونفس فورمة Sheet 4 Q1.",
  q:{text:"لو الـ f كانت 1 لما net ≥ 0، أول sample (2، 1) بـ w = (0، 0، 0) كان هيحصل فيه إيه؟",opts:["مفيش تعديل: net = 0 ← 1 = الـ target","نفس التعديل","w = (−1, −2, −1)","error"],correct:0,why:"net = 0 بقى يدّي 1 وده الصح. عشان كده لازم تقرا شرط الـ f في السؤال."}},
 
 {id:"p16",title:"تدريب تالت: Backprop على neuron واحد",
@@ -470,7 +472,7 @@ const AR=[
  <p><small>إضافة (مش في السلايدات): لوزن قبل الـ hidden node، بنجمع الـ error اللي راجع من كل output: ∂E/∂w1 = (Σ δ_o · w_o) · out_h(1 − out_h) · i1. في شبكة المحاضرة ده بيدّي w1 ≈ 0.14978.</small></p>`,
  example:"ترموستات أعلى من المطلوب: كل المفاتيح تقل، واللي تأثيره أكبر (x أكبر) يقل أكتر.",
  mistake:"العلامة: ŷ أكبر من y ← الأوزان (مع x موجب) تقل. لو زادت، راجع الإشارة.",
- linkback:"نفس خطوات مثال Lecture 7 و Sheet 2 Q2 (p10).",
+ linkback:"نفس خطوات مثال Lecture 7 و Sheet 4 Q2 (p10).",
  q:{text:"لو y كانت 1 بدل 0 في نفس المسألة، W1 و W2:",opts:["هيزيدوا، لأن ŷ − y سالبة","هيقلوا","مش هيتغيروا","W1 يزيد و W2 يقل"],correct:0,why:"0.7685 − 1 = −0.2315 ← gradient سالب ← W − α(سالب) بيزيد."}},
 
 {id:"p17",title:"تدريب رابع: K-means والـ linkage",
@@ -494,7 +496,7 @@ const AR=[
  <p>أول خانة: 1·1 + 2·0 + 0·0 + 1·(−1) = 0. الخانة (2، 3): 3·1 + 0·(−1) = 3. مقاس الـ map: (4 − 2) + 1 = 3، والـ pool: (3 − 2) + 1 = 2.</p>`,
  example:"زي ما تحسب كام بلاطة في أوضة: المقاس الأول، وبعدين العدد. لو غلطت في أول layer كل اللي بعده هيغلط.",
  mistake:"في Conv2 تستخدم depth 3 بدل 16. الـ filter عمقه = عمق الـ input بتاعه هو.",
- linkback:"معادلات p13 و Sheet 2 Q4 و Q5.",
+ linkback:"معادلات p13 و Sheet 4 Q3 و Q4.",
  q:{text:"في (أ)، لو Conv1 بقى stride 2 بدل 1 (وكل حاجة زي ما هي)، ناتج Conv1:",opts:["30 × 30 × 16","29 × 29 × 16","60 × 60 × 16","32 × 32 × 16"],correct:0,why:"(64 − 5)/2 + 1 = 30.5، بناخد الجزء الصحيح ← 30 (آخر خطوة مش بتكمل). الـ depth زي ما هو 16."}},
 
 {id:"p19",title:"الفخاخ: الحاجات اللي شبه بعض",
@@ -614,7 +616,7 @@ const EN=[
  <li><strong>Line</strong>: θ = [−5, 1, 1] → x1 + x2 ≥ 5 → y = 1.</li>
  <li><strong>Circle</strong>: θ = [−0.6, 0, 0, 1, 1] with x1² and x2² → x1² + x2² ≥ 0.6.</li>
  <li><strong>Odds</strong> = p/(1 − p), and log(odds) = θᵀx (any real number).</li>
- <li>Bank: credit 8000 → z = −0.06134 → p = 0.4846 → default = 0. Overweight (Sheet 2 Q6): z = 1.5 → 0.818 → 1.</li></ul>
+ <li>Bank: credit 8000 → z = −0.06134 → p = 0.4846 → default = 0. Overweight (Sheet 2 Q3): z = 1.5 → 0.818 → 1.</li></ul>
  <p>Details: ${LNK("06-logistic-regression","Lecture 6")}</p>`,
  example:"The chance of passing by hours studied: near 0 at 0 hours, near 1 at 20, and an S-curve in between.",
  mistake:"Thinking the boundary is at z = 0.5. No: h = 0.5 happens at z = 0.",
@@ -637,7 +639,7 @@ const EN=[
 {id:"p9",title:"Lecture 7: neurons, the perceptron and logic gates",
  idea:"Neuron: f(b + Σ wx). SLP: input and output only; if y' ≠ y: w = w + η(y − y')x. It solves OR / AND / NOT but not XOR → hidden layer.",
  body:`<ul><li><strong>Activations</strong>: tanh (−1 to 1), ReLU = max(0, z), sigmoid (0 to 1). Why? Non-linearity + a useful range.</li>
- <li><strong>Lecture example</strong>: final weights (−2, 2, 2) (f = 1 if net ≥ 0). <strong>Sheet 2 Q3</strong>: (0, −2, 0), and [1, 1] → 0 (f = 1 if net &gt; 0).</li></ul>
+ <li><strong>Lecture example</strong>: final weights (−2, 2, 2) (f = 1 if net ≥ 0). <strong>Sheet 4 Q1</strong>: (0, −2, 0), and [1, 1] → 0 (f = 1 if net &gt; 0).</li></ul>
  ${T_GATE}
  <p>XNOR = (x1 AND x2) OR ((NOT x1) AND (NOT x2)): the hidden layer computes the two pieces and the output ORs them.</p>
  <p>Details: ${LNK("07-ann","Lecture 7")}</p>`,
@@ -654,7 +656,7 @@ const EN=[
  ${T_CHAIN}
  <ul><li><strong>One neuron</strong> (x = 2, 3): ŷ ≈ 0.69 → W1 = 0.51326, W2 = −0.38011.</li>
  <li><strong>2-2-2 network</strong>: out_o1 = 0.75136507, E = 0.298371109, w5 = 0.4 − 0.5(0.082167041) = 0.35891648.</li>
- <li><strong>Sheet 2 Q2</strong>: out ≈ 0.7537, E ≈ 0.2766, w5 ≈ 0.3916, w6 ≈ 0.4416.</li></ul>
+ <li><strong>Sheet 4 Q2</strong>: out ≈ 0.7537, E ≈ 0.2766, w5 ≈ 0.3916, w6 ≈ 0.4416.</li></ul>
  <p>For a weight from hidden to output, "its input" = the hidden node's <strong>out</strong> (not its net).</p>`,
  example:"A football team loses: you ask how much each player contributed to the mistake and correct each by that much. That is the gradient.",
  mistake:"Forgetting ŷ(1 − ŷ), or multiplying by net instead of out.",
@@ -671,7 +673,9 @@ const EN=[
  ${T_DIST}
  <ul><li><strong>Lecture's k-means</strong> (K = 2): {1, 4, 5, 6} and {2, 3}; centroids (183.5, 72.25) and (169, 58).</li>
  <li><strong>Lecture's hierarchical</strong> (single): A-C at 1.00, D-E at 1.41, AC-B at 2.00, all at 5.10 → (((A, C), B), (D, E)).</li>
- <li>In a dendrogram, the lower the merge, the more similar the groups.</li></ul>
+ <li>In a dendrogram, the lower the merge, the more similar the groups.</li>
+ <li><strong>Choosing K</strong>: elbow = WCSS (sum of squared distances to the centroid), take the K after which it improves little. Silhouette = (b − a)/max(a, b), from −1 to 1, larger is better: a is inside the cluster, b is to the nearest other cluster.</li>
+ <li>Full problems: ${LNK("r07-solved-sheets","Sheet 3 solved")}.</li></ul>
  <p>Applications: document classification, customer segmentation, cyber profiling, image segmentation. Details: ${LNK("08-clustering","Lecture 8")}</p>`,
  example:"A clothes shop splitting customers' heights and weights into S, M, L: k-means with K = 3.",
  mistake:"\"K-means always converges\" ≠ \"to the best answer\". It can stop at a local optimum.",
@@ -699,7 +703,7 @@ const EN=[
  <tr><td>7, F 3, S 2</td><td>(7 − 3)/2 + 1</td><td>3</td></tr>
  <tr><td>7, F 3, S 1, P 1</td><td>(7 + 2 − 3)/1 + 1</td><td>7</td></tr>
  <tr><td>32 × 32 × 3, ten 5 × 5, P 2</td><td>(5·5·3 + 1)·10</td><td>32 × 32 × 10, 760 params</td></tr>
- <tr><td>Sheet 2 Q4: 128 × 128 × 3, 32 of 5 × 5, P 2</td><td>76 · 32</td><td>128 × 128 × 32, 2432 params; pool → 64 × 64 × 32</td></tr></table>
+ <tr><td>Sheet 4 Q3: 128 × 128 × 3, 32 of 5 × 5, P 2</td><td>76 · 32</td><td>128 × 128 × 32, 2432 params; pool → 64 × 64 × 32</td></tr></table>
  <ul><li><strong>Convolution</strong>: element-wise multiply, then sum, without flipping the filter.</li>
  <li><strong>Max</strong> = largest value, <strong>mean</strong> = average, <strong>sub-sampling</strong> = keep every other input.</li>
  <li>Lecture example: 1 × 28 × 28 → 26 → 13 → 11 → 5 → flatten 64 × 5 × 5 = 1600.</li></ul>
@@ -721,7 +725,7 @@ const EN=[
  <li><strong>One-vs-all</strong>: three classifiers say A 0.30, B 0.72, C 0.55 → <strong>B</strong> (they need not sum to 1).</li></ol>`,
  example:"Like adding up points and checking whether you pass the bar: z is the points, and the bar is zero.",
  mistake:"The sign of the exponent: p = 1/(1 + e^(−z)). With z = −0.5 the exponent becomes +0.5.",
- linkback:"The same method as Sheet 2 Q6 (p7).",
+ linkback:"The same method as Sheet 2 Q3 (p7).",
  q:{text:"Same model: a student studied 2 hours. How many assignments are needed for p ≥ 0.5?",opts:["3","2","4","1"],correct:0,why:"−4 + 1 + x2 ≥ 0 → x2 ≥ 3."}},
 
 {id:"p15",title:"Practice 2: training a perceptron step by step",
@@ -733,7 +737,7 @@ const EN=[
  <p><strong>Final weights (0, 1, 2)</strong>. Predict (3, −2): net = 0 + 3 − 4 = −1 → <strong>0</strong>.</p>`,
  example:"Like tuning a recipe: you change it only when the taste is wrong, and freeze it once everyone is happy.",
  mistake:"Stopping after an epoch that contained an update. You need one clean epoch (epoch 2 here).",
- linkback:"The rule in p9, and the same layout as Sheet 2 Q3.",
+ linkback:"The rule in p9, and the same layout as Sheet 4 Q1.",
  q:{text:"If f were 1 when net ≥ 0, what would happen at the first sample (2, 1) with w = (0, 0, 0)?",opts:["No update: net = 0 → 1 = the target","The same update","w = (−1, −2, −1)","An error"],correct:0,why:"net = 0 now gives 1, which is right. That is why you must read f's condition in the question."}},
 
 {id:"p16",title:"Practice 3: backprop on one neuron",
@@ -747,7 +751,7 @@ const EN=[
  <p><small>Extra (not on the slides): for a weight before the hidden node, add up the error coming back from every output: ∂E/∂w1 = (Σ δ_o · w_o) · out_h(1 − out_h) · i1. In the lecture's network this gives w1 ≈ 0.14978.</small></p>`,
  example:"A thermostat running too hot: every knob turns down, and the one with more effect (larger x) turns down more.",
  mistake:"The sign: ŷ above y → weights (with positive x) go down. If they went up, recheck the sign.",
- linkback:"The same steps as Lecture 7's example and Sheet 2 Q2 (p10).",
+ linkback:"The same steps as Lecture 7's example and Sheet 4 Q2 (p10).",
  q:{text:"If y were 1 instead of 0 in this problem, W1 and W2 would:",opts:["Increase, because ŷ − y is negative","Decrease","Not change","W1 up and W2 down"],correct:0,why:"0.7685 − 1 = −0.2315 → negative gradient → W − α(negative) increases."}},
 
 {id:"p17",title:"Practice 4: k-means and linkage",
@@ -771,7 +775,7 @@ const EN=[
  <p>First cell: 1·1 + 2·0 + 0·0 + 1·(−1) = 0. Cell (2, 3): 3·1 + 0·(−1) = 3. Map size: (4 − 2) + 1 = 3; pool: (3 − 2) + 1 = 2.</p>`,
  example:"Like counting tiles in a room: get the size first, then the count. One slip in the first layer breaks everything after it.",
  mistake:"Using depth 3 instead of 16 in Conv2. A filter is as deep as its own input.",
- linkback:"The formulas in p13, and Sheet 2 Q4 and Q5.",
+ linkback:"The formulas in p13, and Sheet 4 Q3 and Q4.",
  q:{text:"In (a), if Conv1 used stride 2 instead of 1 (nothing else changes), its output would be:",opts:["30 × 30 × 16","29 × 29 × 16","60 × 60 × 16","32 × 32 × 16"],correct:0,why:"(64 − 5)/2 + 1 = 30.5; keep the whole part → 30 (the last step doesn't fit). Depth stays 16."}},
 
 {id:"p19",title:"The traps: things that look alike",
@@ -805,9 +809,9 @@ number:4,
 math:true,
 meta:{
  ar:{title:"مراجعة الفاينال · Machine Learning",sub:"Lectures 1-9 · ملخص كل محاضرة + 5 مسائل تدريب محلولة · شرح بالعامية والمصطلحات بالإنجليزي",
-     foot:'الملخصات من صفحات المحاضرات و <span class="en">Sheets 1-2</span> و <span class="en">Midterm Revision</span>. مسائل التدريب (p14 لـ p18) من عندنا، مش من المنهج.'},
+     foot:'الملخصات من صفحات المحاضرات و <span class="en">Sheets 1-4</span> و <span class="en">Midterm Revision</span>. مسائل التدريب (p14 لـ p18) من عندنا، مش من المنهج.'},
  en:{title:"Machine Learning · Final Review",sub:"Lectures 1-9 · every lecture summarised + 5 solved practice problems · study guide",
-     foot:'Summaries from the lecture pages, Sheets 1-2 and the <span class="en">Midterm Revision</span> file. The practice problems (p14 to p18) are ours, not from the course.'}
+     foot:'Summaries from the lecture pages, Sheets 1-4 and the <span class="en">Midterm Revision</span> file. The practice problems (p14 to p18) are ours, not from the course.'}
 },
 parts:{ar:AR,en:EN},
 drills:{
@@ -876,7 +880,7 @@ en:[
 glossary:[],
 tables:[
  {title:{ar:"كل المعادلات في مكان واحد",en:"Every formula in one place"},head:{ar:["الموضوع","المعادلة"],en:["Topic","Formula"]},en:[0,1],
-  rows:[["Euclidean","√Σ(x − y)²"],["Min-max","(X − min)/(max − min)"],["F1","2PR/(P + R)"],["Entropy","−Σ p log₂ p"],["Information gain","Entropy(S) − Σ |Sv|/|S| · Entropy(Sv)"],["Naive Bayes","argmax P(C) · Π P(xᵢ|C)"],["Linear cost","(1/2m) Σ(h − y)²"],["GD update","θj −= (α/m) Σ(h − y)xj"],["Sigmoid","1/(1 + e^(−z))"],["Log loss","−(1/m) Σ[y log h + (1 − y) log(1 − h)]"],["Perceptron","w += η(y − y')x"],["Backprop","(ŷ − y) · ŷ(1 − ŷ) · input"],["Θ size","s(j+1) × (s(j) + 1)"],["Conv / pool output","(N + 2P − F)/S + 1"],["Conv parameters","(F·F·D + 1) × filters"]]}
+  rows:[["Euclidean","√Σ(x − y)²"],["Min-max","(X − min)/(max − min)"],["F1","2PR/(P + R)"],["Entropy","−Σ p log₂ p"],["Information gain","Entropy(S) − Σ |Sv|/|S| · Entropy(Sv)"],["Naive Bayes","argmax P(C) · Π P(xᵢ|C)"],["Linear cost","(1/2m) Σ(h − y)²"],["GD update","θj −= (α/m) Σ(h − y)xj"],["Sigmoid","1/(1 + e^(−z))"],["Log loss","−(1/m) Σ[y log h + (1 − y) log(1 − h)]"],["WCSS (elbow)","Σ ‖x − centroid‖²"],["Silhouette","(b − a)/max(a, b)"],["Perceptron","w += η(y − y')x"],["Backprop","(ŷ − y) · ŷ(1 − ŷ) · input"],["Θ size","s(j+1) × (s(j) + 1)"],["Conv / pool output","(N + 2P − F)/S + 1"],["Conv parameters","(F·F·D + 1) × filters"]]}
 ]
 };
 

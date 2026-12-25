@@ -201,7 +201,7 @@ const CARDS = [
 ["L6","Why take the log of the likelihood?","Easier to differentiate, and log is **monotone** so the minimum stays in the same place."],
 ["L6","GD for logistic vs linear regression","Same form: θj −= (α/m) Σ(h − y)xj. Only **h** differs (sigmoid)."],
 ["L6","One-vs-all","K classes → **K binary classifiers** (class k vs the rest). Predict the class with the largest h: winner takes all."],
-["L6","Sheet 2 Q6 (height 70, weight 100)","z = −6 + 0.05·70 + 0.04·100 = 1.5 → p ≈ **0.818** → overweight (1)."],
+["L6","Sheet 2 Q3 (height 70, weight 100)","z = −6 + 0.05·70 + 0.04·100 = 1.5 → p ≈ **0.818** → overweight (1)."],
 
 /* ---------------- Lecture 7 ---------------- */
 ["L7","What a neuron computes","z = f(b + Σ xᵢwᵢ): weighted sum + bias, then an activation function."],
@@ -210,7 +210,7 @@ const CARDS = [
 ["L7","Single layer perceptron","One input layer + one output layer, **no hidden layers**."],
 ["L7","Perceptron update rule","Only if y' ≠ y: **w = w + η(y − y')x**, with x0 = 1 for the bias weight."],
 ["L7","Lecture's perceptron example: final weights","**(−2, 2, 2)**. One update, at sample 3 (f = 1 if net ≥ 0, else −1)."],
-["L7","Sheet 2 Q3","Final weights **(0, −2, 0)**; [1, 1] → net = −2 → class **0** (f = 1 only if net > 0)."],
+["L7","Sheet 4 Q1","Final weights **(0, −2, 0)**; [1, 1] → net = −2 → class **0** (f = 1 only if net > 0)."],
 ["L7","OR, AND, NOT weights (bias first)","OR: −10, 20, 20 · AND: −30, 20, 20 · NOT: 10, −20."],
 ["L7","Why can't one perceptron do XOR?","It is **not linearly separable**: no single line splits the two classes. You need a hidden layer."],
 ["L7","XNOR with a hidden layer","a1 = x1 AND x2, a2 = (NOT x1) AND (NOT x2), output = **a1 OR a2**."],
@@ -222,7 +222,7 @@ const CARDS = [
 ["L7","One-neuron example (x = 2, 3; W = 0.5, −0.4; b = 1; y = 1; α = 0.1)","z = 0.8, ŷ ≈ 0.69 → W1 = **0.51326**, W2 = **−0.38011**."],
 ["L7","2-2-2 network: new w5","∂E/∂w5 = 0.7414 × 0.1868 × 0.5933 = 0.0822 → w5 = 0.4 − 0.5(0.0822) = **0.3589**."],
 ["L7","net vs out","net = weighted sum + bias. out = sigmoid(net). The next layer receives **out**."],
-["L7","Sheet 2 Q2","out ≈ 0.7537, E ≈ 0.2766, w5 ≈ **0.3916**, w6 ≈ **0.4416** (η = 0.1)."],
+["L7","Sheet 4 Q2","out ≈ 0.7537, E ≈ 0.2766, w5 ≈ **0.3916**, w6 ≈ **0.4416** (η = 0.1)."],
 
 /* ---------------- Lecture 8 ---------------- */
 ["L8","Clustering","**Unsupervised**: group similar points. Similar inside a cluster, different from other clusters. No labels."],
@@ -263,8 +263,18 @@ const CARDS = [
 ["L9","Max, mean, sub-sampling","Largest value of the block · average of the block · keep every other input. **No parameters**, depth unchanged."],
 ["L9","The two halves of a CNN","**Feature extraction** (conv + ReLU + pooling), then **classification** (flatten → fully connected → softmax)."],
 ["L9","Lecture's 1 × 28 × 28 example","26 → 13 → 11 → 5, then flatten 64 × 5 × 5 = **1600**."],
-["L9","Sheet 2 Q4","128 × 128 × 32, **2432** parameters, then 64 × 64 × 32 after pooling."],
-["L9","Sheet 2 Q5","Convolution → [−1 4 1; −2 1 1; −2 1 1]. Average pooling → [3.5 3.25; 2.5 2]."]
+["L9","Sheet 4 Q3","128 × 128 × 32, **2432** parameters, then 64 × 64 × 32 after pooling."],
+["L9","Sheet 4 Q4","Convolution → [−1 4 1; −2 1 1; −2 1 1]. Average pooling → [3.5 3.25; 2.5 2]."],
+["L8","Four main types of unsupervised learning","Clustering, dimensionality reduction, association rule mining, anomaly detection."],
+["L8","Intra- vs inter-cluster similarity","Good clustering: **high intra** (inside a cluster) and **low inter** (between clusters)."],
+["L8","WCSS formula","Sum over all points of the **squared** distance to their own centroid."],
+["L8","The elbow method","Plot WCSS against K. Take the K after which it improves only a little, **not** the lowest WCSS."],
+["L8","Silhouette formula","s = (b − a) / max(a, b). a = mean distance inside its cluster, b = lowest mean distance to another cluster."],
+["L8","Reading a silhouette value","Near **+1** well placed, near **0** on the boundary, **negative** probably in the wrong cluster."],
+["L8","Elbow vs silhouette","Elbow: compactness only, read by eye. Silhouette: compactness **and separation**, take the highest average."],
+["L6","GD by hand for logistic: the 4 steps","1 h = g(z) · 2 J with **ln** · 3 update every θj with (α/m) Σ(h − y)xj · 4 recompute h and J."],
+["L6","All weights zero in logistic regression","z = 0, h = 0.5 for every point, J = ln 2 = **0.693**."],
+["L5","Why does a large feature's weight move most?","Its gradient is multiplied by x. **Feature scaling** fixes it (not applied to x0)."],
 ];
 
 /* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
@@ -361,7 +371,7 @@ const QUIZ = [
 ["L7","ŷ = 0.6, y = 0, x = 1. ∂L/∂W =",["0.144","0.24","0.6","−0.144"],"0.6 × 0.24 × 1."],
 ["L7","∂L/∂W = −0.2, α = 0.5, W = 1. New W:",["1.1","0.9","0.8","1.2"],"1 − 0.5(−0.2)."],
 ["L7","Backpropagation computes gradients using:",["The chain rule","Majority vote","Bayes' rule","Random search"],"From output back to input."],
-["L7","Sheet 2 Q3: the class of [1, 1]:",["0","1","Tie","−1"],"net = −2 ≤ 0."],
+["L7","Sheet 4 Q1: the class of [1, 1]:",["0","1","Tie","−1"],"net = −2 ≤ 0."],
 ["L8","Clustering is:",["Unsupervised","Supervised","Reinforcement","Regression"],"No labels."],
 ["L8","The new centroid in k-means is:",["The mean of the cluster's points","The point nearest the centre","A random point","The largest point"],"It need not be a data point."],
 ["L8","A cluster holds (1, 3) and (5, 7). Centroid:",["(3, 5)","(6, 10)","(4, 4)","(1, 7)"],"Mean of each coordinate."],
@@ -389,7 +399,15 @@ const QUIZ = [
 ["L9","Pooling a 12 × 12 × 8 map (2 × 2, stride 2) gives:",["6 × 6 × 8","6 × 6 × 4","12 × 12 × 4","6 × 6 × 2"],"Depth never changes."],
 ["L9","The property that justifies pooling:",["Subsampling doesn't change the object","Patterns are small","Patterns repeat","Images have 3 channels"],"Property 3."],
 ["L9","Flattening 7 × 7 × 64 gives:",["3136","448","49","4096"],"49 × 64."],
-["L9","Softmax on the last layer gives:",["Class probabilities that sum to 1","Feature maps","A binary step","Distances"],"Horse 0.2, zebra 0.7, dog 0.1."]
+["L9","Softmax on the last layer gives:",["Class probabilities that sum to 1","Feature maps","A binary step","Distances"],"Horse 0.2, zebra 0.7, dog 0.1."],
+["L8","A cluster holds 2, 4, 6. Its WCSS:",["8","4","12","0"],"Centre 4: 4 + 0 + 4."],
+["L8","WCSS for K = 1..5 is 900, 230, 18, 12, 6. Choose K =",["3","5","2","1"],"After 3 the drops are only 6 and 6."],
+["L8","a(i) = 2, b(i) = 10. Silhouette:",["0.8","0.2","−0.8","8"],"(10 − 2)/10."],
+["L8","A point's silhouette is −0.4. It is:",["Probably in the wrong cluster","Well placed","Exactly on the boundary","A centroid"],"b is smaller than a."],
+["L8","Best clustering by silhouette has:",["The highest average s","The lowest average s","An average of 0","The most clusters"],"Close to 1 is best."],
+["L6","Logistic regression with all θ = 0. The starting log-loss:",["0.693","0","0.5","1"],"−ln 0.5 for every point."],
+["L6","Logistic GD: points (2,1)→1 and (0,0)→0, θ = (0,1,1), α = 0.5. J goes:",["0.37 to 0.344","0.344 to 0.37","0.693 to 0","1 to 0.5"],"The lecture's example: the cost falls."],
+["L5","Feature scaling is not applied to:",["x0 = 1","Age","Area","Number of rooms"],"x0 is a constant."],
 ];
 
 /* ---------------- engine ---------------- */

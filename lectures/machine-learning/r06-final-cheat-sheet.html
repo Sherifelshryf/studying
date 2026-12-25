@@ -112,7 +112,7 @@ th{font-size:.95em}
 θ1 := θ1 − (α/m) Σ (h − y)·x</pre>
 <p>Slope + → θ ↓; slope − → θ ↑. α big → overshoot / diverge; small → slow. Rates 0.001, 0.003, <b>0.01 (default)</b>, 0.03, 0.1, 0.3. Plot J vs iterations: must fall, else <b>decrease α</b>. Random search = bad; follow the gradient.</p></div>
 <div class="b h5c"><h3>Variants, matrix, multivariate</h3>
-<p><b>Batch</b>: 1 update per epoch, memory-heavy. <b>SGD</b>: per example, noisy, may escape local minima. <b>Mini-batch</b>: 32/64/128/256, most used in DL. x0 = 1, hθ = θᵀx: [1 x]·[θ0; θ1]; h = −7 + 3x on 21, 31, 45, 11 → 56, 86, 128, 26. Multivariate: m examples, n features, xⱼ⁽ⁱ⁾ = feature j of example i; θj −= (α/m)Σ(h − y)xⱼ. Feature scaling to −1…1 (not x0).</p></div>
+<p><b>Batch</b>: 1 update per epoch, memory-heavy. <b>SGD</b>: per example, noisy, may escape local minima. <b>Mini-batch</b>: 32/64/128/256, most used in DL. x0 = 1, hθ = θᵀx: [1 x]·[θ0; θ1]; h = −7 + 3x on 21, 31, 45, 11 → 56, 86, 128, 26. Multivariate: m examples, n features, xⱼ⁽ⁱ⁾ = feature j of example i; θj −= (α/m)Σ(h − y)xⱼ. Feature scaling to −1…1 (not x0): large features get large gradients. Sheet 2 Q2: J 5.794 → .5845 → .5698; θ (.0336, .1114, .0698, .29) → (.0387, .1220, .0743, .2900).</p></div>
 
 <!-- ================= LECTURE 6 ================= -->
 <div class="wk w8">LEC 6 · Logistic regression</div>
@@ -128,7 +128,8 @@ y=0: cost −log(1−h)   (h→1: ∞)
 θj := θj − (α/m) Σ (h − y)·xj</pre>
 <p>Same update as linear; only h differs. <b>One-vs-all</b>: K classes → K binary classifiers → argmax h (winner takes all; scores need not sum to 1).</p></div>
 <div class="b h8c"><h3>Worked</h3>
-<p>Bank (8000): z = 0.73257 − 9.9238e−5·8000 = −0.06134 → <b>0.4846 → 0</b>. Sheet 2 Q6 (70, 100): z = −6 + 3.5 + 4 = 1.5 → <b>0.818 → 1</b>.</p></div>
+<p>Bank (8000): z = 0.73257 − 9.9238e−5·8000 = −0.06134 → <b>0.4846 → 0</b>. Sheet 2 Q3 (70, 100): z = −6 + 3.5 + 4 = 1.5 → <b>0.818 → 1</b>.</p>
+<p>GD, slide: (2,1)→1, (0,0)→0, θ (0,1,1), α .5 → <b>(−.1131, 1.0237, 1.0119)</b>, J .37 → .344 (use <b>ln</b>). Sheet 2 Q4: θ 0 → (0, .25, .3125) → (−.1356, .1049, .2531); J .693 → .614 → .562; (3, 2) → <b>.665 → 1</b>.</p></div>
 
 <!-- ================= LECTURE 7 ================= -->
 <div class="wk w9">LEC 7 · Neural networks</div>
@@ -137,7 +138,7 @@ y=0: cost −log(1−h)   (h→1: ∞)
 <table><tr><td>Sigmoid</td><td>1/(1 + e^(−z))</td><td>0…1</td></tr><tr><td>Tanh</td><td>(e^z − e^−z)/(e^z + e^−z)</td><td>−1…1</td></tr><tr><td>ReLU</td><td>max(0, z)</td><td>0…∞</td></tr></table></div>
 <div class="b h9c"><h3>Single layer perceptron</h3>
 <p>Input + output, <b>no hidden</b>. x0 = 1. Only when y' ≠ y: <b>w := w + η(y − y')x</b>. Stop after one clean epoch. Read f: net ≥ 0 or net &gt; 0?</p>
-<p>Lecture: (1,3)+, (−1,2)+, (−1,−1)−, (−2,−3)−, f = 1 if net ≥ 0 → <b>(−2, 2, 2)</b>. Sheet 2 Q3: w (0,−1,1), f = 1 if net &gt; 0 → (1,−2,0) → <b>(0,−2,0)</b>; [1,1] → −2 → <b>0</b>.</p></div>
+<p>Lecture: (1,3)+, (−1,2)+, (−1,−1)−, (−2,−3)−, f = 1 if net ≥ 0 → <b>(−2, 2, 2)</b>. Sheet 4 Q1: w (0,−1,1), f = 1 if net &gt; 0 → (1,−2,0) → <b>(0,−2,0)</b>; [1,1] → −2 → <b>0</b>.</p></div>
 <div class="b h9c"><h3>Gates (bias, w1, w2)</h3>
 <p>g(b + w1·x1 + w2·x2)</p><table><tr><td>OR</td><td>−10, 20, 20</td></tr><tr><td>AND</td><td>−30, 20, 20</td></tr><tr><td>NOT x1</td><td>10, −20</td></tr><tr><td>NOT x1 AND NOT x2</td><td>10, −20, −20</td></tr></table><p><b>XOR / XNOR</b>: not linearly separable → hidden layer. XNOR = (x1 AND x2) OR (NOT x1 AND NOT x2).</p></div>
 <div class="b h9c"><h3>Architecture</h3>
@@ -150,7 +151,7 @@ W := W − α · ∂L/∂W</pre>
 <p>Hidden → output weight: x is the hidden <b>out</b>, not net.</p>
 <p><b>One neuron</b>: x (2,3), W (.5,−.4), b 1, y 1, α .1: z .8, ŷ .69, −.31 · .2139 · x → W1 <b>.51326</b>, W2 <b>−.38011</b>.</p>
 <p><b>2-2-2 net</b> (i .05, .10; b .35, .60; t .01, .99; α .5): net_h1 .3775 → .59327; out_h2 .59688; out_o1 .75137, out_o2 .77293; E .29837. ∂E/∂w5 = .74137 · .18682 · .59327 = .08217 → <b>w5 .35892</b>, w6 .40867, w7 .51130, w8 .56137.</p>
-<p><b>Sheet 2 Q2</b> (η .1): h .6094, .6106; out <b>.7537</b>; E <b>.2766</b>; δ .1381 → w5 <b>.3916</b>, w6 <b>.4416</b>.</p></div>
+<p><b>Sheet 4 Q2</b> (η .1): h .6094, .6106; out <b>.7537</b>; E <b>.2766</b>; δ .1381 → w5 <b>.3916</b>, w6 <b>.4416</b>.</p></div>
 
 <!-- ================= LECTURE 8 ================= -->
 <div class="wk w10">LEC 8 · Clustering</div>
@@ -165,6 +166,11 @@ W := W − α · ∂L/∂W</pre>
 <div class="b h10c"><h3>Hierarchical</h3>
 <p>Each point a cluster → merge the <b>smallest</b> distance → update matrix → repeat → dendrogram (lower merge = more similar). Linkage when updating: <b>single min, complete max, average mean</b>.</p>
 <p>Lecture (single): A-C 1.00, D-E 1.41, AC-B 2.00, all 5.10 → <b>(((A,C),B),(D,E))</b>. + no K, dendrogram. − heavy, sensitive to metric and linkage.</p></div>
+<div class="b h10c"><h3>Choosing K</h3>
+<pre>WCSS = Σ ‖x − its centroid‖²
+s(i) = (b − a) / max(a, b)</pre>
+<p><b>Elbow</b>: plot WCSS vs K (falls as K rises), take the K after which it improves little, not the lowest. <b>Silhouette</b> −1…1: a = mean distance inside its cluster (exclude itself), b = lowest mean to another cluster. +1 good, 0 boundary, negative wrong cluster. Highest average wins.</p>
+<p><b>Sheet 3</b>: Q1 {P1–P4} (2, 2), {P5–P8} (6.25, 5.5), WSSE <b>17.75</b>. Q2 I <b>0.619</b> &gt; II 0.497. Q3 895.5, 234, <b>18</b>, 12, 6 → K = 3. Q4 complete: AB 1.00, DF 1.41, C-DF 2.24, E-AB 3.16, all 7.21 (single: last two 3.00, 4.00).</p></div>
 
 <!-- ================= LECTURE 9 ================= -->
 <div class="wk w11">LEC 9 · Deep learning &amp; CNN</div>
@@ -179,10 +185,10 @@ Depth  = number of filters
 Params = (F·F·D_in + 1) × filters
 Pool   : no params, depth same
 Same size (S=1): P = (F − 1)/2</pre>
-<table><tr><td>7, F3, S1 / S2 / P1</td><td>5 / 3 / 7</td></tr><tr><td>32×32×3, 6 of 5×5</td><td>28×28×6</td></tr><tr><td>32×32×3, 10 of 5×5, P2</td><td>32×32×10, <b>760</b></td></tr><tr><td>S2 Q4: 128×128×3, 32 of 5×5, P2</td><td>128×128×32, <b>2432</b>; pool 64×64×32</td></tr></table>
+<table><tr><td>7, F3, S1 / S2 / P1</td><td>5 / 3 / 7</td></tr><tr><td>32×32×3, 6 of 5×5</td><td>28×28×6</td></tr><tr><td>32×32×3, 10 of 5×5, P2</td><td>32×32×10, <b>760</b></td></tr><tr><td>S4 Q3: 128×128×3, 32 of 5×5, P2</td><td>128×128×32, <b>2432</b>; pool 64×64×32</td></tr></table>
 <p>1×28×28 → 26 → 13 → 11 → 5 (3×3 pool, S2) → 64·5·5 = <b>1600</b>. Params per filter 10, then 3·3·32 + 1 = 289.</p></div>
-<div class="b h11c"><h3>Pooling &amp; Sheet 2 Q5</h3>
-<p>Block [[1,3],[6,2]]: max 6, mean 3, sub-sampling 1. Q5: conv <b>[−1 4 1 / −2 1 1 / −2 1 1]</b>; average pool <b>[3.5 3.25 / 2.5 2]</b>.</p></div>
+<div class="b h11c"><h3>Pooling &amp; Sheet 4 Q4</h3>
+<p>Block [[1,3],[6,2]]: max 6, mean 3, sub-sampling 1. S4 Q4: conv <b>[−1 4 1 / −2 1 1 / −2 1 1]</b>; average pool <b>[3.5 3.25 / 2.5 2]</b>.</p></div>
 
 <!-- ================= EXAM PROBLEMS ================= -->
 <div class="wk w7">MIDTERM REVISION PROBLEMS · answers</div>

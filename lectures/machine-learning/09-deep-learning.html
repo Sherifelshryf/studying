@@ -190,7 +190,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <script>
 /* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
 /* Machine Learning · Lecture 9 · Introduction to Deep Learning (CNN) (Fall 2025)
-   Source: "Lec 9 - Introduction to Deep learning.pdf" (57 slides) + Sheet 2 (Q4, Q5). */
+   Source: "Lec 9 - Introduction to Deep learning.pdf" (57 slides) + Sheet 4 (Q3, Q4). */
 
 const M=(rows,cls="")=>`<table dir="ltr" class="mat ${cls}">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 const X6=[[1,0,0,0,0,1],[0,1,0,0,1,0],[0,0,1,1,0,0],[1,0,0,0,1,0],[0,1,0,0,1,0],[0,0,1,0,1,0]];
@@ -355,7 +355,7 @@ const AR=[
  linkback:"معادلات p8 و p9.",
  q:{text:"عدد الـ parameters الكلي في Conv1 (32 filter):",opts:["320","10","288","32"],correct:0,why:"10 × 32."}},
 
-{id:"p12",title:"مسألة Sheet 2 Q4: CNN sizes",
+{id:"p12",title:"مسألة Sheet 4 Q3: CNN sizes",
  idea:"Input 128 × 128 × 3، CONV1: 32 filter 5 × 5، stride 1، pad 2 ← 128 × 128 × 32. Parameters = (5·5·3 + 1) × 32 = 2432. POOL1 2 × 2 stride 2 ← 64 × 64 × 32.",
  body:`<p><span class="qt">The first layer (CONV1): 32- 5×5 filters applied at stride 1 with a padding of 2, and the input image size is 128×128×3. The second layer (POOL1): 2×2 filters applied at stride 2.</span></p>
  <h3>الحل (حسابنا)</h3>
@@ -367,7 +367,7 @@ const AR=[
  linkback:"p8 و p9.",
  q:{text:"لو CONV1 كان pad 0، الـ output:",opts:["124 × 124 × 32","128 × 128 × 32","126 × 126 × 32","124 × 124 × 3"],correct:0,why:"(128 − 5)/1 + 1 = 124."}},
 
-{id:"p13",title:"مسألة Sheet 2 Q5: Convolution و Average Pooling",
+{id:"p13",title:"مسألة Sheet 4 Q4: Convolution و Average Pooling",
  idea:"A) صورة 5 × 5 مع filter [[1, 0, −1]] × 3 (vertical edge)، padding 0، stride 1 ← output 3 × 3 = [[−1, 4, 1], [−2, 1, 1], [−2, 1, 1]]. B) Average pooling 2 × 2 stride 2 على 4 × 4 ← [[3.5, 3.25], [2.5, 2]].",
  body:`<h3>A) Convolution (الحل حسابنا)</h3>
  ${ROW(CAP("Image 5 × 5",M(IMG5)),CAP("Filter",M(KV)),CAP("Output 3 × 3",M(OUT5)))}
@@ -534,7 +534,7 @@ const EN=[
  linkback:"The formulas of p8 and p9.",
  q:{text:"Total parameters in Conv1 (32 filters):",opts:["320","10","288","32"],correct:0,why:"10 × 32."}},
 
-{id:"p12",title:"Sheet 2 Q4: CNN sizes",
+{id:"p12",title:"Sheet 4 Q3: CNN sizes",
  idea:"Input 128 × 128 × 3, CONV1: 32 filters 5 × 5, stride 1, pad 2 → 128 × 128 × 32. Parameters = (5·5·3 + 1) × 32 = 2432. POOL1 2 × 2 stride 2 → 64 × 64 × 32.",
  body:`<p><span class="qt">The first layer (CONV1): 32- 5×5 filters applied at stride 1 with a padding of 2, and the input image size is 128×128×3. The second layer (POOL1): 2×2 filters applied at stride 2.</span></p>
  <h3>Solution (ours)</h3>
@@ -546,7 +546,7 @@ const EN=[
  linkback:"p8 and p9.",
  q:{text:"If CONV1 had pad 0, the output would be:",opts:["124 × 124 × 32","128 × 128 × 32","126 × 126 × 32","124 × 124 × 3"],correct:0,why:"(128 − 5)/1 + 1 = 124."}},
 
-{id:"p13",title:"Sheet 2 Q5: convolution and average pooling",
+{id:"p13",title:"Sheet 4 Q4: convolution and average pooling",
  idea:"A) A 5 × 5 image with the filter [[1, 0, −1]] × 3 (vertical edge), padding 0, stride 1 → 3 × 3 output [[−1, 4, 1], [−2, 1, 1], [−2, 1, 1]]. B) Average pooling 2 × 2, stride 2, on a 4 × 4 map → [[3.5, 3.25], [2.5, 2]].",
  body:`<h3>A) Convolution (our solution)</h3>
  ${ROW(CAP("Image 5 × 5",M(IMG5)),CAP("Filter",M(KV)),CAP("Output 3 × 3",M(OUT5)))}
@@ -569,10 +569,10 @@ math:true,
 meta:{
  ar:{title:"مذاكرة Machine Learning · Lecture 9",
      sub:"Introduction to Deep Learning و CNN · Fall 2025 · شرح بالعامية والمصطلحات بالإنجليزي",
-     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 9: Introduction to Deep Learning</span>، ومسائل <span class="en">Sheet 2 Q4, Q5</span>.'},
+     foot:'المحتوى مأخوذ من سلايدات <span class="en">Lecture 9: Introduction to Deep Learning</span>، ومسائل <span class="en">Sheet 4 Q3, Q5</span>.'},
  en:{title:"Machine Learning · Lecture 9",
      sub:"Introduction to deep learning and CNNs · Fall 2025 · study guide",
-     foot:'Content from the <span class="en">Lecture 9: Introduction to Deep Learning</span> slides, plus <span class="en">Sheet 2 Q4 and Q5</span>.'}
+     foot:'Content from the <span class="en">Lecture 9: Introduction to Deep Learning</span> slides, plus <span class="en">Sheet 4 Q3 and Q4</span>.'}
 },
 parts:{ar:AR,en:EN},
 drills:{
@@ -598,8 +598,8 @@ ar:[
  {text:"Mean pooling على [[1, 3], [6, 2]]:",opts:["3","6","1","12"],correct:0,part:"p9",why:"12/4."},
  {text:"بعد آخر pooling في CNN:",opts:["Flatten ثم Fully connected","Conv تاني دايماً","Clustering","مفيش حاجة"],correct:0,part:"p10",why:"classification."},
  {text:"المثال 1 × 28 × 28: الـ flatten:",opts:["1600","784","3200","800"],correct:0,part:"p11",why:"64 × 5 × 5."},
- {text:"Sheet 2 Q4: parameters في CONV1:",opts:["2432","2400","800","76"],correct:0,part:"p12",why:"76 × 32."},
- {text:"Sheet 2 Q5A: حجم الـ output:",opts:["3 × 3","5 × 5","2 × 2","4 × 4"],correct:0,part:"p13",why:"(5 − 3) + 1."}],
+ {text:"Sheet 4 Q3: parameters في CONV1:",opts:["2432","2400","800","76"],correct:0,part:"p12",why:"76 × 32."},
+ {text:"Sheet 4 Q4A: حجم الـ output:",opts:["3 × 3","5 × 5","2 × 2","4 × 4"],correct:0,part:"p13",why:"(5 − 3) + 1."}],
 en:[
  {text:"Deep learning is:",opts:["A subset of ML using many-layered neural networks","Separate from AI","Clustering","Deep decision trees"],correct:0,part:"p1",why:"From the definition."},
  {text:"An RNN suits:",opts:["Sequential data","Images only","Clustering","Small tabular data"],correct:0,part:"p2",why:"Time series and language."},
@@ -614,8 +614,8 @@ en:[
  {text:"Mean pooling on [[1, 3], [6, 2]]:",opts:["3","6","1","12"],correct:0,part:"p9",why:"12/4."},
  {text:"After the last pooling layer in a CNN:",opts:["Flatten, then fully connected","Always another conv","Clustering","Nothing"],correct:0,part:"p10",why:"Classification."},
  {text:"The 1 × 28 × 28 example: flatten size:",opts:["1600","784","3200","800"],correct:0,part:"p11",why:"64 × 5 × 5."},
- {text:"Sheet 2 Q4: parameters in CONV1:",opts:["2432","2400","800","76"],correct:0,part:"p12",why:"76 × 32."},
- {text:"Sheet 2 Q5A: output size:",opts:["3 × 3","5 × 5","2 × 2","4 × 4"],correct:0,part:"p13",why:"(5 − 3) + 1."}]
+ {text:"Sheet 4 Q3: parameters in CONV1:",opts:["2432","2400","800","76"],correct:0,part:"p12",why:"76 × 32."},
+ {text:"Sheet 4 Q4A: output size:",opts:["3 × 3","5 × 5","2 × 2","4 × 4"],correct:0,part:"p13",why:"(5 − 3) + 1."}]
 },
 keyPoints:{
 ar:[
