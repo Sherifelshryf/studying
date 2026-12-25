@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data - Lecture 07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Big Data (INF3101) · Lecture 07 · Apache Spark. Source: Lec_07_Intro_to_BD.pdf (INF3101, Dr. Mohammed Al-Gunaid, ECU; 40 image-only slides). */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en" dir="ltr">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const TB=(h,r)=>`<table${/[\u0600-\u06ff]/.test(JSON.stringify([h,r]))?"":' dir="ltr"'}><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const CRS={ar:"Big Data",en:"Big Data"};
+const META=(n,topic,src)=>({
+ ar:{title:"مذاكرة Big Data · "+n,sub:topic+" · INF3101 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']] (ECU)، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Big Data · "+n,sub:topic+" · INF3101 · study guide",foot:"Content comes from "+src+" (ECU); anything extra is marked."}});
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PC=s=>`<pre dir="ltr"><code>${escH(s)}</code></pre>`;
+const IC=s=>`<code dir="ltr">${escH(s)}</code>`;
+const P=s=>`<p>${s}</p>`;
+const H3=s=>`<h3>${s}</h3>`;
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const OL=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const DR=k=>`<div class="drill" data-drill="${k}"></div>`;
+/* flow diagram: rows of boxes joined by arrows; "a|b" breaks a line; a leading * highlights the box, a trailing ~ drops the arrow after it */
+let flN=0;
+const FL=(rows,label,bw=132)=>{const bh=48,gx=30,gy=34,n=Math.max(...rows.map(r=>r.length)),w=n*bw+(n-1)*gx+8,h=rows.length*bh+(rows.length-1)*gy+8,id="fl"+(++flN);let s="";
+ rows.forEach((r,j)=>{const x0=(w-(r.length*bw+(r.length-1)*gx))/2,y=4+j*(bh+gy);
+  r.forEach((t,i)=>{const nx=t.endsWith("~");if(nx)t=t.slice(0,-1);const hi=t[0]==="*",x=x0+i*(bw+gx),ls=(hi?t.slice(1):t).split("|");
+   s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${hi?"var(--accent-soft)":"none"}" stroke="${hi?"var(--accent)":"currentColor"}" stroke-width="${hi?1.8:1}"/>`+ls.map((l,k)=>`<text x="${x+bw/2}" y="${y+bh/2+4+(k-(ls.length-1)/2)*15}" text-anchor="middle" font-size="12" ${k===0?'font-weight="600"':""} fill="currentColor">${escH(l)}</text>`).join("");
+   if(i<r.length-1&&!nx)s+=`<path d="M${x+bw+3} ${y+bh/2}h${gx-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+  if(j<rows.length-1)s+=`<path d="M${w/2} ${y+bh+3}v${gy-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+ return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="${w}" style="min-width:${Math.min(w,560)}px;max-width:100%;height:auto" role="img" aria-label="${escH(label)}" direction="ltr"><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${s}</svg></div>`;};
+const pk=(s,i)=>{const a=String(s).split("|");return a.length>1?a[i]:s;};
+/* final questions: [part, ar, en, ["same" or "ar|en"], correct, why ar, why en] */
+const FQ=F=>({ar:F.map(([p,a,,o,c,w])=>({text:a,opts:o.map(x=>pk(x,0)),correct:c,part:p,why:w})),en:F.map(([p,,e,o,c,,w])=>({text:e,opts:o.map(x=>pk(x,1)),correct:c,part:p,why:w}))});
+/* drill rows: [ar, en, answer, why ar, why en] */
+const DQ=(choices,R)=>({choices,ar:R.map(([a,,v,w])=>({t:a,a:v,why:w})),en:R.map(([,e,v,,w])=>({t:e,a:v,why:w}))});
+const AR=[],EN=[];
+/* one part: [title, idea, body, example, mistake, linkback, question, options, why] in Arabic then English, then the index of the right option */
+const PT=(ar,en,correct)=>{const id="p"+(AR.length+1),f=a=>({id,title:a[0],idea:a[1],body:a[2],example:a[3],mistake:a[4],linkback:a[5],q:{text:a[6],opts:a[7],correct,why:a[8]}});AR.push(f(ar));EN.push(f(en));};
+const F_MRSP=FL([["MapReduce","Read disk","Process","Write disk","Read disk"],["*Spark","*Load to RAM","*Process","*Reuse in RAM","*Process"]],"MapReduce goes back to disk between steps; Spark stays in memory",104);
+const T_SPD=TB(["Workload","MapReduce","Spark"],[["Log analysis","4 h","8 min"],["Traffic analytics","6 h","10 min"],["PageRank","3 h","5 min"],["Machine learning","12 h","20 min"]]);
+const T_LIB=TB(["Library","For"],[["Spark Core","Distributed execution: memory, scheduling, fault tolerance"],["Spark SQL","Structured data, SQL queries"],["Spark Streaming / Structured Streaming","Real-time data"],["MLlib","Machine learning at scale"],["GraphX","Graph data and relationships"]]);
+const F_LAY=FL([["Data sources|cameras, IoT, GPS"],["Storage|HDFS, NoSQL, cloud"],["*Processing|Apache Spark"],["Analytics|BI, ML, dashboards"],["Decision support"]],"Five layers with Spark in the middle",170);
+const F_AR=FL([["Driver program|the brain","*Cluster manager|resources"],["Executor 1|tasks + cache~","Executor 2|tasks + cache~","Executor N|tasks + cache"]],"Driver, cluster manager and executors",150);
+const T_DE=TB(["Driver","Executor"],[["Coordinates execution","Runs tasks"],["Creates the execution plan (DAG)","Stores data in memory"],["Schedules tasks","Performs the computation"],["Collects results","Sends results to the driver"],["One per application","Many, across the cluster"]]);
+const T_CM=TB(["","Standalone","Hadoop YARN","Kubernetes"],[["What it is","Spark's own","Hadoop's","Container-based"],["Scalability","Medium","High","Very high"],["Ease of setup","Easy","Moderate","Complex"],["Best for","Development, small clusters","Enterprise, shared clusters","Cloud-native deployments"]]);
+const F_EX=FL([["Your code","Logical plan","DAG","*Stages"],["Tasks|one per partition","Executors run them","Results to driver|or storage"]],"From code to results");
+const C_RDD=`lines  = sc.textFile("hdfs://city/traffic.csv")      # A12,60  B07,45  A12,42  C03,30
+
+roads  = lines.map(lambda x: x.split(","))           # transformation
+fast   = roads.filter(lambda x: int(x[1]) > 40)      # transformation
+pairs  = fast.map(lambda x: (x[0], 1))               # transformation
+counts = pairs.reduceByKey(lambda a, b: a + b)       # transformation
+
+counts.collect()                                     # ACTION: everything runs now
+# [('A12', 2), ('B07', 1)]`;
+const T_TA=TB(["","Transformations","Actions"],[["Purpose","Define a new RDD","Trigger computation"],["Execution","Lazy","Eager (now)"],["Returns","A new RDD","A result to the driver, or writes to storage"],["Examples","map, filter, flatMap, groupByKey, reduceByKey, sortByKey, distinct, join, repartition, coalesce, sample","collect, count, first, take, top, reduce, foreach, saveAsTextFile"]]);
+const T_ACT=TB(["Action","Returns"],[["collect()","All elements to the driver: avoid on large data"],["count()","Number of elements"],["first() / take(n)","The first element / first n"],["reduce(f)","One value"],["saveAsTextFile(path)","Nothing; writes files"],["foreach(f)","Nothing; applies f on each element"]]);
+const F_LIN=FL([["RDD 1|HDFS file","RDD 2|filter","RDD 3|map","RDD 4|reduceByKey"]],"A lineage graph");
+const T_LR=TB(["","Spark lineage","Traditional replication"],[["Idea","Recompute from the recipe","Keep copies"],["Storage overhead","Low","High"],["Recovery","Fast recompute","Immediate, use a replica"],["Best for","Iterative analytics","Storage systems (HDFS)"]]);
+const T_SL=TB(["Storage level","Where","Use when"],[["MEMORY_ONLY","RAM only","It fits; fastest"],["MEMORY_ONLY_SER","RAM, serialized","Save memory"],["MEMORY_AND_DISK","RAM, spills to disk","Large datasets"],["DISK_ONLY","Disk","Memory is scarce"],["MEMORY_ONLY_2","RAM, 2 replicas","Higher fault tolerance"]]);
+const T_RD=TB(["","RDD","DataFrame"],[["Data","Any type","Structured, with a schema"],["Performance","Good","Better (optimized)"],["Optimization","Limited","Catalyst optimizer"],["Ease of use","More complex","Simpler, SQL"],["Use for","Low-level transformations","Most modern applications"]]);
+const C_SQL=`df = spark.read.csv("hdfs://data/traffic.csv", header=True, inferSchema=True)
+df.createOrReplaceTempView("traffic")
+
+result = spark.sql("""
+  SELECT road_id, COUNT(*) AS vehicle_count, AVG(speed) AS avg_speed
+  FROM traffic
+  GROUP BY road_id
+  ORDER BY vehicle_count DESC
+""")
+result.show()`;
+const F_CAT=FL([["SQL query","Logical plan","*Catalyst|optimizer"],["Optimized plan","Physical plan","Execution"]],"What Catalyst does");
+const T_BS=TB(["","Batch","Streaming"],[["Data","Historical, stored","Live, continuous"],["Processing","One time","Continuous"],["Latency","Minutes to hours","Seconds"],["Example","Monthly traffic analysis","Live congestion alerts"]]);
+const T_WN=TB(["Window","Vehicles"],[["0 to 10 s","120"],["10 to 20 s","95"],["20 to 30 s","140"]]);
+const T_ML=TB(["Category","Algorithms in MLlib"],[["Classification","Logistic Regression, Decision Trees, Naive Bayes, Random Forest"],["Regression","Linear Regression, Generalized Linear Models"],["Clustering","K-Means, Gaussian Mixture"],["Recommendation","ALS (Alternating Least Squares)"],["Dimensionality reduction","PCA, SVD"],["Feature extraction","TF-IDF, Word2Vec"]]);
+const T_GX=TB(["Algorithm","Finds","In a city"],[["PageRank","Important nodes","Key intersections"],["Connected Components","Connected regions","Linked road networks"],["Shortest Path","Best routes","Route planning"],["Triangle Count","Network density","Traffic interaction patterns"],["Label Propagation","Communities","Traffic zones"]]);
+const T_TU=TB(["Setup","Seconds","Speedup"],[["Default","3,600","baseline"],["In-memory caching","900","4×"],["Proper partitioning","450","8×"],["Parquet + compression","300","12×"],["Optimized shuffle","220","16.4×"],["All combined","120","30×"]]);
+const T_CF=TB(["Area","Settings"],[["Resources","spark.executor.memory, spark.executor.cores, spark.driver.memory"],["Memory","spark.memory.fraction, spark.memory.storageFraction"],["Parallelism","spark.default.parallelism, spark.sql.shuffle.partitions, spark.executor.instances"],["I/O and shuffle","spark.shuffle.compress, spark.io.compression.codec"]]);
+const T_UI=TB(["Spark UI tab","Shows"],[["Jobs","Overall progress"],["Stages","Each stage's tasks and time: start here for a slow job"],["Storage","Cached RDDs and DataFrames"],["Environment","Configuration"],["Executors","Memory and CPU per executor"],["SQL","Query plans"]]);
+const T_VS=TB(["","MapReduce","Spark"],[["Processing","Disk-based","In-memory"],["Speed","Minutes to hours","Seconds to minutes"],["Iterative work","Inefficient","Highly efficient"],["Workloads","Batch only","Batch, streaming, SQL, ML, graph"],["Programming","Map and Reduce, Java","Rich APIs: Python, Scala, R, Java"],["Fault tolerance","Re-execution + replication","Lineage"],["Origin","Google, 2004","UC Berkeley, 2009"]]);
+
+PT(["ليه محتاجين حاجة بعد MapReduce؟",
+"[[MapReduce]] بيرجع للديسك بعد كل خطوة. [[Spark]] بيسيب الداتا في الـ [[RAM]].",
+FG(F_MRSP,"نفس الشغل: فوق كله ديسك، وتحت كله ذاكرة")+P("الفرق في السلايدات: من [[10×]] لـ [[100×]] أسرع.")+T_SPD+P("مثال مرور: [[10 TB]] شهر كامل. [[MapReduce]] حوالي [[6 hours]]، و [[Spark]] حوالي [[6 minutes]]. (في رسم تاني في نفس السلايد مكتوب [[10 min]]. الاتنين أرقام توضيحية، والمهم إنه في مدى [[10× – 100×]].)")+P("مين بيستفيد أكتر؟ الشغل اللي بيعدي على نفس الداتا كذا مرة: [[machine learning]] والتحليل التفاعلي."),
+"تطبخ وأنت كل مكون بترجعه التلاجة وتطلعه تاني، مقابل إنك تحط كله على الرخامة قدامك.",
+"[[Spark]] مش أسرع لأن الكود أحسن. أسرع لأنه بيقلل [[disk I/O]].",
+"آخر جزء في [[Lecture 06]] قال [[MapReduce]] ضعيف في الـ [[iterative]]. ده الحل.",
+"job بيقرا الداتا مرة واحدة ويطلع مجموع. فرق Spark هيكون إيه؟",["100× دايماً","أقل بكتير من فرقه في ML بـ 50 لفة","مفيش أي فرق","MapReduce هيبقى أسرع"],
+"المكسب الكبير بييجي من إعادة استخدام الداتا في الـ [[RAM]]. مرة واحدة معناها إعادة استخدام أقل."],
+["Why something after MapReduce?",
+"MapReduce goes back to disk after every step. Spark keeps the data in RAM.",
+FG(F_MRSP,"The same work: disk all the way above, memory below")+P("The slides' claim: 10× to 100× faster.")+T_SPD+P("Traffic example: 10 TB, a full month. MapReduce about 6 hours, Spark about 6 minutes. (Another chart on the same slide says 10 minutes. Both are illustrative; the point is the 10× to 100× range.)")+P("Who gains most? Work that passes over the same data repeatedly: machine learning and interactive analysis."),
+"Cooking while putting every ingredient back in the fridge each time, versus having everything on the counter.",
+"Spark is not faster because the code is better. It is faster because it cuts disk I/O.",
+"The end of Lecture 06 said MapReduce is weak at iterative work. This is the answer.",
+"A job reads the data once and outputs a sum. How big is Spark's advantage?",["Always 100×","Much smaller than for ML with 50 passes","None at all","MapReduce would be faster"],
+"The big gain comes from reusing data in RAM. One pass means little reuse."],1);
+
+PT(["إيه هو Apache Spark",
+"[[A fast, general-purpose, distributed computing framework]] بمحرك واحد لكل أنواع التحليل.",
+P("التعريف: [[Apache Spark is a fast, general-purpose, distributed computing framework for large-scale data processing, providing high-level APIs in multiple languages and built-in libraries for SQL, streaming, machine learning, and graph processing, with in-memory execution for high performance.]]")+TB(["Design principle","Meaning"],[["Speed","In-memory, up to 100× faster"],["Scalability","GB to PB, elastic resources"],["Fault Tolerance","Lineage-based recomputation"],["Unified Analytics","Batch, streaming, SQL, ML, graph in one engine"],["Ease of Development","Python, Scala, Java, R"]])+P("بدأه [[Matei Zaharia]] في [[UC Berkeley]] سنة [[2009]]."),
+"موبايل واحد بدل كاميرا وراديو وخريطة وآلة حاسبة. ده معنى [[unified]].",
+"[[Spark]] مش نظام تخزين. بيقرا من [[HDFS]] أو [[S3]] أو [[NoSQL]] ويرجع يكتب هناك.",
+"السطر ده: [[HDFS stores, MapReduce processes]]. [[Spark]] بيحل محل النص التاني بس.",
+"شركة شالت MapReduce وركبت Spark. الـ HDFS هيحصل له إيه؟",["لازم يتشال، Spark بيخزن","يتحول لـ RAM","ممكن يفضل طبقة التخزين","يشتغل بدل YARN"],
+"[[Spark]] طبقة معالجة. تخزينه في الـ [[RAM]] مؤقت وقت الشغل بس."],
+["What Apache Spark is",
+"A fast, general-purpose, distributed computing framework: one engine for every kind of analysis.",
+P("Definition: <strong>Apache Spark is a fast, general-purpose, distributed computing framework for large-scale data processing, providing high-level APIs in multiple languages and built-in libraries for SQL, streaming, machine learning, and graph processing, with in-memory execution for high performance.</strong>")+TB(["Design principle","Meaning"],[["Speed","In-memory, up to 100× faster"],["Scalability","GB to PB, elastic resources"],["Fault Tolerance","Lineage-based recomputation"],["Unified Analytics","Batch, streaming, SQL, ML, graph in one engine"],["Ease of Development","Python, Scala, Java, R"]])+P("Started by Matei Zaharia at UC Berkeley in 2009."),
+"One phone instead of a camera, a radio, a map and a calculator. That is what \"unified\" means.",
+"Spark is not a storage system. It reads from HDFS, S3 or NoSQL and writes back there.",
+"The line was \"HDFS stores, MapReduce processes\". Spark replaces only the second half.",
+"A company drops MapReduce for Spark. What happens to HDFS?",["It must go; Spark stores data","It turns into RAM","It can stay as the storage layer","It runs instead of YARN"],
+"Spark is a processing layer. What it keeps in RAM lasts only while the work runs."],2);
+
+PT(["المكتبات ومكان Spark في المنظومة",
+"كل المكتبات فوق [[Spark Core]].",
+T_LIB+FG(F_LAY,"مكانه: بين التخزين والتحليل")+P("تطبيقات المدينة: [[smart traffic, smart parking, public transportation, environmental monitoring]].")+H3("أنهي مكتبة؟")+DR("lib"),
+"محل أدوات: الموتور واحد ([[Core]])، وبتركب عليه دريل أو صاروخ أو سنفرة حسب الشغلانة.",
+"[[Structured Streaming]] أحدث من [[Spark Streaming]] ومبني على محرك [[Spark SQL]].",
+"[[Lecture 04]] عرضت [[Spark]] كعضو في الـ [[Hadoop ecosystem]]. هنا شايفين اللي جواه.",
+"عايز تعرف أهم تقاطع في شبكة الطرق. أنهي مكتبة؟",["MLlib","Spark SQL","Spark Streaming","GraphX"],
+"شبكة وعلاقات يعني [[graph]]، و [[PageRank]] جواه."],
+["The libraries, and where Spark fits",
+"Every library sits on Spark Core.",
+T_LIB+FG(F_LAY,"Its place: between storage and analytics")+P("City applications: smart traffic, smart parking, public transportation, environmental monitoring.")+H3("Which library?")+DR("lib"),
+"A power tool: one motor (Core), and you fit a drill, grinder or sander for the job.",
+"Structured Streaming is newer than Spark Streaming and is built on the Spark SQL engine.",
+"Lecture 04 showed Spark as a member of the Hadoop ecosystem. Here is what is inside.",
+"You want the most important intersection in a road network. Which library?",["MLlib","Spark SQL","Spark Streaming","GraphX"],
+"A network of relationships is a graph, and PageRank lives there."],3);
+
+PT(["المعمارية: Driver و Executors",
+"الـ [[driver]] يخطط، والـ [[executors]] تنفذ، والـ [[cluster manager]] يوفر الأجهزة.",
+FG(F_AR,"[[master-worker]]")+T_DE+P("الـ [[driver]]: [[create SparkContext → build DAG → schedule tasks → monitor → collect results]].")+P("جوه الـ [[executor]] (وهو [[JVM process]]): [[tasks, in-memory cache, block manager, shuffle manager, task threads]].")+H3("Driver ولا Executor؟")+DR("de"),
+"مخرج الفيلم ([[driver]]) معاه السيناريو. الممثلين ([[executors]]) بيمثلوا. ومدير الإنتاج ([[cluster manager]]) بيجيب الناس والمعدات.",
+"[[collect()]] بيجيب كل الداتا لجهاز الـ [[driver]]. داتا ضخمة = الـ [[driver]] يقع.",
+"زي [[NameNode / DataNodes]]، بس للحساب مش للتخزين.",
+"executor وقع. إيه اللي يحصل؟",["التطبيق كله يقف","الـ driver يعيد الـ tasks بتاعته على executor تاني","الداتا تضيع","الـ cluster manager يحسب بداله"],
+"لو الـ [[driver]] هو اللي وقع، ساعتها التطبيق كله يقف."],
+["The architecture: driver and executors",
+"The driver plans, the executors do the work, and the cluster manager supplies the machines.",
+FG(F_AR,"Master-worker")+T_DE+P("The driver: create SparkContext → build the DAG → schedule tasks → monitor → collect results.")+P("Inside an executor (a JVM process): tasks, in-memory cache, block manager, shuffle manager, task threads.")+H3("Driver or executor?")+DR("de"),
+"The film's director (driver) holds the script. The actors (executors) perform. The production manager (cluster manager) supplies people and equipment.",
+"collect() brings all the data to the driver's machine. Huge data means the driver crashes.",
+"Like NameNode and DataNodes, but for computing rather than storing.",
+"An executor dies. What happens?",["The whole application stops","The driver re-runs its tasks on another executor","The data is lost","The cluster manager computes instead"],
+"If the driver is what dies, then the whole application stops."],1);
+
+PT(["الـ Cluster Managers: Standalone و YARN و Kubernetes",
+"نفس كود [[Spark]] على التلاتة. الفرق في مين بيدير الأجهزة.",
+T_CM+P("وظايفه: [[allocate resources, launch executors, monitor, handle failures, multi-tenant usage]].")+P("مثال السلايد لجهاز واحد: [[3 executors]]، كل واحد [[4 cores | 8 GB]]، يعني "+IC("3 × 4 = 12 cores")+" و "+IC("3 × 8 = 24 GB")+"."),
+"أوضة في بيتك ([[Standalone]])، شقة في عمارة فيها إدارة ([[YARN]])، أو فندق بيزود أوض وقت الزحمة ([[Kubernetes]]).",
+"الـ [[cluster manager]] مش بيعمل الـ [[DAG]]. ده شغل الـ [[driver]].",
+"[[YARN]] هو هو اللي كان بيشغل [[MapReduce]].",
+"شركة عندها Hadoop شغال وفرق كتير بتشارك الـ cluster. الأنسب؟",["Standalone","Kubernetes","YARN","مفيش manager"],
+"السلايد: [[enterprise, shared clusters, Hadoop integration]]."],
+["Cluster managers: Standalone, YARN and Kubernetes",
+"The same Spark code runs on all three. The difference is who manages the machines.",
+T_CM+P("Its duties: allocate resources, launch executors, monitor, handle failures, support multi-tenant use.")+P("The slide's one-machine example: 3 executors of 4 cores and 8 GB each, so 3 × 4 = 12 cores and 3 × 8 = 24 GB."),
+"A room in your house (Standalone), a flat in a managed building (YARN), or a hotel that opens more rooms at peak times (Kubernetes).",
+"The cluster manager does not build the DAG. That is the driver's job.",
+"This is the same YARN that ran MapReduce.",
+"A company already runs Hadoop and many teams share the cluster. Best fit?",["Standalone","Kubernetes","YARN","No manager"],
+"The slide: enterprise, shared clusters, Hadoop integration."],2);
+
+PT(["من الكود للنتيجة: DAG و Stages و Tasks",
+"[[Code → DAG → Stages → Tasks → Results]].",
+FG(F_EX,"رحلة أي برنامج")+UL(["[[DAG]]: [[Directed Acyclic Graph]]، خريطة الخطوات من غير لفات.","[[Stage]]: مجموعة خطوات من غير [[shuffle]] بينهم. كل [[shuffle]] يبدأ [[stage]] جديدة.","[[Task]]: [[stage]] واحدة على [[partition]] واحد."])+P(IC("tasks in a stage = number of partitions"))+P("مثال (من عندنا): "+IC("textFile → filter → map → reduceByKey → collect")+" على [[8 partitions]]. فيه [[shuffle]] واحد عند [[reduceByKey]]، يبقى [[2 stages]]، والأولى فيها [[8 tasks]]."),
+"وصفة: كل الخطوات اللي على نفس البوتاجاز مرحلة. لما تنقل الأكل لفرن تاني، دي مرحلة جديدة.",
+"عدد الـ [[stages]] مش عدد السطور. بيتحدد بعدد الـ [[shuffles]].",
+"الـ [[partition]] هنا زي الـ [[split]] في [[MapReduce]].",
+"filter ثم map ثم groupByKey ثم map ثم sortByKey ثم collect. كام stage؟",["6","1","2","3"],
+"اتنين [[shuffle]] ([[groupByKey, sortByKey]]) يعني [[3]] مراحل."],
+["From code to result: DAG, stages and tasks",
+"Code → DAG → stages → tasks → results.",
+FG(F_EX,"Every program's journey")+UL(["<strong>DAG</strong>: a directed acyclic graph, a map of the steps with no loops.","<strong>Stage</strong>: steps with no shuffle between them. Each shuffle starts a new stage.","<strong>Task</strong>: one stage on one partition."])+P(IC("tasks in a stage = number of partitions"))+P("Example (ours): "+IC("textFile → filter → map → reduceByKey → collect")+" on 8 partitions. There is one shuffle, at reduceByKey, so 2 stages, and the first has 8 tasks."),
+"A recipe: everything done on one stove is a stage. Moving the food to another oven starts a new one.",
+"The number of stages is not the number of lines. It is set by the number of shuffles.",
+"A partition here is like a split in MapReduce.",
+"filter, map, groupByKey, map, sortByKey, then collect. How many stages?",["6","1","2","3"],
+"Two shuffles (groupByKey, sortByKey) give 3 stages."],3);
+
+PT(["الـ RDD: أساس كل حاجة",
+"[[Resilient Distributed Dataset]]: مجموعة [[immutable]] متقسمة [[partitions]] على الأجهزة.",
+P("التعريف: [[an immutable, distributed collection of objects that can be processed in parallel across a cluster, with automatic fault tolerance]].")+TB(["Word","Meaning"],[["Resilient","Recovers lost partitions by itself"],["Distributed","Partitions spread over executors"],["Dataset","A collection of records"]])+P("الخصائص: [[in-memory, fault tolerant, immutable, partitioned, lazy evaluation]].")+P("بتعمله من: ملف ([[HDFS, S3, text]])، قاعدة بيانات، [[stream]] ([[Kafka]])، أو [[list]] عندك بـ "+IC("sc.parallelize(data)")+"."),
+"طلبية متقسمة على عشر عربيات. تمشيهم كلهم مع بعض، ولو عربية ضاعت عارف إيه اللي كان فيها.",
+"[[map]] مش بيغير الـ [[RDD]]. بيعمل واحد جديد.",
+"الـ [[partitions]] هي اللي بتتحول لـ [[tasks]] في الجزء اللي فات.",
+"rdd2 = rdd1.map(f). rdd1 حصل له إيه؟",["زي ما هو","اتعدل في مكانه","اتمسح من الذاكرة","بقى cached"],
+"[[immutable]]. وده اللي بيخلي الـ [[lineage]] ممكن: الأصل موجود دايماً."],
+["The RDD: the base of everything",
+"A Resilient Distributed Dataset: an immutable collection split into partitions across machines.",
+P("Definition: <strong>an immutable, distributed collection of objects that can be processed in parallel across a cluster, with automatic fault tolerance</strong>.")+TB(["Word","Meaning"],[["Resilient","Recovers lost partitions by itself"],["Distributed","Partitions spread over executors"],["Dataset","A collection of records"]])+P("Characteristics: in-memory, fault tolerant, immutable, partitioned, lazy evaluation.")+P("Create one from a file (HDFS, S3, text), a database, a stream (Kafka), or a local list with "+IC("sc.parallelize(data)")+"."),
+"A shipment split over ten trucks. They all move at once, and if one is lost you know what it carried.",
+"map does not change the RDD. It makes a new one.",
+"Partitions are what become tasks in the last part.",
+"rdd2 = rdd1.map(f). What happened to rdd1?",["It is unchanged","It was edited in place","It was removed from memory","It became cached"],
+"It is immutable. That is what makes lineage possible: the original always exists."],0);
+
+PT(["الـ Transformations و Actions والـ Lazy evaluation",
+"[[Transformations]] بتكتب الخطة، و [[actions]] بتشغلها.",
+T_TA+PC(C_RDD)+P("شغلنا الكود ده فعلاً على [[Spark]] وطلع الناتج المكتوب. لحد سطر [[reduceByKey]] مفيش أي حاجة اتحسبت.")+H3("الـ actions")+T_ACT+P("ليه [[lazy]]؟ لأن [[Spark]] لما يشوف الخطة كلها، يقدر يحسنها: يدمج خطوات، ويقرا اللي محتاجه بس.")+H3("Transformation ولا Action؟")+DR("ta"),
+"قايمة طلبات البقال: بتكتب طول الأسبوع (transformations)، ومرة واحدة بتنزل تشتري (action).",
+"كل [[action]] بتشغل السلسلة من الأول. اتنين [[actions]] من غير [[cache]] = الحساب مرتين. (سلايد [[25]] عنوانها مكتوب غلط \"[[Fasiions]]\"، والمقصود [[Actions]].)",
+"الـ [[DAG]] من الجزء [[6]] هو الخطة اللي الـ [[transformations]] بتكتبها.",
+"كود فيه map ثم filter ثم distinct، والبرنامج خلص في لحظة من غير ناتج. ليه؟",["الداتا فاضية","filter شالت كله","مفيش action","محتاج persist"],
+"مفيش حاجة طلبت نتيجة، فالخطة اتكتبت بس. [[persist]] نفسه [[lazy]]."],
+["Transformations, actions and lazy evaluation",
+"Transformations write the plan; actions run it.",
+T_TA+PC(C_RDD)+P("We ran this code on real Spark and got the output shown. Up to the reduceByKey line nothing has been computed.")+H3("The actions")+T_ACT+P("Why lazy? Seeing the whole plan lets Spark improve it: merge steps, and read only what is needed.")+H3("Transformation or action?")+DR("ta"),
+"A shopping list: you write on it all week (transformations), then go out once to buy (action).",
+"Every action runs the chain from the start. Two actions without a cache means computing twice. (Slide 25's title is misprinted \"Fasiions\"; it means Actions.)",
+"The DAG in part 6 is the plan that transformations write.",
+"Code has map, filter, distinct, and the program ends instantly with no output. Why?",["The data is empty","filter removed everything","There is no action","It needs persist"],
+"Nothing asked for a result, so only the plan was written. persist itself is lazy."],2);
+
+PT(["الـ Lineage: التعافي من غير نسخ",
+"[[Spark]] بيحفظ وصفة كل [[partition]]. لو ضاعت، يعملها تاني.",
+FG(F_LIN,"كل [[RDD]] فاكر أبوه")+OL(["اكتشف الـ [[partition]] الضايعة.","ارجع في الـ [[lineage]] للأب.","احسبها هي بس تاني.","كمل."])+T_LR+TB(["Fault tolerance","MapReduce","Spark"],[["Strategy","Task re-execution","Lineage recomputation"],["Recovery from","Disk (HDFS)","Lineage"],["Speed","Slower","Faster"],["Overhead","Higher (disk I/O)","Lower (in-memory)"]]),
+"وقعت منك كيكة. معاك الوصفة، فتعمل واحدة تانية. مش محتاج تلات كيكات احتياطي.",
+"مش بيعيد الـ [[job]] كله، بس الـ [[partitions]] اللي ضاعت.",
+"الـ [[HDFS]] بيحمي الداتا الأصلية بالـ [[replication]]، و [[Spark]] بيحمي الوسيطة بالـ [[lineage]]. الاتنين بيكملوا بعض.",
+"السلسلة 200 خطوة و partition ضاعت في الآخر. عيب الـ lineage هنا؟",["الداتا ضاعت للأبد","لازم يعيد كل الـ partitions","محتاج 3 نسخ","إعادة الحساب هتبقى طويلة"],
+"هترجع، بس من الأول. عشان كده في السلاسل الطويلة بنحفظ نقطة وسطية ([[persist / checkpoint]]) (إضافي)."],
+["Lineage: recovery without copies",
+"Spark keeps the recipe for every partition. If one is lost, it is made again.",
+FG(F_LIN,"Each RDD remembers its parent")+OL(["Detect the missing partition.","Trace the lineage back to its parent.","Recompute only that one.","Carry on."])+T_LR+TB(["Fault tolerance","MapReduce","Spark"],[["Strategy","Task re-execution","Lineage recomputation"],["Recovery from","Disk (HDFS)","Lineage"],["Speed","Slower","Faster"],["Overhead","Higher (disk I/O)","Lower (in-memory)"]]),
+"You drop a cake. You have the recipe, so you bake another. You do not need three spare cakes.",
+"It does not re-run the whole job, only the lost partitions.",
+"HDFS protects the original data with replication; Spark protects intermediate data with lineage. They complement each other.",
+"A chain has 200 steps and a partition is lost at the end. Lineage's weakness here?",["The data is gone for good","All partitions must be redone","It needs 3 copies","Recomputing will take long"],
+"It will come back, but from the beginning. For long chains you save a midpoint (persist / checkpoint) (extra)."],3);
+
+PT(["الـ Caching: احسب مرة، استخدم كتير",
+IC("cache()")+" أو "+IC("persist(level)")+" لأي حاجة هتستخدمها أكتر من مرة.",
+P("مثال السلايد: من غير [[cache]] كل [[action]] خدت [[180, 175, 178]] ثانية. مع [[cache]]: الأولى [[40]]، وبعدها [[12]] و [[15]].")+T_SL+P("أول [[action]] هي اللي بتحسب وتخزن. اللي بعدها بتقرا من الذاكرة. لما تخلص: "+IC("unpersist()")+".")+P("تفصيلة (إضافي، جربناها على [[Spark 4]]): "+IC("rdd.cache()")+" افتراضيه [[MEMORY_ONLY]]، لكن "+IC("df.cache()")+" افتراضيه [[MEMORY_AND_DISK]]. السلايد كاتبة [[MEMORY_ONLY]] للاتنين.")+TB(["Do","Avoid"],[["Cache data you reuse","Caching for one-time use"],["Choose the right level","Caching huge data with no memory plan"],["Unpersist when done","Forgetting unpersist()"]]),
+"بتذاكر من كتاب في المكتبة: تروح كل مرة، ولا تستلفه وتحطه على مكتبك أسبوع الامتحانات؟",
+IC("cache()")+" مش [[action]]. لو ناديتها لوحدها مفيش حاجة بتتخزن.",
+"الجزء [[8]] قال كل [[action]] بتعيد السلسلة. ده الحل.",
+"DataFrame هتستخدمه مرة واحدة بس. تعمله cache؟",["لأ، هياخد ذاكرة من غير فايدة","آه، دايماً أسرع","آه، عشان الـ fault tolerance","لأ، لأن cache للـ RDD بس"],
+"السلايد في [[Things to avoid]]: [[using caching for one-time computations]]."],
+["Caching: compute once, use many times",
+IC("cache()")+" or "+IC("persist(level)")+" for anything you will use more than once.",
+P("The slide's example: without a cache each action took 180, 175 and 178 seconds. With it: 40 for the first, then 12 and 15.")+T_SL+P("The first action computes and stores. Later ones read from memory. When finished: "+IC("unpersist()")+".")+P("A detail (extra, tried on Spark 4): "+IC("rdd.cache()")+" defaults to MEMORY_ONLY, but "+IC("df.cache()")+" defaults to MEMORY_AND_DISK. The slide says MEMORY_ONLY for both.")+TB(["Do","Avoid"],[["Cache data you reuse","Caching for one-time use"],["Choose the right level","Caching huge data with no memory plan"],["Unpersist when done","Forgetting unpersist()"]]),
+"Studying from a library book: do you go there each time, or borrow it and keep it on your desk for exam week?",
+"cache() is not an action. Called alone, it stores nothing.",
+"Part 8 said every action repeats the chain. This is the fix.",
+"You will use a DataFrame only once. Cache it?",["No, it takes memory for nothing","Yes, it is always faster","Yes, for fault tolerance","No, cache is only for RDDs"],
+"Under \"Things to avoid\" on the slide: using caching for one-time computations."],0);
+
+PT(["الـ Spark SQL و DataFrames و Catalyst",
+"[[DataFrame]] = جدول ليه [[schema]]، و [[Catalyst]] بيحسن الاستعلام لوحده.",
+T_RD+PC(C_SQL)+P("على داتا الجزء [[8]] من غير فلترة، ده بيطلع: "+IC("A12: 2, 51.0")+"، "+IC("B07: 1, 45.0")+"، "+IC("C03: 1, 30.0")+" (شغلناه).")+FG(F_CAT,"مراحل الاستعلام")+P("تقنيات [[Catalyst]]: [[rule-based and cost-based optimization, predicate pushdown, column pruning, join reordering]]. و [[Tungsten]] محرك التنفيذ السريع.")+UL(["[[Predicate pushdown]]: يفلتر وقت القراءة، مش بعدها.","[[Column pruning]]: يقرا الأعمدة المطلوبة بس."]),
+"تقول للسواق رايح فين، وهو يختار أسرع طريق. مش بتقوله لف يمين وشمال.",
+"[[createOrReplaceTempView]] مش بينقل الداتا. بيدي الـ [[DataFrame]] اسم تستخدمه في [[SQL]].",
+"نفس اللي عملناه في [[Lab 3]] بالـ [[DataFrame API]]، بس بـ [[SQL]].",
+"جدول 200 عمود و SELECT طالب عمودين. Catalyst بيعمل إيه؟",["Join reordering","Column pruning","Caching","Replication"],
+"بيقرا العمودين بس. ده بيفرق جداً مع [[Parquet]] لأنه متخزن بالأعمدة."],
+["Spark SQL, DataFrames and Catalyst",
+"A DataFrame is a table with a schema, and Catalyst optimizes the query for you.",
+T_RD+PC(C_SQL)+P("On part 8's data with no filter this gives A12: 2, 51.0 · B07: 1, 45.0 · C03: 1, 30.0 (we ran it).")+FG(F_CAT,"A query's stages")+P("Catalyst's techniques: rule-based and cost-based optimization, predicate pushdown, column pruning, join reordering. Tungsten is the fast execution engine.")+UL(["<strong>Predicate pushdown</strong>: filter while reading, not afterwards.","<strong>Column pruning</strong>: read only the columns needed."]),
+"You tell the driver where you are going and they pick the fastest road. You do not call out every turn.",
+"createOrReplaceTempView does not move data. It gives the DataFrame a name to use in SQL.",
+"What Lab 3 did with the DataFrame API, now in SQL.",
+"A table has 200 columns and SELECT asks for two. What does Catalyst do?",["Join reordering","Column pruning","Caching","Replication"],
+"It reads only those two. That matters a lot with Parquet, which is stored by column."],1);
+
+PT(["الـ Streaming: داتا مابتقفش",
+"[[Spark Streaming]] بيقطع التيار لـ [[micro-batches]]. [[Structured Streaming]] بيعامله كجدول بيكبر.",
+T_BS+P("[[Spark Streaming]]: الـ [[Streaming Context]] يستقبل الداتا ويقسمها دفعات كل ثانية أو خمسة، والمحرك العادي يعالجها.")+H3("Window operations")+T_WN+P("كل شباك [[10]] ثواني بنتيجته. المجموع "+IC("120 + 95 + 140 = 355")+".")+TB(["","Spark Streaming","Structured Streaming"],[["Built on","Spark Core (micro-batches)","Spark SQL engine"],["Model","A series of small batches","A table that keeps growing"],["API","Its own","Same DataFrame / SQL as batch"],["Guarantee","Fault tolerant","Exactly-once with checkpoints"]])+P("مخرجات: [[live dashboards, alerts, real-time analytics]]."),
+"عداد عربيات على الكوبري: بدل ما تستنى آخر الشهر، كل عشر ثواني تكتب الرقم.",
+"[[micro-batch]] يعني تأخير بالثواني، مش صفر.",
+"[[Lecture 03]] شرحت [[batch vs streaming acquisition]]. ده نفس الفرق، في المعالجة.",
+"ميزة Structured Streaming الأساسية على كود الـ batch عندك؟",["مابيحتاجش cluster","بيشتغل من غير schema","بيلغي الـ latency","نفس كود الـ DataFrame تقريباً"],
+"السلايد: [[unifies batch and streaming using the same programming model]]."],
+["Streaming: data that never stops",
+"Spark Streaming cuts the flow into micro-batches. Structured Streaming treats it as a table that grows.",
+T_BS+P("Spark Streaming: the Streaming Context receives data and splits it into batches every second or five, and the ordinary engine processes them.")+H3("Window operations")+T_WN+P("Each 10-second window has its own result. The total is 120 + 95 + 140 = 355.")+TB(["","Spark Streaming","Structured Streaming"],[["Built on","Spark Core (micro-batches)","Spark SQL engine"],["Model","A series of small batches","A table that keeps growing"],["API","Its own","Same DataFrame / SQL as batch"],["Guarantee","Fault tolerant","Exactly-once with checkpoints"]])+P("Outputs: live dashboards, alerts, real-time analytics."),
+"Counting cars on a bridge: instead of waiting for month end, you write the number every ten seconds.",
+"A micro-batch means a delay of seconds, not zero.",
+"Lecture 03 covered batch versus streaming acquisition. This is the same difference, in processing.",
+"The main advantage of Structured Streaming given your existing batch code?",["It needs no cluster","It works without a schema","It removes latency","Almost the same DataFrame code"],
+"The slide: it unifies batch and streaming using the same programming model."],3);
+
+PT(["الـ MLlib و GraphX",
+"[[MLlib]] للتعلم على داتا ضخمة، و [[GraphX]] للعلاقات.",
+H3("MLlib")+P("المراحل: [[Load → Transform → Train → Evaluate → Deploy]].")+T_ML+TB(["Pipeline part","Job"],[["Transformer","Changes features"],["Estimator","Learns from data"],["Evaluator","Measures performance"],["Pipeline","The whole workflow"],["PipelineModel","The trained workflow"]])+P("السرعة على [[100 GB]]: جهاز واحد [[350 min]]، [[MapReduce 120]]، [[MLlib 15]]. يعني "+IC("350 / 15 ≈ 23×")+" (السلايد كاتبة [[up to 20×]]).")+H3("GraphX")+P("[[Vertices]] (كاميرا، تقاطع، عربية) و [[edges]] (متصل بـ، بيراقب) وكل واحد ليه [[attributes]].")+T_GX,
+"[[MLlib]]: تعلم من مليون رحلة. [[GraphX]]: مين متوصل بمين على خريطة المترو.",
+"[[Estimator]] بيتعلم ([[fit]])، و [[Transformer]] بيحول ([[transform]]). الموديل المتدرب نفسه [[Transformer]] (إضافي).",
+"نفس خوارزميات كورس [[Machine Learning]]، بس موزعة.",
+"عايز ترشيح أفلام على مليار تقييم. أنهي خوارزمية في MLlib؟",["ALS","PCA","K-Means","PageRank"],
+"[[ALS]] هي خوارزمية الـ [[Recommendation]]. و [[PageRank]] مش في [[MLlib]] أصلاً."],
+["MLlib and GraphX",
+"MLlib learns from huge data; GraphX handles relationships.",
+H3("MLlib")+P("Stages: load → transform → train → evaluate → deploy.")+T_ML+TB(["Pipeline part","Job"],[["Transformer","Changes features"],["Estimator","Learns from data"],["Evaluator","Measures performance"],["Pipeline","The whole workflow"],["PipelineModel","The trained workflow"]])+P("Speed on 100 GB: one machine 350 min, MapReduce 120, MLlib 15. That is 350 / 15 ≈ 23× (the slide says \"up to 20×\").")+H3("GraphX")+P("Vertices (camera, intersection, vehicle) and edges (connected to, monitors), each with attributes.")+T_GX,
+"MLlib: learn from a million trips. GraphX: who is connected to whom on the metro map.",
+"An Estimator learns (fit) and a Transformer converts (transform). A trained model is itself a Transformer (extra).",
+"The same algorithms as your Machine Learning course, only distributed.",
+"You want film recommendations from a billion ratings. Which MLlib algorithm?",["ALS","PCA","K-Means","PageRank"],
+"ALS is the recommendation algorithm. PageRank is not in MLlib at all."],0);
+
+PT(["الـ Tuning والـ Spark UI",
+"[[cache]]، [[partitions]] مظبوطة، [[Parquet]]، و [[shuffle]] أقل.",
+T_TU+P("مثال تاني في السلايدات: [[3,600]] ثانية بقت [[420]]، يعني "+IC("3600 / 420 = 8.6×")+".")+H3("عدد الـ partitions")+TB(["Too few","Just right","Too many"],[["Cluster idle, long run","2 to 4 per core, over 100 MB each","Scheduling overhead"]])+H3("الإعدادات")+T_CF+H3("Spark UI")+P("على "+IC("http://<driver-host>:4040")+".")+T_UI+P("خطوات job بطيء: [[slow stage → task distribution → shuffle metrics → memory and GC → optimize and rerun]]."),
+"مطعم: طباخ واحد لخمسين طلب بيغرق، وخمسين طباخ لخمس طلبات بيتزاحموا.",
+"زيادة الـ [[partitions]] مش دايماً أسرع. [[partitions]] صغيرة = وقت ضايع في الجدولة.",
+"كل بند هنا ليه شبيه في [[MapReduce]]: [[combiner, compression, partitioner]].",
+"Cluster فيه 400 core. كام partition بداية معقولة؟",["40","400,000","800 إلى 1,600","4"],
+IC("400 × 2 = 800")+" و "+IC("400 × 4 = 1600")+"."],
+["Tuning and the Spark UI",
+"Cache, the right number of partitions, Parquet, and less shuffle.",
+T_TU+P("Another example in the slides: 3,600 seconds became 420, so 3600 / 420 = 8.6×.")+H3("Number of partitions")+TB(["Too few","Just right","Too many"],[["Cluster idle, long run","2 to 4 per core, over 100 MB each","Scheduling overhead"]])+H3("Settings")+T_CF+H3("Spark UI")+P("At "+IC("http://<driver-host>:4040")+".")+T_UI+P("For a slow job: slow stage → task distribution → shuffle metrics → memory and GC → optimize and rerun."),
+"A restaurant: one cook for fifty orders drowns, and fifty cooks for five orders get in each other's way.",
+"More partitions is not always faster. Tiny ones waste time in scheduling.",
+"Every item here has a MapReduce twin: combiner, compression, partitioner.",
+"A cluster has 400 cores. A sensible starting number of partitions?",["40","400,000","800 to 1,600","4"],
+"400 × 2 = 800 and 400 × 4 = 1600."],2);
+
+PT(["مقارنة Spark و MapReduce كاملة",
+"[[Spark is not a replacement for MapReduce, but a significant evolution.]]",
+T_VS+TB(["Test","MapReduce","Spark","Speedup"],[["Word count, 1 TB","110 min","8 min","13.8×"],["Iterative ML, 10 passes","230 min","4 min","57.5×"]])+TB(["Use MapReduce when","Use Spark when"],[["Very large one-time batch","You need speed"],["Low-cost infrastructure","Iterative algorithms (ML)"],["Simple logic, maximum stability","Real-time or near real-time"],["An existing Hadoop setup","SQL, streaming, ML, graph"]])+H3("أنهي واحد؟")+DR("sm"),
+"أتوبيس قديم رخيص بيوصل، وعربية سريعة بتشرب بنزين. الـ [[RAM]] هي البنزين.",
+"[[Spark]] عنده [[fault tolerance]] عالي زي [[MapReduce]]. الفرق في الطريقة بس.",
+"الأرقام دي بتثبت الجزء الأول: المكسب في الـ [[iterative]] أكبر من مرة واحدة.",
+"ليه الـ speedup في ML (57.5×) أكبر من WordCount (13.8×)؟",["داتا الـ ML أصغر","10 لفات بتعيد استخدام الـ RAM","ML محتاج GPU","WordCount فيه shuffle و ML مافيهوش"],
+"[[MapReduce]] بيقرا الديسك [[10]] مرات، و [[Spark]] مرة واحدة."],
+["Spark and MapReduce, in full",
+"Spark is not a replacement for MapReduce, but a significant evolution.",
+T_VS+TB(["Test","MapReduce","Spark","Speedup"],[["Word count, 1 TB","110 min","8 min","13.8×"],["Iterative ML, 10 passes","230 min","4 min","57.5×"]])+TB(["Use MapReduce when","Use Spark when"],[["Very large one-time batch","You need speed"],["Low-cost infrastructure","Iterative algorithms (ML)"],["Simple logic, maximum stability","Real-time or near real-time"],["An existing Hadoop setup","SQL, streaming, ML, graph"]])+H3("Which one?")+DR("sm"),
+"An old cheap bus that gets there, and a fast car that drinks petrol. RAM is the petrol.",
+"Spark's fault tolerance is high, like MapReduce's. Only the method differs.",
+"These numbers prove part 1: the gain is larger for iterative work than for one pass.",
+"Why is the ML speedup (57.5×) larger than WordCount's (13.8×)?",["ML data is smaller","10 passes reuse the RAM","ML needs a GPU","WordCount shuffles and ML does not"],
+"MapReduce reads the disk 10 times, Spark once."],1);
+
+PT(["مسألة: 20 TB في 12 دقيقة",
+"[[partitions = data / 128 MB]]، والـ [[cores]] بتحدد كام واحد مع بعض.",
+P("المعطيات: [[10,000 cameras]]، [[500,000 GPS vehicles]]، [[2 million IoT records/hour]]. الداتا [[5 TB compressed]]، والسلايد بيحسب على [[20 TB]] في الـ [[HDFS]] (يعني بعد فك الضغط، والسلايد مش موضح ده).")+TB(["Step","Formula","Result"],[["Partitions","20 TB / 128 MB","≈ 160,000"],["Total cores","50 nodes × 8","400"],["Total memory","50 × 32 GB","1.6 TB"],["Time","Empirical estimate","≈ 12 min"],["Against MapReduce","145 / 12","≈ 12×"]])+P("الـ [[160,000]] محسوبة بـ [[1000]]: "+IC("20,000,000 / 128 = 156,250")+" وقربوها. بالـ [[1024]] تطلع [[163,840]]. في الامتحان اكتب وحداتك.")+P("كام دفعة؟ (إضافي) "+IC("160,000 / 400 = 400")+" دفعة من الـ [[tasks]].")+P("تكامل [[Spark]]: يقرا من [[HDFS, NoSQL, S3, Kafka]]، يشتغل على [[Databricks, AWS, Azure, Google Cloud]]، وبيكتب بـ [[Python, Scala, Java, R, SQL]]."),
+"مية وستين ألف طبق و [[400]] غسالة: كل غسالة بتاخد طبق، ولما تخلص تاخد اللي بعده.",
+"الـ [[12]] دقيقة تقدير عملي، مش معادلة. ماتحاولش تطلعها من الأرقام.",
+"نفس قسمة [[Lecture 06]]: [[1 TB]] كانت [[8,192]].",
+"نفس الداتا على 100 جهاز بدل 50. عدد الـ partitions؟",["يتضاعف","يتقسم على 2","زي ما هو","يبقى 400"],
+"الـ [[partitions]] من حجم الداتا. اللي بيتضاعف هو الـ [[cores]]، يعني اللي بيشتغل في نفس اللحظة."],
+["A problem: 20 TB in 12 minutes",
+"partitions = data / 128 MB, and the cores decide how many run at once.",
+P("Given: 10,000 cameras, 500,000 GPS vehicles, 2 million IoT records an hour. The data is 5 TB compressed, and the slide computes with 20 TB in HDFS (uncompressed, presumably; the slide does not say).")+TB(["Step","Formula","Result"],[["Partitions","20 TB / 128 MB","≈ 160,000"],["Total cores","50 nodes × 8","400"],["Total memory","50 × 32 GB","1.6 TB"],["Time","Empirical estimate","≈ 12 min"],["Against MapReduce","145 / 12","≈ 12×"]])+P("The 160,000 uses 1000s: 20,000,000 / 128 = 156,250, rounded. With 1024 it is 163,840. In the exam write your units.")+P("How many waves? (extra) 160,000 / 400 = 400 waves of tasks.")+P("Integration: Spark reads from HDFS, NoSQL, S3 and Kafka, runs on Databricks, AWS, Azure and Google Cloud, and is written in Python, Scala, Java, R or SQL."),
+"160,000 plates and 400 dishwashers: each takes one plate, and when done takes the next.",
+"The 12 minutes is an empirical estimate, not a formula. Do not try to derive it.",
+"The same division as Lecture 06, where 1 TB gave 8,192.",
+"The same data on 100 nodes instead of 50. The number of partitions?",["Doubles","Halves","Stays the same","Becomes 400"],
+"Partitions come from the data's size. What doubles is the cores, meaning how many run at the same moment."],2);
+
+const LECTURE=EX({key:"big-data/07",title:"Big Data - Lecture 07",course:CRS,number:7,
+meta:META("Lecture 07","Apache Spark","Lec_07_Intro_to_BD (Dr. Mohammed Al-Gunaid)"),parts:{ar:AR,en:EN},
+drills:{
+lib:DQ([{v:"Q",label:"Spark SQL"},{v:"S",label:"Streaming"},{v:"M",label:"MLlib"},{v:"G",label:"GraphX"}],[
+["متوسط السرعة لكل طريق بـ GROUP BY","Average speed per road with GROUP BY","Q","داتا منظمة و [[SQL]].","Structured data and SQL."],
+["إنذار ازدحام خلال ثواني","A congestion alert within seconds","S","[[real-time]].","Real-time."],
+["توقع زحمة بكرة بـ Random Forest","Predicting tomorrow's traffic with Random Forest","M","تعلم آلة.","Machine learning."],
+["أقصر طريق بين تقاطعين","The shortest route between two intersections","G","[[Shortest Path]].","Shortest Path."],
+["تقسيم الأحياء بـ K-Means","Grouping districts with K-Means","M","[[clustering]].","Clustering."]]),
+de:DQ([{v:"D",label:"Driver"},{v:"E",label:"Executor"}],[
+["بيبني الـ DAG","Builds the DAG","D","التخطيط.","Planning."],
+["بيخزن الـ cached partitions","Holds cached partitions","E","[[in-memory cache]].","In-memory cache."],
+["بيستقبل نتيجة collect()","Receives the result of collect()","D","عشان كده خطر مع داتا كبيرة.","Which is why it is risky on large data."],
+["بينفذ filter على partition 3","Runs filter on partition 3","E","ده [[task]].","That is a task."],
+["بيعمل الـ SparkContext","Creates the SparkContext","D","أول خطوة.","The first step."]]),
+ta:DQ([{v:"T",label:"Transformation"},{v:"A",label:"Action"}],[
+["filter()","filter()","T","بترجع [[RDD]].","Returns an RDD."],
+["count()","count()","A","بترجع رقم.","Returns a number."],
+["reduceByKey()","reduceByKey()","T","رغم اسمها، بترجع [[RDD]].","Despite its name, it returns an RDD."],
+["reduce()","reduce()","A","بترجع قيمة واحدة.","Returns a single value."],
+["distinct()","distinct()","T","[[RDD]] جديد.","A new RDD."],
+["take(5)","take(5)","A","قايمة للـ [[driver]].","A list to the driver."],
+["saveAsTextFile()","saveAsTextFile()","A","بتكتب على التخزين.","Writes to storage."]]),
+sm:DQ([{v:"S",label:"Spark"},{v:"M",label:"MapReduce"}],[
+["ML بـ 100 لفة","ML with 100 passes","S","[[iterative]].","Iterative."],
+["batch ضخم مرة في السنة، وأجهزة رخيصة بذاكرة قليلة","A huge yearly batch on cheap low-memory machines","M","[[low-cost, one-time]].","Low cost, one time."],
+["لوحة مراقبة حية","A live dashboard","S","[[streaming]].","Streaming."],
+["استعلامات SQL تفاعلية","Interactive SQL queries","S","[[Spark SQL]].","Spark SQL."]])},
+final:FQ([
+["p1","السبب الأساسي لسرعة Spark:","The main reason Spark is fast:",["لغة Scala|The Scala language","in-memory processing","أجهزة أغلى|Dearer machines","replication أقل|Less replication"],1,"[[disk I/O]] أقل.","Less disk I/O."],
+["p2","Spark بيخزن الداتا الدايمة فين؟","Where does Spark keep permanent data?",["في الـ executors|In the executors","في الـ driver|In the driver","في الـ DAG|In the DAG","في HDFS أو S3 مثلاً|In HDFS or S3, for example"],3,"[[Spark]] طبقة معالجة.","Spark is a processing layer."],
+["p3","كل المكتبات مبنية على:","All libraries are built on:",["Spark Core","MLlib","YARN","HDFS"],0,"المحرك الأساسي.","The base engine."],
+["p4","collect() على 2 TB خطر على:","collect() on 2 TB endangers the:",["HDFS","Cluster manager","Driver","NameNode"],2,"كله بييجي لجهاز واحد.","Everything comes to one machine."],
+["p6","إيه اللي بيبدأ stage جديدة؟","What starts a new stage?",["كل map|Every map","كل action|Every action","كل ملف|Every file","كل shuffle|Every shuffle"],3,"الخطوات من غير [[shuffle]] في مرحلة واحدة.","Steps without a shuffle share a stage."],
+["p6","Stage على 12 partitions. كام task؟","A stage over 12 partitions: how many tasks?",["1","12","24","2"],1,"[[task]] لكل [[partition]].","One per partition."],
+["p7","حرف R في RDD:","The R in RDD:",["Replicated","Relational","Resilient","Real-time"],2,"بيتعافى لوحده.","It recovers by itself."],
+["p8","أنهي سطر بيشغل الحساب؟","Which line starts the computation?",["rdd.map(f)","rdd.filter(g)","rdd.distinct()","rdd.first()"],3,"الباقي [[lazy]].","The rest are lazy."],
+["p9","partition ضاعت. Spark يعمل إيه؟","A partition is lost. What does Spark do?",["يعيد حسابها من الـ lineage|Recomputes it from lineage","ينسخها من replica تالتة|Copies a third replica","يعيد الـ job كله|Re-runs the whole job","يتجاهلها|Ignores it"],0,"هي بس.","Only that one."],
+["p10","بعد cache() والـ action الأولى خدت 40 ثانية، التانية تقريباً:","After cache(), the first action took 40 s. The second takes about:",["180","40","12","0"].map(x=>x+" s"),2,"بتقرا من الذاكرة.","It reads from memory."],
+["p11","يفلتر الصفوف وقت القراءة من المصدر:","Filters rows while reading the source:",["Column pruning","Predicate pushdown","Tungsten","Checkpointing"],1,"الـ [[predicate]] هو شرط [[WHERE]].","The predicate is the WHERE condition."],
+["p12","Structured Streaming بيشوف التيار كأنه:","Structured Streaming sees the stream as:",["جدول بيكبر|A table that grows","ملف واحد|One file","graph","RDD ثابت|A fixed RDD"],0,"عشان كده نفس الـ [[API]].","Hence the same API."],
+["p14","16 executors × 5 cores. كام partition بداية؟","16 executors × 5 cores: a starting number of partitions?",["16","80","5","160 إلى 320|160 to 320"],3,IC("80 × 2")+" لـ "+IC("80 × 4")+".","80 × 2 to 80 × 4."],
+["p16","10 TB و 128 MB (بالـ 1024). كام partition؟","10 TB at 128 MB (using 1024): how many partitions?",["8,192","81,920","1,280","163,840"],1,IC("8192 × 10")+".","8192 × 10."]]),
+keyPoints:{ar:["[[Spark]] = [[in-memory]]، من [[10×]] لـ [[100×]].","[[Driver]] يخطط · [[Executors]] تنفذ · [[Cluster manager]] موارد.","[[DAG → stages → tasks]]، وكل [[shuffle]] مرحلة.","[[RDD]]: [[immutable, partitioned, lazy]].","[[Transformation]] خطة · [[Action]] تشغيل.","[[Lineage]] بدل النسخ.","[[cache]] للي بيتكرر، و [[unpersist]] بعدها.","[[Catalyst]] بيحسن الـ [[DataFrame]] · [[Structured Streaming]] جدول بيكبر.","[[2 – 4 partitions]] لكل [[core]]."],
+en:["Spark = in-memory, 10× to 100×.","Driver plans · executors work · cluster manager supplies resources.","DAG → stages → tasks, and each shuffle starts a stage.","RDD: immutable, partitioned, lazy.","Transformation = plan · action = run.","Lineage instead of copies.","cache what you reuse, unpersist after.","Catalyst optimizes DataFrames · Structured Streaming is a growing table.","2 to 4 partitions per core."]},
+glossary:[["Driver","بيخطط ويجمع النتايج","Plans and collects results"],["Executor","عملية على worker بتنفذ الـ tasks","A worker process that runs tasks"],["Cluster manager","بيوزع الموارد","Allocates resources"],["DAG","خريطة خطوات من غير لفات","A loop-free map of steps"],["Stage","خطوات من غير shuffle بينها","Steps with no shuffle between"],["Task","stage على partition واحد","A stage on one partition"],["RDD","مجموعة موزعة ثابتة","An immutable distributed collection"],["Transformation","عملية lazy بترجع RDD","A lazy operation returning an RDD"],["Action","بتشغل الحساب","Triggers computation"],["Lineage","سلسلة التحويلات اللي عملت الـ RDD","The chain that produced an RDD"],["cache / persist","تخزين للاستخدام المتكرر","Keeping data for reuse"],["DataFrame","جدول موزع بـ schema","A distributed table with a schema"],["Catalyst","محسن الاستعلامات","The query optimizer"],["Tungsten","محرك التنفيذ","The execution engine"],["Micro-batch","دفعة صغيرة من التيار","A small batch of the stream"],["Window","فترة زمنية للتجميع","A time span to aggregate over"],["ALS","خوارزمية الترشيح","The recommendation algorithm"]],
+tables:[{title:{ar:"أرقام المحاضرة",en:"The lecture's numbers"},head:{ar:["الحاجة","القيمة"],en:["Item","Value"]},en:[0],rows:[["Speed claim","10× to 100×"],["Word count 1 TB","110 vs 8 min (13.8×)"],["ML, 10 iterations","230 vs 4 min (57.5×)"],["All tuning combined","3,600 to 120 s (30×)"],["Partitions per core","2 to 4"],["Spark UI port","4040"],["Worked example","160,000 partitions, 400 cores, 12 min"]]}]
+});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
