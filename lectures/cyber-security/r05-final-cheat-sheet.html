@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security - Final Cheat Sheet</title>
+<style>
+:root{--ink:#111;--muted:#555;--line:#cfd4dc;--code:#eef0f3;--w1:#1f5fa8;--w2:#0f7a55;--w3:#8a4b0f;--w4:#7a2e9a;--w5:#0f6e6e;--bg:#fff}
+@media (prefers-color-scheme:dark){.h8c h3{color:#ff8fc0!important}.h9c h3{color:#8fb0ff!important}.h10c h3{color:#c9a4f5!important}.h11c h3{color:#8bd48b!important}.h6c h3{color:#5fd0d8!important}.h7c h3{color:#d6d65a!important}:root:not([data-print]){--ink:#e8ecf2;--muted:#9aa4b4;--line:#33405a;--code:#222b3c;--bg:#11161f;--w1:#6fa8ff;--w2:#4fd1a0;--w3:#f0a35e;--w4:#d39cf0;--w5:#ff7b8a}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:12.5px/1.38 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--w5);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:19px;margin:0}
+.top span{color:var(--muted);font-size:11.5px}
+.top .by{color:var(--ink)}
+.dl{display:inline-block;margin:6px 0 10px;padding:7px 14px;border-radius:8px;background:var(--w5);color:#fff;text-decoration:none;font-weight:600}
+.cols{column-count:3;column-gap:14px;column-rule:1px solid var(--line)}
+@media (max-width:900px){.cols{column-count:2}}
+@media (max-width:600px){.cols{column-count:1}body{font-size:14px}pre{white-space:pre-wrap}code{overflow-wrap:anywhere}}
+.wk{break-inside:avoid-column;break-after:avoid;color:#fff;font-weight:700;font-size:12.5px;padding:2px 7px;border-radius:4px;margin:6px 0 3px}
+.w8{background:#a3336b}.w9{background:#2b4fae}.w10{background:#6b3fa0}.w11{background:#2f6d2f}.h8c h3{color:#a3336b}.h9c h3{color:#2b4fae}.h10c h3{color:#6b3fa0}.h11c h3{color:#2f6d2f}
+.w6{background:#0b6e75}.w7{background:#5a5a00}.h6c h3{color:#0b6e75}.h7c h3{color:#5a5a00}
+.w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3)}.w4{background:var(--w4)}.w5{background:var(--w5)}.wt{background:#333}
+.b{break-inside:avoid;margin:0 0 5px}
+h3{font-size:11.8px;margin:5px 0 1px;text-transform:uppercase;letter-spacing:.02em}
+.h1c h3{color:var(--w1)}.h2c h3{color:var(--w2)}.h3c h3{color:var(--w3)}.h4c h3{color:var(--w4)}.h5c h3{color:var(--w5)}.htc h3{color:var(--ink)}
+p{margin:1px 0}
+ul{margin:1px 0;padding-left:13px}li{margin:0}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.92em}
+code{background:var(--code);padding:0 3px;border-radius:3px}
+pre{background:var(--code);padding:3px 5px;border-radius:4px;margin:2px 0;white-space:pre-wrap;line-height:1.28}
+table{border-collapse:collapse;width:100%;margin:1px 0 2px}
+td,th{border-bottom:1px solid var(--line);padding:1px 3px;text-align:left;vertical-align:top}
+th{font-size:.95em}
+.t{background:var(--code);border-left:3px solid var(--w5);padding:3px 6px;border-radius:0 4px 4px 0}
+.small{font-size:.92em;color:var(--muted)}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  :root{--ink:#000;--muted:#444;--line:#bbb;--code:#eceef1;--bg:#fff}
+  body{font-size:10pt;line-height:1.36}
+  .page{max-width:none;padding:0}
+  .h8c h3{color:#a3336b!important}.h9c h3{color:#2b4fae!important}.h10c h3{color:#6b3fa0!important}.h11c h3{color:#2f6d2f!important}.h6c h3{color:#0b6e75!important}.h7c h3{color:#5a5a00!important}
+  .dl,.noprint{display:none}
+  .cols{column-count:3;column-gap:3.2mm}
+  .top h1{font-size:12pt}.top span{font-size:7pt}
+  .wk{font-size:9pt;padding:.4mm 1.6mm;margin:1.2mm 0 .6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h3{font-size:8.4pt;margin:1.2mm 0 .2mm}
+  pre,code,.t,.wk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre{font-size:8pt;white-space:pre-wrap}
+  code{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>Cyber Security · Final Cheat Sheet</h1><span><b class="by">Made by Sherif</b> · CSC3104 · Lectures 1–11 + midterm, quizzes, scenarios · name it, give its type, fix it</span></div>
+<a class="dl noprint" href="Cyber-final-cheat-sheet.pdf" download>Download the PDF (A4)</a> <a class="noprint small" href="../../index.html">← All pages</a>
+
+<div class="cols">
+<div class="wk w1">LEC 1 · CIA & your data</div>
+<div class="b h1c"><h3>Definition</h3>
+<p>Effort to protect networked systems and data from <b>unauthorized use or harm</b>. Levels: personal, corporate, national. = technology + practices + awareness.</p></div>
+<div class="b h1c"><h3>CIA</h3>
+<table><tr><td><b>Confidentiality</b></td><td>someone <b>saw</b> it (privacy)</td></tr><tr><td><b>Integrity</b></td><td>someone <b>changed</b> it</td></tr><tr><td><b>Availability</b></td><td>authorized users <b>cannot reach</b> it</td></tr><tr><td><b>Non-repudiation</b></td><td>someone <b>denies</b> doing it → digital signature, audit log</td></tr></table></div>
+<div class="b h1c"><h3>Remember</h3>
+<p>"Site is online" = not availability. Personal data = anything that identifies you. Criminals want money and identity.</p></div>
+
+<div class="wk w2">LEC 2 · Roles & controls</div>
+<div class="b h2c"><h3>Who</h3>
+<p>CISO / CSO: overall · managers: their domain · technical staff: implement, monitor · others: comply. <b>SOC</b> = place that monitors. <b>CIRT / CSIRT / CERT</b> = incident team. Policy = formalized statement.</p></div>
+<div class="b h2c"><h3>By implementation</h3>
+<table><tr><td><b>Technical</b></td><td>a system: firewall, antivirus, ACL</td></tr><tr><td><b>Operational</b></td><td>people: guards, training</td></tr><tr><td><b>Managerial</b></td><td>oversight: policy, risk identification</td></tr></table></div>
+<div class="b h2c"><h3>By function</h3>
+<table><tr><td><b>Preventive</b></td><td>before: ACL, anti-malware, training, MFA</td></tr><tr><td><b>Detective</b></td><td>during, records: logs, monitoring</td></tr><tr><td><b>Corrective</b></td><td>after: backup, patch of the exploited hole</td></tr><tr><td><b>Physical</b></td><td>locks, alarms, cameras</td></tr><tr><td><b>Deterrent</b></td><td>signs, warnings (does not block)</td></tr><tr><td><b>Compensating</b></td><td>substitute, same or better protection</td></tr></table></div>
+<div class="b h2c"><h3>Response cycle</h3>
+<p>Preparation → detection & analysis → containment, eradication, recovery → post-incident.</p></div>
+
+<div class="wk w3">LEC 3 · Actors & vectors</div>
+<div class="b h3c"><h3>Words</h3>
+<b>Vulnerability</b> weak point · <b>Threat</b> potential to harm (also unintentional) · <b>Risk</b> = likelihood × impact · <b>Vector</b> the way in. Intent = what, motivation = why.</div>
+<div class="b h3c"><h3>Actors</h3>
+<table><tr><td><b>Insider</b></td><td>has <b>permission</b> (also contractor): negligent, malicious, compromised</td></tr><tr><td><b>White / gray / black</b></td><td>authorized / no approval, no exploit / for own benefit</td></tr><tr><td><b>Script kiddie</b></td><td>ready tools, no understanding</td></tr><tr><td><b>Hacktivist</b></td><td>a cause: leaks, DoS</td></tr><tr><td><b>APT / state</b></td><td>obtain <b>and maintain</b> access; espionage</td></tr></table></div>
+<div class="b h3c"><h3>Vectors</h3>
+<p>Direct access (unlocked PC, <b>boot disk</b>) · removable media (trick into USB) · email (attachment) · remote & wireless · web (<b>drive-by</b>) · cloud (weak account).</p></div>
+
+<div class="wk w4">LEC 4 · Recon commands</div>
+<div class="b h4c"><h3>Idea</h3>
+<p>Reconnaissance = <b>map the attack surface</b>. Footprinting = hosts, IP ranges, routes. Defence: asset list, <b>rogue</b> devices, config errors. Public IP ← ISP; local IP ← router (DHCP).</p></div>
+<div class="b h4c"><h3>Commands</h3>
+<table><tr><td><b>ipconfig</b></td><td>Windows interfaces</td></tr><tr><td><b>ifconfig / ip addr</b></td><td>Linux interfaces</td></tr><tr><td><b>ip route / route -n</b></td><td>Linux routes</td></tr><tr><td><b>ping IP</b></td><td>ICMP; silent = <b>may</b> be unreachable</td></tr><tr><td><b>netdiscover -r range</b></td><td>LAN by ARP: IP, MAC, vendor</td></tr><tr><td><b>nmap -sn range</b></td><td>hosts, <b>no ports</b></td></tr><tr><td><b>nmap -Pn IP</b></td><td>ports, <b>no ping</b></td></tr><tr><td><b>nmap -sS IP</b></td><td>stealth (SYN)</td></tr><tr><td><b>nmap -sV IP</b></td><td>service versions</td></tr><tr><td><b>-p- · -F · -A · -T0…5</b></td><td>all ports · top 100 · aggressive · slow…fast</td></tr></table></div>
+<div class="b h4c"><h3>Also</h3>
+<p>Zenmap = GUI. masscan = very fast. 22 ssh, 80 http, 445 SMB, 3389 Remote Desktop. Lab: ls list, pwd where am I, airmon-ng start wlan0 = monitor mode.</p></div>
+
+<div class="wk w5">LEC 5 · Vulnerabilities</div>
+<div class="b h5c"><h3>Type → fix</h3>
+<table><tr><td><b>Human</b></td><td>link, shared password, USB → training, MFA</td></tr><tr><td><b>Zero-day</b></td><td>before the developer knows → mitigations</td></tr><tr><td><b>Legacy</b></td><td>no more patches → <b>isolate</b></td></tr><tr><td><b>OS / firmware</b></td><td>kernel flaw → <b>privilege escalation</b></td></tr><tr><td><b>Application</b></td><td>detailed errors → generic message, protected log</td></tr><tr><td><b>Hardware</b></td><td>flaw in device, IoT → replace</td></tr><tr><td><b>Default settings</b></td><td>factory login → change, disable</td></tr><tr><td><b>Unsecured root</b></td><td>→ strong password, limit use</td></tr><tr><td><b>Open permissions</b></td><td>→ <b>least privilege</b></td></tr><tr><td><b>Open ports</b></td><td>→ disable, restrict by IP</td></tr><tr><td><b>Unsecure protocol</b></td><td>cleartext, <b>MITM</b> → encrypt</td></tr><tr><td><b>Weak encryption</b></td><td>→ strong modern method</td></tr></table></div>
+<div class="b h5c"><h3>Impacts</h3>
+<b>Breach</b>: read, moved, changed, deleted without permission. <b>Exfiltration</b>: moved <b>outside</b>. Identity theft, financial, reputation.</div>
+<div class="b h5c"><h3>Why manage</h3>
+<p>Early detection, compliance (HIPAA), risk reduction, planning, response readiness. Never a guarantee.</p></div>
+
+<div class="wk w7">LEC 7 · Social engineering</div>
+<div class="b h7c"><h3>Techniques</h3>
+<table><tr><td><b>Impersonation</b></td><td>pretends to be someone</td></tr><tr><td><b>Dumpster diving</b></td><td>garbage</td></tr><tr><td><b>Tailgating</b></td><td>enters <b>without</b> their knowledge</td></tr><tr><td><b>Piggybacking</b></td><td>enters <b>with</b> permission</td></tr><tr><td><b>Shoulder surfing</b></td><td>watches (also CCTV)</td></tr><tr><td><b>Lunchtime</b></td><td>open unattended PC → screen lock</td></tr><tr><td><b>Phishing</b></td><td>social engineering + <b>spoofing</b></td></tr><tr><td><b>Spear / whaling</b></td><td>one person / top management</td></tr><tr><td><b>Vishing</b></td><td>voice, VoIP</td></tr></table></div>
+<div class="b h7c"><h3>Clue</h3>
+<p>company-<b>secure</b>.com ≠ company.com. Report, do not click.</p></div>
+
+<div class="wk w8">LEC 8–9 · Malware</div>
+<div class="b h8c"><h3>How it enters</h3>
+<table><tr><td><b>Virus</b></td><td>needs a host file: non-resident, memory resident, boot, script/macro</td></tr><tr><td><b>Worm</b></td><td>alone over the network; bandwidth, DoS</td></tr><tr><td><b>Trojan</b></td><td>hidden in legitimate-looking installer</td></tr><tr><td><b>PUP / grayware</b></td><td>unwanted, not surely malicious</td></tr></table></div>
+<div class="b h8c"><h3>What it does</h3>
+<table><tr><td><b>Spyware / keylogger</b></td><td>watches / keystrokes</td></tr><tr><td><b>Adware</b></td><td>changes the browser (a PUP)</td></tr><tr><td><b>Backdoor / RAT</b></td><td>avoids authentication / malware that does it</td></tr><tr><td><b>Botnet</b></td><td>DDoS, spam, cryptomining</td></tr><tr><td><b>Rootkit</b></td><td><b>SYSTEM / root</b>, conceals itself</td></tr><tr><td><b>Ransomware</b></td><td>scare, simple fix</td></tr><tr><td><b>Crypto-malware</b></td><td>encrypts; only <b>backups</b> (Cryptolocker)</td></tr></table></div>
+<div class="b h8c"><h3>Indicators</h3>
+<p>A-V alert (EPP, signature, <b>UEBA</b> behaviour) · <b>sandbox</b> (isolated, Cuckoo) · resources (Task Manager, top: not proof) · file system (metadata, timeline).</p></div>
+
+<div class="wk w10">LEC 10 · Cryptography</div>
+<div class="b h10c"><h3>Words</h3>
+<p>Plaintext → <b>cipher</b> → ciphertext. Cryptanalysis = cracking. Obscurity = hiding, high risk. Alice sends, Bob receives, Mallory attacks.</p></div>
+<div class="b h10c"><h3>Three tools</h3>
+<table><tr><td><b>Hash</b></td><td>0 keys, one-way, fixed length → <b>integrity</b>. SHA-256 (256 bits), MD5 (128). Rare: collision</td></tr><tr><td><b>Symmetric</b></td><td>1 shared key, very fast, bulk → <b>confidentiality</b>. Issue: <b>delivering the key</b></td></tr><tr><td><b>Asymmetric</b></td><td>public + private → confidentiality <b>+ identity</b>. RSA, trapdoor. Issue: slow (overhead)</td></tr></table></div>
+<div class="b h10c"><h3>Secret for Bob</h3>
+<p>Encrypt: <b>Bob's public</b>. Decrypt: Bob's private. File check: same hash = unchanged.</p></div>
+
+<div class="wk w11">LEC 11 · Authentication</div>
+<div class="b h11c"><h3>IAM</h3>
+<table><tr><td><b>Identification</b></td><td>create an account / ID</td></tr><tr><td><b>Authentication</b></td><td><b>prove</b> who you are</td></tr><tr><td><b>Authorization</b></td><td>rights (ACL: READ yes, WRITE no)</td></tr><tr><td><b>Accounting</b></td><td>log and alert</td></tr></table></div>
+<div class="b h11c"><h3>Factors</h3>
+<b>Know</b>: password, PIN, pattern · <b>Have</b>: card, fob, phone code (once, brief) · <b>Are / do</b>: fingerprint / gait (template). Subject requests, object = resource.</div>
+<div class="b h11c"><h3>MFA</h3>
+<p>Different <b>types</b>. Password + PIN = 1. Card + PIN = 2FA. Fingerprint card + PIN = 3FA. Design: C no leaks, I hard to trick, A quick.</p></div>
+
+<div class="wk w6">SCENARIOS · how to write</div>
+<div class="b h6c"><h3>Recipe</h3>
+<p>1 key word · 2 weakness <b>+ type</b> · 3 one fix, or the full command <b>with the address</b>.</p></div>
+<div class="b h6c"><h3>Midterm Q31</h3>
+<p>Outdated OS = software (legacy) · unknown USB = human · unneeded service = weak network configuration. <code>nmap 198.168.16.1/24</code> or <code>netdiscover -r 198.168.16.1/24</code>.</p></div>
+<div class="b h6c"><h3>V / T / R</h3>
+<p>Weak passwords / brute force attacker / accounts opened and grades changed. Preventive: policy + MFA. Corrective: lock, reset, audit.</p></div>
+<div class="b h6c"><h3>Corrective verbs</h3>
+<p>isolate · remove · restore · reset. <b>Preventive</b>: train · update · encrypt · MFA.</p></div>
+<div class="b h6c"><h3>Examples</h3>
+<p>Change Healthcare C + A · Tesla insider · Salt Typhoon APT · MOVEit zero-day, supply chain.</p></div>
+<div class="wk wt">TOP TRAPS</div>
+<div class="b htc"><div class="t"><p>"guarantee / definitely" is usually wrong · insider = permission, not place · guard = operational · backup = corrective · deterrent does not block · legacy = software; old router flaw = hardware · boot disk = direct access · ransomware hits availability first · -sn no ports, -Pn no ping · netdiscover does not show ports · no ping reply ≠ does not exist · breach may stay inside · PUP ≠ Trojan · high CPU ≠ proof · hash ≠ encryption · RSA is not a hash · username + password = one factor · phone code = something you have · logged in but refused = authorization</p></div></div>
+</div>
+</div>
+</body>
+</html>

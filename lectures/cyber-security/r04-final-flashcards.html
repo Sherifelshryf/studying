@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security - Final Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#0f6e6e;--accent-soft:#dff2f1;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#6fd0cd;--accent-soft:#153534;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#6fd0cd;--accent-soft:#153534;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{display:block;margin:-8px 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Final Flashcards &amp; Quiz<small>Cyber Security · CSC3104 · Lectures 1–11 · Made by Sherif</small></h1></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"L1":"Lec 1 · CIA & data","L2":"Lec 2 · Roles & controls","L3":"Lec 3 · Actors & vectors","L4":"Lec 4 · Recon tools","L5":"Lec 5 · Vulnerabilities","L7":"Lec 7 · Social engineering","L8":"Lec 8–9 · Malware","LA":"Lec 10 · Cryptography","LB":"Lec 11 · Authentication","S":"Scenarios"};
+
+const CARDS = [
+["L1","Definition of cybersecurity","The effort to protect networked systems and data from **unauthorized use or harm**."],
+["L1","The three levels of protection","**Personal** (identity, data, devices), **corporate** (reputation, customer data), **national** (security and well-being of citizens)."],
+["L1","What is personal data?","Any information that **uniquely identifies you**: name, birth date, photos, messages, medical, education, employment and financial records."],
+["L1","What do criminals want?","Your **money** (stolen credentials, scams) and your **identity** (credit accounts, medical or tax fraud in your name)."],
+["L1","Confidentiality","Restrict access to **authorized** individuals. Another word: privacy. Question: who **saw** it?"],
+["L1","Integrity","Accuracy, consistency and trustworthiness over the whole life cycle. Question: did anyone **change** it?"],
+["L1","Availability","Timely access for **authorized** users. Question: was it working when needed?"],
+["L1","How is availability maintained?","Maintain equipment, repair hardware, keep the OS and software up to date, create backups, plan quick recovery."],
+["L1","Compartmentalized data","Divided by security or sensitivity level, so each person sees only their part."],
+["L2","Non-repudiation","A subject **cannot deny** creating, modifying or sending something. Achieved by a digital signature or audit log."],
+["L2","Security policy","A **formalized statement** that defines how security will be implemented within an organization."],
+["L2","CISO / CSO / Director of Security","Overall internal responsibility for security."],
+["L2","Technical staff vs non-technical staff","Technical: **implement, maintain, monitor** the policy. Non-technical: **comply** with policy and legislation."],
+["L2","SOC","Security Operations Center: a **location** where professionals monitor and protect critical assets."],
+["L2","CIRT / CSIRT / CERT","A dedicated **incident response** team, single point of contact for incidents. Three names, one idea."],
+["L2","Incident response cycle","Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity."],
+["L2","Technical / operational / managerial","By a **system** (firewall, antivirus) / by **people** (guards, training) / **oversight** (risk identification, policy)."],
+["L2","Preventive / detective / corrective","**Before** (ACL, anti-malware) / **during**, records (logs) / **after**, reduces impact (backup, patching the exploited hole)."],
+["L2","Deterrent control","Does not physically prevent; **discourages**. Signs, warnings of legal penalties."],
+["L2","Compensating control","A **substitute** for the main control with the same or better protection by a different method."],
+["L2","Physical control","Alarms, gateways, locks, lighting, cameras, guards: deter and detect access to premises."],
+["L3","Vulnerability / threat / risk","The **weak point** / anything with the **potential to harm** / the **likelihood and impact** of a threat actor exploiting it."],
+["L3","Asset","What you protect: people, property, information."],
+["L3","Insider vs external","Has **permissions** on the system vs no account or authorization. The place does not matter."],
+["L3","Three kinds of insider","Negligent, malicious, compromised."],
+["L3","Intent vs motivation","Intent: **what** they hope to achieve. Motivation: **why**."],
+["L3","White / gray / black hat","Authorized / no approval but does not exploit (may seek bug bounty) / unauthorized, for own benefit."],
+["L3","Script kiddie","Uses ready hacker tools **without understanding** how they work."],
+["L3","Hacktivist","Attacks for a political or social **cause**: leaks, DoS."],
+["L3","APT","Ongoing ability of an adversary to **obtain and maintain access** with many tools. Usually state actors."],
+["L3","The six attack vectors","Direct access, removable media, email, remote & wireless, web & social media, cloud."],
+["L3","Direct access examples","Unlocked workstation, **boot disk**, stolen device."],
+["L3","Drive-by download","A compromised site infects the browser **automatically** when opened."],
+["L4","Network reconnaissance","The process of **mapping out the attack surface**. Used by attackers and defenders."],
+["L4","Topology discovery (footprinting)","Scanning for **hosts, IP ranges and routes**. Also: asset database, rogue systems, configuration errors."],
+["L4","Public IP vs local IP","Public: assigned by the **ISP**. Local: assigned by your **router** through DHCP."],
+["L4","ipconfig vs ifconfig","**Windows** vs **Linux** network interface configuration."],
+["L4","ping","Probes a host with **ICMP**. No reply = it **may** be unreachable."],
+["L4","Route table on Linux","{{ip route}} or {{route -n}}"],
+["L4","netdiscover -r 192.168.1.0/24","Scans the range by **ARP** on the LAN. Shows IP, MAC, count, length, vendor."],
+["L4","nmap -sn","Discover hosts, **no port scan**."],
+["L4","nmap -Pn","Skip host discovery (**no ping**) and scan ports. For hosts that block ping."],
+["L4","nmap -sS","**Stealth** (SYN) scan: does not complete the handshake."],
+["L4","nmap -sV","Service and **version** detection."],
+["L4","nmap -p- / -F / -A","All 65,535 ports / top 100 / aggressive (OS, version, scripts, traceroute)."],
+["L4","Service discovery","Which **OS, services and application software** a host runs."],
+["L4","Zenmap","The **GUI** for nmap."],
+["L4","Ports 22, 80, 445, 3389","ssh, http, microsoft-ds (SMB), Remote Desktop."],
+["L5","The four vulnerability types","**Human** (behaviour), **software** (code), **hardware** (device), **configuration** (setup)."],
+["L5","Why manage vulnerabilities? (5)","Early detection, compliance (HIPAA), risk reduction, strategic planning, incident response preparedness."],
+["L5","Zero-day","Exploited **before the developer knows** or can release a patch. Use mitigations and monitor."],
+["L5","Zero-day: vulnerability / exploit / attack","The unknown bug / the technique / the successful use of it."],
+["L5","Legacy platform","No longer supported with patches: **unpatchable**. Isolate on a network the attacker cannot physically connect to."],
+["L5","Privilege escalation","Malicious code runs with **higher rights** (system or root). Typical of kernel flaws."],
+["L5","How should an application fail?","**Gracefully**, without revealing information. Details go to a protected log."],
+["L5","Weak host: three mistakes","**Default settings, unsecured root accounts, open permissions.**"],
+["L5","Weak network: three mistakes","**Open ports & services, unsecure protocols (cleartext, MITM), weak encryption.**"],
+["L5","Data breach vs data exfiltration","Read, transferred, modified or deleted without authorization vs **moved to an external** network or media."],
+["L5","Impacts of an incident","Breach / exfiltration, identity theft, financial, reputation (also from availability loss)."],
+["L5","Two ways to harden services","Restrict endpoints **by IP**; **disable** unneeded services."],
+["L7","Social engineering","\"Hacking the human\": **eliciting information** or getting someone to **perform an action**."],
+["L7","Impersonation","Pretending to be someone else. Works when identity is hard to verify (phone, email)."],
+["L7","Dumpster diving","Searching **garbage** for documents or discarded removable media."],
+["L7","Tailgating vs piggybacking","Entering **without** the employee's knowledge vs **with** their permission."],
+["L7","Shoulder surfing","Learning a password or PIN by **watching**. Also remotely by CCTV."],
+["L7","Lunchtime attack","Using a workstation left **unattended while logged on**. Defence: screen lock."],
+["L7","Phishing","Social engineering **+ spoofing**."],
+["L7","Spear phishing vs whaling","Tailored to a specific user vs aimed at **upper management** (\"big fish\")."],
+["L7","Vishing","Phishing by **voice**: phone or VoIP."],
+["L8","Malware definition","Software that does something bad, **from the perspective of the system owner**."],
+["L8","Virus vs worm","Infects a **host file** vs replicates over the **network** without user intervention."],
+["L8","Trojan","Concealed within an installer for software that **appears legitimate**."],
+["L8","PUP / grayware","Installed alongside other software; not automatically regarded as malicious."],
+["L8","Four virus types","Non-resident, memory resident, boot, script & macro."],
+["L8","What can a worm cause?","Consumes bandwidth, crashes a server (**DoS**), may carry a payload."],
+["L8","Spyware, keylogger, adware","Watches (screen, mic, webcam) / records **keystrokes** / reconfigures the **browser**."],
+["L8","Backdoor vs RAT","Any access that avoids authentication (even a default password) vs **malware** that mimics remote control programs."],
+["L8","Botnet uses","**DDoS, spam, cryptomining.**"],
+["L8","Rootkit","Malware running with **SYSTEM / root** privilege, so it can conceal itself."],
+["L8","Persistence","Surviving a restart: registry entry or service."],
+["L8","Ransomware vs crypto-malware","Scare message, simple to fix vs **encrypts files**; only up to date **backups** help."],
+["L8","Four malware indicators","Antivirus notifications, sandbox execution, resource consumption, file system."],
+["L8","High CPU use means…","A **reason to investigate**, not definitive proof."],
+["L8","UEBA","User and entity **behavior** analytics: catches what signature matching missed."],
+["L8","Sandbox","A system completely **isolated** from its host for testing malware. Example: Cuckoo."],
+["LA","Plaintext, ciphertext, cipher, cryptanalysis","Unencrypted message / encrypted message / the algorithm / the art of **cracking**."],
+["LA","Alice, Bob, Mallory","Sender, intended recipient, malicious attacker."],
+["LA","Security through obscurity","Keeping a secret by **hiding** it. High risk on any network."],
+["LA","Hash: two properties","**Fixed-length** output and **one-way**. Also called checksum, digest."],
+["LA","SHA-256 vs MD5","256-bit, strongest family vs **128-bit**, kept for compatibility."],
+["LA","Collision","Two different inputs give the **same** hash."],
+["LA","What does a hash prove?","**Integrity**: compare the computed hash with the published one."],
+["LA","Symmetric encryption","**Same** secret key both ways. Very fast, bulk data. Problem: **key distribution**."],
+["LA","Asymmetric encryption","**Public + private** pair; each reverses the other. Proves identity. More computing overhead."],
+["LA","A secret message to Bob uses…","**Bob's public key** to encrypt, **Bob's private key** to decrypt."],
+["LA","RSA / trapdoor function","Public key algorithm. Easy with the public key, hard to reverse **without the private key**."],
+["LB","Subject vs object","Requests access (user, device, process) vs the **resource** (file, server, database)."],
+["LB","The four IAM processes in order","Identification → Authentication → Authorization → Accounting."],
+["LB","Authentication vs authorization","**Proving** who you are vs what **rights** you have."],
+["LB","Accounting","Tracking authorized use and **alerting** on unauthorized use."],
+["LB","The three factors","Know (password, PIN), have (card, fob, token), are / do (fingerprint, gait)."],
+["LB","Soft token","A code on a smartphone: valid **once**, for a brief time. Something you **have**."],
+["LB","Template","The first biometric scan stored for later comparison."],
+["LB","MFA","More than one **type** of factor. Password + PIN is still **one** factor."],
+["LB","3FA example in the slides","Smart card with fingerprint reader **+ PIN**."],
+["LB","CIA for authentication","C: credentials do not leak. I: hard to bypass or trick. A: does not slow the work."],
+["S","Scenario recipe","Key word → name the weakness **and its type** → one fitting fix or command."],
+["S","Everyone can edit salary files","**Open permissions** (configuration). Fix: **least privilege**."],
+["S","Factory password, remote management on","**Default settings** (weak host). Change credentials, disable remote management, trusted IPs only."],
+["S","Password captured as cleartext","**Unsecure protocol**, enables MITM. Use an encrypted protocol."],
+["S","Manager denies approving a payment","**Non-repudiation** missing. Digital signature or tamper-evident audit."],
+["S","Unknown USB from a corridor","**Human** vulnerability (midterm model answer)."],
+["S","Preventive vs corrective words","Preventive: train, policy, MFA, encrypt, update. Corrective: isolate, remove, restore, reset."],
+["S","Permission 777","Read, write, execute for **everyone**. Breaks least privilege."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["L1","A hospital employee opens a neighbour's medical file out of curiosity. Nothing is changed.",["Confidentiality","Integrity","Availability","Non-repudiation"],"It was only seen."],
+["L1","A bank balance is altered by an outsider while the app keeps working.",["Integrity","Availability","Confidentiality","Authentication"],"Changed; the app is online."],
+["L1","Which action supports availability most?",["Keeping tested backups","Hiding a file name","Signing a contract","Publishing the password policy"],"Backups let you recover quickly."],
+["L1","Cybersecurity is best described as:",["Technology, practices and awareness","One antivirus product","The job of the IT manager alone","Protecting buildings"],"A broad effort, not a tool."],
+["L2","A sign says \"Trespassers will be prosecuted\". This control is:",["Deterrent","Corrective","Detective","Compensating"],"It discourages only."],
+["L2","A log records a failed login. By function it is:",["Detective","Preventive","Corrective","Deterrent"],"Identifies and records."],
+["L2","A security guard is which category by implementation?",["Operational","Technical","Managerial","Logical"],"Carried out by people."],
+["L2","Restoring data after an attack is:",["Corrective","Preventive","Detective","Physical"],"After the event."],
+["L2","Who has overall responsibility for security?",["CISO","The newest employee","The ISP","The SOC visitor"],"Or CSO / Director of Security."],
+["L2","The team you notify about an incident:",["CIRT","SLA","DHCP","UEFI"],"Also CSIRT or CERT."],
+["L2","A formalized statement of how security is implemented:",["Security policy","Attack vector","Audit log","Template"],"The slide's definition."],
+["L3","\"Employees use weak passwords\" is a:",["Vulnerability","Threat","Risk","Vector"],"A weak point."],
+["L3","\"Loss of customer data and fines\" is a:",["Risk","Vulnerability","Threat actor","Control"],"It names the loss."],
+["L3","A teenager runs a downloaded tool without knowing how it works:",["Script kiddie","State actor","White hat","Hacktivist"],"Ready-made tools."],
+["L3","A tester with a signed permission attacks the bank's site:",["White hat","Gray hat","Black hat","Insider"],"Authorized penetration testing."],
+["L3","A business partner with an account copies secrets. They are:",["An insider","An external actor","A script kiddie","A gray hat"],"They have permissions."],
+["L3","An unlocked machine is started from a boot disk. The vector:",["Direct access","Removable media","Cloud","Email"],"The slide lists boot disk under direct access."],
+["L3","Opening a site infects the browser with no click:",["Drive-by download","Vishing","Tailgating","Footprinting"],"Web vector."],
+["L4","List devices on your LAN with their vendors:",["netdiscover -r 192.168.1.0/24","ipconfig /all","ping -c 4 192.168.1.0","nmap -sV 192.168.1.10 -T4"],"ARP output includes the vendor."],
+["L4","Hosts only, no ports:",["nmap -sn","nmap -Pn","nmap -p-","nmap -sV"],"n = no ports."],
+["L4","A server ignores ping but you need its ports:",["nmap -Pn","nmap -sn","ping -c 4","ip route"],"Skip host discovery."],
+["L4","Find the exact version of a web server:",["nmap -sV","nmap -sn","netdiscover -h","route -n"],"V = version."],
+["L4","ifconfig belongs to:",["Linux","Windows","The router page","Nmap"],"Windows uses ipconfig."],
+["L4","A host gives no ping reply. You can say it:",["May be unreachable","Does not exist","Is infected","Has no open ports"],"It might block ICMP."],
+["L4","The purpose of reconnaissance:",["Map the attack surface","Encrypt traffic","Restore backups","Create accounts"],"Hosts, ranges, routes."],
+["L4","An unknown device appears in a scan. First:",["Verify its identity","Delete the subnet","Assume it is an attack","Publish its IP"],"Verify, then investigate."],
+["L5","The vendor stopped updates five years ago:",["Legacy platform","Zero-day","Open ports","Human"],"No longer supported."],
+["L5","Attackers used the bug before the vendor heard of it:",["Zero-day","Legacy platform","Weak encryption","Default settings"],"Before the developer knows."],
+["L5","The router still uses admin / admin:",["Default settings","Zero-day","Hardware flaw","Weak encryption"],"Weak host configuration."],
+["L5","Telnet sends the password as readable text:",["Unsecure protocol","Weak encryption","Open permissions","Legacy hardware"],"Cleartext: no encryption at all."],
+["L5","Code from a guest account now runs as root:",["Privilege escalation","Data exfiltration","Service discovery","Collision"],"Higher rights."],
+["L5","Customer records are uploaded to the attacker's server:",["Data exfiltration","Availability loss","Identity theft","Reconnaissance"],"Moved to an external place."],
+["L5","The best protection for an unpatchable machine:",["Isolate its network","Wait for the patch","Give it a public IP","Hide its name"],"A control other than patching."],
+["L5","Vulnerability management mainly:",["Lowers likelihood and impact","Guarantees safety","Replaces policies","Finds hackers' names"],"Reduces, never guarantees."],
+["L7","A stranger asks you to hold the badge door and you do:",["Piggybacking","Tailgating","Whaling","Lunchtime attack"],"With your permission."],
+["L7","A stranger slips in behind you unnoticed:",["Tailgating","Piggybacking","Shoulder surfing","Vishing"],"Without your knowledge."],
+["L7","A fake invoice written specially for the CEO:",["Whaling","Vishing","Dumpster diving","Phishing in general"],"Upper management."],
+["L7","An email to a developer that names their current project:",["Spear phishing","Whaling","Vishing","Tailgating"],"A specific target, not top management."],
+["L7","A phone call from \"your bank\" asks for the PIN:",["Vishing","Smurfing","Whaling","Footprinting"],"Voice channel."],
+["L7","A thief reads a phone list from the bin:",["Dumpster diving","Shoulder surfing","Reconnaissance by ARP","Impersonation"],"Garbage."],
+["L7","An automatic screen lock defends mainly against:",["Lunchtime attacks","Whaling","Dumpster diving","Vishing"],"An unattended machine."],
+["L7","Phishing combines social engineering with:",["Spoofing","Hashing","Patching","Accounting"],"The slide's definition."],
+["L8","Spreads across the network with no user action:",["Worm","Macro virus","Trojan","PUP"],"Self-replicating."],
+["L8","A free game installer that hides malware:",["Trojan","Worm","Boot virus","Botnet"],"Appears legitimate."],
+["L8","A Word document asks to enable macros and then infects files:",["Macro virus","Worm","Rootkit","Adware"],"Uses the scripting engine."],
+["L8","It stays active after the infected program closes:",["Memory resident virus","Non-resident virus","PUP","Adware"],"It has its own process."],
+["L8","Everything you type is sent to an attacker:",["Keylogger","Adware","Boot virus","Sandbox"],"A kind of spyware."],
+["L8","Malware that mimics a remote control program:",["RAT","UEBA","PUP","EPP"],"Remote access trojan."],
+["L8","Thousands of infected cameras flood one site:",["Botnet DDoS","Rootkit","Collision","Drive-by download"],"Many machines, one command."],
+["L8","Malware with SYSTEM rights that hides itself:",["Rootkit","Adware","PUP","Macro virus"],"The privilege is what defines it."],
+["L8","Files are encrypted and payment is demanded. What helps most?",["Up-to-date backups","A new keyboard","A deterrent sign","Changing the browser"],"Otherwise extremely difficult to mitigate."],
+["L8","The antivirus is silent but a file looks suspicious:",["Run it in a sandbox","Run it on the server","Email it to staff","Rename it"],"Isolated from the host."],
+["L8","Which tool shows CPU use in Linux?",["top","ipconfig","netdiscover","pwd"],"Task Manager is the Windows one."],
+["LA","A hash is mainly used for:",["Integrity","Confidentiality","Bulk encryption","Availability"],"It shows whether data changed."],
+["LA","The output of MD5 is:",["128 bits","256 bits","Same length as the file","64 characters of plaintext"],"SHA-256 gives 256."],
+["LA","One shared key, very fast, large files:",["Symmetric","Asymmetric","Hashing","Trapdoor"],"Bulk encryption."],
+["LA","The main weakness of symmetric encryption:",["Delivering the key safely","It has two keys","It is one-way","It is too slow"],"Key distribution."],
+["LA","Alice sends Bob a secret. She encrypts with:",["Bob's public key","Bob's private key","Her own public key","Her own private key"],"Only Bob can reverse it."],
+["LA","Which one is NOT a hash?",["RSA","SHA-256","MD5","SHA"],"RSA is public key cryptography."],
+["LA","Two different files give one digest:",["Collision","Cipher","Credential","Containment"],"Unlikely, but possible."],
+["LA","The person trying to alter the message:",["Mallory","Alice","Bob","CISO"],"The malicious attacker."],
+["LA","Cryptanalysis is:",["Cracking cryptographic systems","Creating and sharing secret keys","Sending ciphertext to Bob","Hiding files in other files"],"The slide's definition."],
+["LB","You log in, but cannot open the grades file:",["Authorization","Authentication","Identification","Accounting"],"Rights, not identity."],
+["LB","Proving you are who you claim to be:",["Authentication","Authorization","Accounting","Identification"],"By credentials."],
+["LB","A file on the server is a(n):",["Object","Subject","Factor","Template"],"The resource."],
+["LB","Password + secret question:",["One factor","2FA","3FA","Biometric"],"Both are known."],
+["LB","ATM card + PIN:",["2FA","One factor","3FA","Ownership only"],"Have + know."],
+["LB","A code texted to your phone belongs to:",["Something you have","Something you know","Something you are","Location"],"It proves you hold the phone."],
+["LB","Recognizing a person by how they walk:",["Behavioral biometric","Knowledge factor","Ownership factor","Physiological biometric"],"Gait is something you do."],
+["LB","The system records who opened a file and when:",["Accounting","Authorization","Identification","Hashing"],"Audit log."],
+["S","\"The site is online, but a grade was changed.\"",["Integrity","Availability","Confidentiality","Recovery"],"\"Online\" rules out availability."],
+["S","The best fix for a shared folder everyone can edit:",["Least privilege","A bigger disk","Digital signature","Netdiscover"],"Give each role only what it needs."],
+["S","An approval was denied and there is no proof. Add:",["A digital signature","A firewall","A sandbox","Better lighting"],"Non-repudiation."],
+["S","A web server runs FTP it does not need:",["Disable the service","Train the users","Hash the files","Buy a new server"],"Unnecessary open service."],
+["S","Error pages reveal the database name. Show users:",["A generic message","More detail","The log file","The source code"],"Details go to protected logs."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("cyffc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("cyffc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>

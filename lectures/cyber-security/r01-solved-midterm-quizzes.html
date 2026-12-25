@@ -212,7 +212,7 @@ const Q2S=SCN("Quiz 2. Employee denies approving a transfer","",[["Property","No
 +SCN("Quiz 3. Hosts first, then a host that ignores ping","",[["Hosts, no ports","<code>nmap -sn 172.16.151.0/24</code>: host discovery without a port scan"],["Ports of the silent host","<code>nmap -Pn [host]</code>: skips host discovery and treats it as online"]])
 +SCN("Quiz 4. ARP discovery, then services on one host","",[["Devices","<code>netdiscover -r 192.168.1.0/24</code>: fast ARP discovery on the LAN (IP, MAC, vendor)"],["Services","<code>nmap -sV 192.168.1.10</code>: open ports, services and versions"]])
 +SCN("Quiz 5. Grading server disk fails in exam week","",[["CIA","Availability"],["Restore","Corrective: replace the disk, restore from backup"],["Maintain","Test backups regularly, apply pending updates, keep a recovery plan"]])
-+SCN("Quiz 6. Unlocked workstation with a USB boot disk","",[["Attack vector","Direct access (with removable media)"],["Control","Preventive: automatic screen lock, disable USB boot, locked rooms, user training"]]);
++SCN("Quiz 6. Unlocked workstation with a USB boot disk","",[["Attack vector","Direct access: the slide lists \"unlocked workstation\" and \"boot disk\" under it"],["Control","Preventive: automatic screen lock, disable USB boot, locked rooms, user training"]]);
 const KEYT=LTRB(`<table><tr><th>Quiz 1</th><th>1–5</th><th>6–10</th><th>11–15</th><th>16–20</th></tr><tr><td>A</td><td>B A B A A</td><td>B B B B B</td><td>A B B A A</td><td>B C A A B</td></tr><tr><td>B</td><td>B B B A C</td><td>B B B B B</td><td>A A B A B</td><td>A C B B B</td></tr><tr><td>C</td><td>B C A A A</td><td>A B B A B</td><td>B A A A A</td><td>A A A B A</td></tr><tr><td>D</td><td>A A A A A</td><td>A A A A A</td><td>A A A A A</td><td>A A A A A</td></tr></table>`);
 const DR=k=>`<div class="drill" data-drill="${k}"></div>`;
 const AR=[
@@ -278,7 +278,7 @@ body:`<p>إجابات بتاعتنا، بنفس أسلوب إجابات الدك
 example:"غطي عمود الإجابة وجاوب بصوت عالي، وبعدين قارن.",
 mistake:"تكتب [[corrective control]] = \"تدريب\". التدريب قبل الحادثة = [[preventive]]. الـ [[corrective]] بيصلح اللي حصل: [[backup, restore, remove]].",
 linkback:"الجزء 1: الجدول اللي فيه تجاوب إزاي.",
-q:{text:"جهاز متساب مفتوح وفيه USB boot disk. الـ attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"وصول مادي للجهاز، ومعاه [[removable media]]."}}
+q:{text:"جهاز متساب مفتوح وفيه USB boot disk. الـ attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"السلايد حاطط [[unlocked workstation]] و [[boot disk]] تحت [[direct access]]، مش [[removable media]]."}}
 ];
 const EN=[
 {id:"p1",title:"How does the exam ask?",
@@ -343,7 +343,7 @@ body:`<p>Our answers, in the style of the lecturer's.</p>`+Q1S+Q2S,
 example:"Cover the answer column, answer aloud, then compare.",
 mistake:"Writing \"training\" as a corrective control. Training comes before the incident = preventive. Corrective repairs what happened: backup, restore, remove.",
 linkback:"Part 1: the table on how to answer.",
-q:{text:"A machine left unlocked with a USB boot disk in it. The attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"Physical access to the machine, with removable media."}}
+q:{text:"A machine left unlocked with a USB boot disk in it. The attack vector:",opts:["Direct access","Cloud","Email","Web"],correct:0,why:"The slide lists the unlocked workstation and boot disk under direct access, not removable media."}}
 ];
 const LECTURE=EX({key:"cyber-security/r01",title:"Cyber Security - Solved midterm and quizzes",course:CRS,number:1,
 meta:META("Midterm و Quizzes محلولين","Midterm Fall 2026 + Lecture 6 + Quizzes 1–6","Mid-term exam model answer, Lec 6 Revision and Quizzes 1-6"),parts:{ar:AR,en:EN},
