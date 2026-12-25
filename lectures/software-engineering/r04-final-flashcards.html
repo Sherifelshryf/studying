@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering - Final Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#3b3fb8;--accent-soft:#e9eafb;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#9aa0ff;--accent-soft:#23264a;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#9aa0ff;--accent-soft:#23264a;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{display:block;margin:-8px 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Final Flashcards &amp; Quiz<small>Software Engineering · CSC3201 · Lectures 1–11 · Made by Sherif</small></h1></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"L1":"Lec 1 · Processes","L2":"Lec 2 · Agile","L3":"Lec 3 · Requirements","L4":"Lec 4 · Activity & use case","L5":"Lec 5–6 · Classes","L7":"Lec 7 · Interaction & state","L8":"Lec 8 · Architecture","L9":"Lec 9 · Design patterns","LA":"Lec 10 · Testing basics","LB":"Lec 11 · Techniques","S":"Sheets & Java"};
+
+const CARDS = [
+["L1","Definition of software","Computer **programs and associated documentation**. For a particular customer or a general market."],
+["L1","Definition of software engineering","An engineering discipline concerned with **all aspects of software production**."],
+["L1","CHAOS 2020: the three outcomes","**31% successful** (on time, budget, features), **50% challenged** (completed with problems), **19% failed** (cancelled or never used)."],
+["L1","CS vs SE vs system engineering","CS: theory and fundamentals. SE: practicalities of developing useful software. System engineering: hardware + software + process; SE is part of it."],
+["L1","System boundary and environment","Boundary: conceptual line around the system (its scope). Environment: outside, but can affect or be affected by the system."],
+["L1","Activities common to every process","Specification, design, implementation, validation, evolution. (Lecture 0 merges design + implementation into development and counts four.)"],
+["L1","Plan-driven vs agile","Plan-driven: all planned in advance, progress measured against the plan. Agile: planning is incremental and change is easier. Most real processes mix both."],
+["L1","Waterfall: the five phases","Requirements → System & software design → Implementation & **unit testing** → Integration & **system testing** → Operation & maintenance."],
+["L1","Waterfall: when, and its main drawback","Requirements well understood, little change, large multi-site projects. Drawback: difficult to accommodate change once under way."],
+["L1","Incremental: three benefits","Lower cost of changing requirements; easier customer feedback; more rapid delivery and deployment."],
+["L1","Incremental: two problems","The process is **not visible** to managers; system **structure degrades** unless you refactor."],
+["L1","Reuse-oriented: the stages","Component analysis → **requirements modification** → system design with reuse → development & integration."],
+["L1","COTS","Commercial-off-the-shelf: a ready product you buy."],
+["L2","The four agile values","Individuals and interactions **over** processes and tools.\nWorking software **over** comprehensive documentation.\nCustomer collaboration **over** contract negotiation.\nResponding to change **over** following a plan."],
+["L2","What happens in each agile iteration?","A full cycle: planning, requirements, design, coding, testing, then a working product shown to the client."],
+["L2","Five challenges of agile","Customer involvement, team adaptability, prioritization, maintaining simplicity, contracts."],
+["L2","Sprint","Fixed length, 2 to 4 weeks, producing a potentially shippable increment. Never extended."],
+["L2","Product Owner","Decides **what**: represents the customer, orders the Product Backlog, maximizes value."],
+["L2","Scrum Master","Protects the process and removes obstacles. Not a boss who assigns tasks."],
+["L2","Development Team","Decides **how**: self-organizing, designs, develops, tests, delivers."],
+["L2","The four Scrum events","Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective."],
+["L2","Review vs Retrospective","Review: the **product**, with stakeholders. Retrospective: the **way of working**, inside the team."],
+["L2","The three Scrum artifacts","Product Backlog (everything), Sprint Backlog (this sprint + plan), Increment (done and usable, even if not released)."],
+["L2","Kanban's two principles","**Visualization** on a board and smooth **flow**. No sprints. It exposes bottlenecks."],
+["L2","The 12 XP practices","Planning game, small releases, metaphor, simple design, testing, refactoring, pair programming, collective ownership, continuous integration, 40-hour week, on-site customer, coding standards."],
+["L2","Planning game: who does what?","Business: writes stories and sets their **order**. Development: **estimates** effort and capacity."],
+["L2","Pair programming","All production code by two programmers at **one** machine."],
+["L2","XP roles","Developer, customer, manager (tracker), coach."],
+["L2","Testing difficulties in XP","Programmers take shortcuts; some tests are hard to write (UI); completeness is hard to judge."],
+["L3","Definition of requirements engineering","Establishing the **services** the customer requires and the **constraints** under which the system operates and is developed."],
+["L3","User vs system requirements","User: natural language + diagrams, for customers. System: structured and detailed, for developers, may be part of a contract."],
+["L3","Functional / non-functional / domain","What it does / constraints on how / constraints from the field itself."],
+["L3","The three non-functional families","**Product** (behaviour), **organizational** (company policy), **external** (law, other systems)."],
+["L3","How do you measure reliability?","Mean time to failure, probability of unavailability, rate of failure occurrence, availability."],
+["L3","How do you measure robustness?","Time to restart after failure, % of events causing failure, probability of data corruption."],
+["L3","How do you measure ease of use?","Training time, number of help frames."],
+["L3","Two problems of domain requirements","**Understandability**: said, in language engineers do not know. **Implicitness**: so obvious that experts do not say it."],
+["L3","What does the requirements document say?","**WHAT** is required, not **HOW**. It is not a design document."],
+["L3","shall vs should","shall = mandatory. should = desirable."],
+["L3","Where do version history and anticipated changes go?","Version history: Preface. Anticipated changes: System evolution."],
+["L3","Five ways to write a specification","Natural language, structured natural language, design description languages, graphical notations, mathematical specifications."],
+["L3","The four RE activities","Elicitation, analysis, validation, management. Interleaved, not sequential."],
+["L3","The elicitation cycle","Discovery → classification & organization → prioritization & negotiation → specification."],
+["L3","Four elicitation techniques","Interviews (closed / open), scenarios, use cases, ethnography (observation)."],
+["L3","Five parts of a scenario","Starting situation, normal flow, what can go wrong, concurrent activities, final state."],
+["L3","Five validation checks","Validity, consistency, completeness, realism, verifiability."],
+["L3","Three validation techniques","Requirements reviews, prototyping, test-case generation."],
+["L3","Cost of a requirements error after delivery","Up to **100 times** the cost of an implementation error."],
+["L4","Business process vs business rule","Process: what is done, by whom, in what order. Rule: a constraint on how the business runs (\"late returns incur a fine\")."],
+["L4","Fork and join vs decision and merge","Bar: parallel, join waits for all. Diamond: alternatives, one path is taken."],
+["L4","How many transitions may an activity have?","One in and one out. Branching needs a diamond or a bar."],
+["L4","Swimlane","Groups activities by who is responsible."],
+["L4","Actor","A **role** outside the system; one person can play several."],
+["L4","Fields of a use case description","Identifier & name, initiator, goal, pre-condition, post-condition, main success scenario, (assumptions, extensions)."],
+["L4","Post-condition","A **state** true at the end, not an action."],
+["L4","Scenario vs use case","A scenario is one instance (path) of a use case."],
+["L4","«include»","**Always** happens, shared behaviour. Dashed arrow from the original **to the shared** use case."],
+["L4","«extend»","Happens **on a condition**. Dashed arrow from the extra use case **to the original**."],
+["L4","Actor generalization arrow","From the specialized actor to the general one, hollow head at the general."],
+["L4","What does 3.a.2 mean?","Second step of alternative a that starts at step 3."],
+["L4","Does a use case diagram show order?","No. Order is in the description or an activity diagram."],
+["L5","Three families of UML diagrams","Functional: use case. Static: class, object, package. Dynamic: interaction, state, activity."],
+["L5","An object has three things","State, behaviour and **identity**. Two equal cars are still two objects."],
+["L5","Encapsulation: two kinds of hiding","Data hiding and implementation hiding."],
+["L5","Operation vs method","Operation: the contract. Method: a class's implementation. One operation, many methods = polymorphism."],
+["L5","Visibility symbols","− private, + public, # protected. / = derived, {readOnly} = constant."],
+["L5","Where do you write multiplicity?","At the **far** end: the number next to Company says how many companies one person has."],
+["L5","Link vs association","Link: between objects. Association: between classes."],
+["L5","Association class","Holds data of the relationship (salary in WorksFor). **One** link per pair."],
+["L5","When an ordinary class instead of an association class?","When the same pair can repeat, such as Purchase or Borrowing."],
+["L5","Aggregation vs composition","◇ hollow: part survives and can be shared. ◆ filled: part belongs to one whole and dies with it. Diamond at the whole."],
+["L5","Override","Redefine in the subclass with the **same name and signature**."],
+["L5","Abstract class","Incomplete, cannot be instantiated; name in italics or {abstract}."],
+["L5","Objects vs classes in a text","Proper nouns = objects. Common nouns = classes. Verbs = associations or operations."],
+["L7","Object diagram","A snapshot: underlined {{name : Class}}, values and links. **No multiplicity**."],
+["L7","Cohesion, best to worst","Functional, sequential, communicational, procedural, temporal, logical, coincidental."],
+["L7","Coupling","Dependence **between** components. Keep it low. Cohesion is **inside**: keep it high."],
+["L7","Sequence vs communication","Same information. Sequence: time is clear (position). Communication: links are clear, order by numbers."],
+["L7","An arrow m() from A to B: who has m()?","**B**, the receiver."],
+["L7","Create and destroy in a sequence diagram","New object placed at its creation height, «create». Deletion: «destroy» and a large X."],
+["L7","alt, loop, guard","alt: choice with a dashed divider. loop: repetition. [guard]: condition on one message."],
+["L7","Message numbers 1, 1.1, 1.2, 1.1.1","A deeper level was sent **during** the previous one. 1.2 is sent by the receiver of 1."],
+["L7","{new}, {destroyed}, *","In communication diagrams: created, deleted, repeated."],
+["L7","System sequence diagram","The system is a black box; only events crossing the boundary."],
+["L7","Three strategies to implement use cases","One central class, actor class, use-case class."],
+["L7","Fork vs cascade","Fork: one object talks to everyone (1, 2). Cascade: it delegates to one that talks on (1, 1.1). The section calls fork high coupling and cascade low."],
+["L7","State vs stimulus","State: a condition (Enabled). Stimulus: an event that moves it (door closed)."],
+["L8","Pattern","The outline of a reusable solution to a recurring problem in a particular context."],
+["L8","Software architecture","Software elements, their externally visible properties, and the relationships among them."],
+["L8","Twin-peaks model","Requirements and architecture develop **concurrently and iteratively**."],
+["L8","What separates one architecture from another?","Mostly the **non-functional** requirements."],
+["L8","Client-Server","Clients request, the server waits, processes and responds. Clue: one central secure place."],
+["L8","Layered","Each layer uses the one below and serves the one above. OSI 7, TCP/IP 5."],
+["L8","Peer-to-Peer","Every machine is client and server. Clue: directly with each other."],
+["L8","Data-flow","Pipes and filters, one direction, filters do not know each other. Example: compiler."],
+["L8","Repository vs blackboard","Repository: passive, the client starts. Blackboard: active, notifies clients."],
+["L8","Independent components vs SOA","Independent: concurrent processes with messages (real-time). SOA: providers and consumers through a bus."],
+["L8","Publish-Subscribe","Register, then be told. Clue: independent actions, new ones may be added."],
+["L8","MVC","Model: data & logic, knows neither. View: display. Controller: interprets input."],
+["L9","Design pattern vs class library","Pattern: reusable design, language independent. Library: reusable code, language dependent."],
+["L9","Three families of patterns","Creational: creation. Structural: composition. Behavioral: interaction and responsibility."],
+["L9","Singleton: components","Private static instance, private constructor, public static getInstance()."],
+["L9","Immutable","Values set only in the constructor; no method changes them; return a new object instead."],
+["L9","Delegation","Not is-a? Keep an object of the other class and forward the call."],
+["L9","Delegation: anti-patterns","Overuse of generalization (Stack extends LinkedList) and duplicating code."],
+["L9","Abstraction-Occurrence","Shared data in the abstraction, differences in the occurrence, 1 to *. Title — LibraryItem."],
+["L9","Observer: components","Subject: attach, detach, notify. Observer: update. A list of observers."],
+["L9","Push vs pull","Push: the subject sends details. Pull: it only says changed and the observer asks."],
+["L9","Four elements that describe a pattern","Name, purpose, solution, constraints."],
+["LA","Verification vs validation","Verification: building the product **correctly** (spec). Validation: building the **correct product** (user need)."],
+["LA","Error, fault, failure","Error: person's mistake. Fault: state of the code. Failure: event in operation."],
+["LA","Testing vs debugging","Testing detects faults. Debugging finds the cause and corrects it."],
+["LA","Four primary quality factors (Gilb)","Correctness, integrity, maintainability, usability."],
+["LA","Defects per KLOC","Defects ÷ (lines ÷ 1000). 30 in 15,000 lines = 2."],
+["LA","MTTC","Mean Time To Change: analyze + design + implement + test + distribute. Measures maintainability."],
+["LA","Two pairs of conflicting factors","Integrity ↔ efficiency. Usability ↔ portability."],
+["LA","Maintainability vs flexibility","Fixing an error vs modifying an operational program."],
+["LA","Portability vs interoperability","Moving to another environment vs coupling with another system."],
+["LA","Four categories of testing","Requirements-based, usability, developmental, regression."],
+["LA","Regression testing","A fix has not introduced other bugs."],
+["LA","Five testing levels","Unit → integration → system → system integration → acceptance."],
+["LA","Test products in order","Condition → case → procedure → script → execution schedule."],
+["LA","Static vs dynamic testing","Without running (verification) vs by running (validation)."],
+["LB","Black-box techniques","Equivalence partitioning, BVA, use case, decision table, state transition."],
+["LB","White-box criteria","Statement, decision (branch), condition, path."],
+["LB","Partitions of a range","1 valid and 2 invalid. A set or boolean: 1 and 1."],
+["LB","Why one invalid value per test?","If two rules are broken and it is rejected, you do not know which rule worked."],
+["LB","BVA values","Slides: min−1, min, max, max+1. Sheet and section also min+1 and max−1 (six)."],
+["LB","Use case testing: minimum tests","Main scenario + one per extension."],
+["LB","Decision table size","2ⁿ rules for n yes/no conditions, then collapse with –."],
+["LB","When do you use state transition testing?","When the same input gives different results depending on what came before."],
+["LB","Statement vs branch","100% branch ⇒ 100% statement. Not the reverse."],
+["LB","Does condition coverage guarantee branch?","No. Each small condition can be T and F while the whole IF is always false."],
+["LB","Paths: two IFs in sequence vs nested","In sequence 4 (minus infeasible ones). Nested else-if 3."],
+["LB","Limits of white-box","Does not see missing functions or logic, or whether it matches the specification."],
+["LB","Error guessing vs exploratory","Guess where errors are vs charter + time box, learning while testing."],
+["LB","Order of choosing techniques","Functional first, then coverage, then experience."],
+["S","UML → Java: composition vs aggregation","Composition: {{new}} inside the constructor. Aggregation: the object is passed in from outside."],
+["S","UML → Java: association vs dependency","Association: a field. Dependency: only a method parameter or local variable."],
+["S","UML → Java: alt, loop, self arrow","if / else, for, this.method()."],
+["S","Sheet 2 sequence template","select → check → **alt** → create → change status → confirm."],
+["S","PayPal, Bitcoin, Ring, hospital, calculator","Client-Server, P2P, Pub-Sub, Data-Centred, MVC."],
+["S","Car/Engine, thermostat, logger","Delegation, Observer, Singleton."],
+["S","Sheet 4 Q3-B: why two tests for statement coverage?","Line b sets R = 0, so R > 20 is false afterwards. One test for b, one for e."],
+["S","unittest: setUp and subTest","setUp runs before **each** test. subTest: many cases, the rest continue if one fails."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["L1","A system was completed 5 months late and is used daily. By CHAOS it is:",["Challenged","Successful","Failed","Cancelled"],"Completed with delays or overruns."],
+["L1","Which is NOT part of the definition of software?",["The hardware","Programs","User documentation","Design documentation"],"Programs and associated documentation."],
+["L1","Requirements are fixed by law and teams are in three cities:",["Waterfall","Incremental","Reuse-oriented","Kanban"],"Stable requirements and several sites."],
+["L1","Managers complain they cannot measure progress. Which model's problem?",["Incremental","Waterfall","Reuse-oriented","Plan-driven"],"The process is not visible."],
+["L1","In reuse-oriented development, which changes to fit the other?",["Requirements fit the components","Components fit the requirements","Neither changes","The budget"],"Requirements modification comes after component analysis."],
+["L1","Unit testing belongs to waterfall phase:",["Implementation","Integration","Design","Operation"],"System testing is with integration."],
+["L1","Incremental development is:",["Plan-driven or agile","Always agile","Always plan-driven","A testing technique"],"The slide says either."],
+["L2","\"Working software over\":",["comprehensive documentation","processes and tools","contract negotiation","following a plan"],"The second value."],
+["L2","The team wants to discuss why code reviews are slow. Which event?",["Sprint Retrospective","Sprint Review","Daily Standup","Sprint Planning"],"The way of working, inside the team."],
+["L2","A bottleneck appears as a crowded column. Framework:",["Kanban","Scrum","XP","Waterfall"],"Visualization on a board."],
+["L2","In the planning game, who estimates effort?",["Development","Business","The customer","The coach"],"Business sets the order."],
+["L2","The increment at the end of a sprint must be:",["Usable and done","Released to all users","Fully documented","Approved by the Scrum Master"],"Release is a separate decision."],
+["L2","Coach and tracker are roles in:",["XP","Scrum","Kanban","Waterfall"],"Scrum has Scrum Master and Product Owner."],
+["L2","Continuous integration in XP means integrating:",["After a few hours at most","At the end of the sprint","Once a week","Before each release only"],"Build from scratch and all tests pass."],
+["L3","\"Staff log in with their company ID card, per company policy\":",["Organizational","Product","External","Functional only"],"It comes from company policy."],
+["L3","Which is testable?",["95% of requests answer within 2 seconds","The system shall respond fast at all times","The system shall be friendly to new users","The system shall be reliable and available"],"It has a number and a unit."],
+["L3","\"The system shall not let a nurse delete a record\":",["Functional","Non-functional","Domain","Organizational"],"A specific behaviour, even if negative."],
+["L3","An expert says \"everyone knows this\" after delivery. The problem:",["Implicitness","Understandability","Consistency","Realism"],"It was never stated."],
+["L3","\"Can we write a test for this requirement?\" checks:",["Verifiability","Validity","Realism","Completeness"],"Validity asks whether it is needed."],
+["L3","A researcher watches nurses at work for weeks:",["Ethnography","Closed interview","Scenario","Prototyping"],"Observation."],
+["L3","The word for a desirable requirement:",["should","shall","must","will"],"shall is mandatory."],
+["L3","r0 = 4, r1 = 6, r2 = 7 (insulin pump). The dose:",["0","1","The minimum dose","0.25"],"Rising, but the rate is decreasing: 1 < 2."],
+["L4","\"A loan is normally two weeks\" is a:",["Business rule","Business process","Use case","Actor"],"A constraint."],
+["L4","Two activities start together and both must finish:",["Fork and join","Decision and merge","Two guards","Swimlanes"],"Parallel work."],
+["L4","\"Refuse loan\" when the member has reached the limit:",["Refuse loan «extend» borrow","Borrow «include» refuse loan","Borrow «extend» refuse loan","Refuse loan is an actor"],"Conditional, arrow to the original."],
+["L4","\"Every use case needs log on\":",["They «include» log on","Log on «extend» them","Log on generalizes them","No relationship"],"Always and shared."],
+["L4","A valid pre-condition for check-in:",["A reservation exists for the guest","The room is marked in use","The key is issued","The receptionist types the name"],"True before the start."],
+["L4","A receptionist who works inside the hotel is drawn:",["Outside the boundary","Inside the boundary","On the boundary line","As a use case"],"Actors are outside the system."],
+["L5","Which diagram is static?",["Package","Activity","State","Sequence"],"Class, object and package."],
+["L5","A person works for at most one company; a company has many people:",["Person * — 0..1 Company","Person 0..1 — * Company","Person 1 — 1 Company","Person * — * Company"],"The number near Company counts companies per person."],
+["L5","The same member can borrow the same book twice, with dates. Use:",["An ordinary class Borrowing","An association class","An attribute in Member","Generalization"],"An association class allows one link per pair."],
+["L5","A board and its squares:",["Composition","Aggregation","Dependency","Generalization"],"Squares do not exist without the board."],
+["L5","One getArea() operation with three implementations shows:",["Polymorphism","Encapsulation","Generics","Aggregation"],"Same operation, different methods."],
+["L5","Stack<int> and Stack<string> show:",["Generics","Polymorphism","Overriding","Association"],"The type is a parameter."],
+["L5","The symbol / before an attribute means:",["Derived","Private","Abstract","Static"],"It is computed."],
+["L7","A function whose steps share only being run at start-up:",["Temporal cohesion","Functional cohesion","Sequential cohesion","Coincidental cohesion"],"Same moment."],
+["L7","An arrow makePayment goes from Register to Sale:",["Sale has makePayment","Register has makePayment","Both have it","Payment has it"],"The receiver owns the operation."],
+["L7","B received message 1, and after 1.1 ended it sent another. Its number:",["1.2","2","1.1.1","1.1.2"],"Still during message 1."],
+["L7","In an SSD you would NOT draw:",["Internal classes","The actor","Return values","Loops"],"The system is one box."],
+["L7","Company calls Job, and Job calls Person:",["Cascade","Fork","SSD","Self-message"],"Each talks to the next."],
+["L7","Which is a state of the microwave?",["Enabled","Door closed","Start","Number"],"The others are stimuli."],
+["L7","What never appears on an object diagram?",["Multiplicity","Attribute values","Links","Underlined names"],"It shows actual links."],
+["L8","The browser and web server:",["Client-Server","Peer-to-Peer","Data-flow","Blackboard"],"One requests, one serves."],
+["L8","A chemical plant with concurrent controllers exchanging messages:",["Independent components","Service-oriented","Layered","Repository"],"Concurrent, real-time."],
+["L8","In MVC the Model:",["Knows neither View nor Controller","Reads user clicks","Draws the chart","Calls the Controller first"],"It notifies observers."],
+["L8","Text passes through read → filter → sort → print:",["Data-flow","Layered","MVC","Client-Server"],"Pipes and filters."],
+["L8","An RSS feed is an example of:",["Notification","Call-Return","Layered","Data-flow"],"Subscribe and be told."],
+["L8","Skype moving super nodes to its own servers improved:",["Reliability","Portability","Reusability","Usability"],"A mix of P2P and Client-Server."],
+["L9","Which stops others from creating a second Company object?",["A private constructor","A static instance","A public method","A final class"],"new needs a visible constructor."],
+["L9","Stack extends LinkedList is wrong because:",["Unsuitable methods become available","Pushing an element becomes slower","Java forbids extending LinkedList","The stack can hold only one type"],"addLast can break LIFO."],
+["L9","TV series and its episodes:",["Abstraction-Occurrence","Observer","Singleton","Immutable"],"Shared information in the series."],
+["L9","move() returns new Point(x + dx, y). The pattern:",["Immutable","Singleton","Delegation","Observer"],"The original never changes."],
+["L9","Observer belongs to the family:",["Behavioral","Creational","Structural","Architectural"],"Interaction between objects."],
+["L9","The subject says only \"changed\", then the observer asks for data:",["Pull model","Push model","Polling","Delegation"],"Notified first, then asks."],
+["LA","The program matches the specification but the customer cannot use it. It failed:",["Validation","Verification","Unit testing","Debugging"],"Wrong product."],
+["LA","A wrong line that is never executed is a:",["Fault without failure","Failure without fault","Error only","Validation problem"],"No execution, no failure."],
+["LA","75 defects in 50,000 lines:",["1.5 per KLOC","15 per KLOC","0.67 per KLOC","3.75 per KLOC"],"75 ÷ 50."],
+["LA","Controlling who can access data is:",["Integrity","Reliability","Correctness","Usability"],"Unauthorized access."],
+["LA","Testing our system with the stock exchange's system:",["System integration","Integration","Unit","Acceptance"],"Another system."],
+["LA","A code review is:",["Static","Dynamic","Acceptance","Regression"],"Without running."],
+["LA","A test case must include:",["The expected result","The source code","The bug report","The schedule"],"Otherwise you cannot judge it."],
+["LB","Age 18 to 60. How many partitions?",["3","2","4","6"],"Below, inside, above."],
+["LB","Quantity 1 to 50. The six BVA values:",["0, 1, 2, 49, 50, 51","1, 2, 3, 48, 49, 50","0, 1, 25, 50, 51, 100","1, 10, 20, 30, 40, 50"],"Below, on and above each limit."],
+["LB","Free delivery depends on member, city and order size (yes/no):",["Decision table, 8 rules","Decision table, 6 rules","State transition","Statement coverage"],"2³ = 8."],
+["LB","The card is kept on the third wrong PIN but not the first:",["State transition","Equivalence partitioning","Path coverage","Error guessing"],"History matters."],
+["LB","IF (A) THEN x; with no else. One test A = true gives:",["100% statement, 50% branch","100% statement, 100% branch","50% statement, 100% branch","50% statement, 50% branch"],"The false outcome is missing."],
+["LB","Decision coverage belongs to:",["White-box","Black-box","Experience-based","Usability"],"Decision table is the black-box one."],
+["LB","The strongest of these:",["Path","Statement","Branch","One test per function"],"Every complete route."],
+["LB","Release tomorrow, no specification, an expert tester:",["Exploratory testing","Decision table","Path coverage","Use case testing"],"Charter and time box."],
+["S","A company database shared by HR, payroll and attendance programs:",["Data-Centred","Pub-Sub","MVC","Peer-to-Peer"],"All read and update one store."],
+["S","this.card = new Card(id); inside the constructor:",["Composition","Aggregation","Dependency","Realization"],"Created inside."],
+["S","void addBook(Book b) { list.add(b); } shows:",["Aggregation","Composition","Generalization","Override"],"The object came from outside."],
+["S","IF (P<0) R=0; IF (R>20) R=R−5. Minimum tests for statement coverage:",["2","1","3","4"],"The first IF blocks the second."],
+["S","PIN of exactly 6 digits. The best case for \"too long\":",["1234567","12345678A","123 4567","12345"],"Breaks only the length rule."],
+["S","setUp() with 5 test methods runs:",["5 times","Once","Never","6 times"],"Before each test."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("seffc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("seffc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>

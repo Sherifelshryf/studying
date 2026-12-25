@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering - Final Cheat Sheet</title>
+<style>
+:root{--ink:#111;--muted:#555;--line:#cfd4dc;--code:#eef0f3;--w1:#1f5fa8;--w2:#0f7a55;--w3:#8a4b0f;--w4:#7a2e9a;--w5:#3b3fb8;--bg:#fff}
+@media (prefers-color-scheme:dark){.h8c h3{color:#ff8fc0!important}.h9c h3{color:#8fb0ff!important}.h10c h3{color:#c9a4f5!important}.h11c h3{color:#8bd48b!important}.h6c h3{color:#5fd0d8!important}.h7c h3{color:#d6d65a!important}:root:not([data-print]){--ink:#e8ecf2;--muted:#9aa4b4;--line:#33405a;--code:#222b3c;--bg:#11161f;--w1:#6fa8ff;--w2:#4fd1a0;--w3:#f0a35e;--w4:#d39cf0;--w5:#ff7b8a}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:12.5px/1.38 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--w5);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:19px;margin:0}
+.top span{color:var(--muted);font-size:11.5px}
+.top .by{color:var(--ink)}
+.dl{display:inline-block;margin:6px 0 10px;padding:7px 14px;border-radius:8px;background:var(--w5);color:#fff;text-decoration:none;font-weight:600}
+.cols{column-count:3;column-gap:14px;column-rule:1px solid var(--line)}
+@media (max-width:900px){.cols{column-count:2}}
+@media (max-width:600px){.cols{column-count:1}body{font-size:14px}pre{white-space:pre-wrap}code{overflow-wrap:anywhere}}
+.wk{break-inside:avoid-column;break-after:avoid;color:#fff;font-weight:700;font-size:12.5px;padding:2px 7px;border-radius:4px;margin:6px 0 3px}
+.w8{background:#a3336b}.w9{background:#2b4fae}.w10{background:#6b3fa0}.w11{background:#2f6d2f}.h8c h3{color:#a3336b}.h9c h3{color:#2b4fae}.h10c h3{color:#6b3fa0}.h11c h3{color:#2f6d2f}
+.w6{background:#0b6e75}.w7{background:#5a5a00}.h6c h3{color:#0b6e75}.h7c h3{color:#5a5a00}
+.w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3)}.w4{background:var(--w4)}.w5{background:var(--w5)}.wt{background:#333}
+.b{break-inside:avoid;margin:0 0 5px}
+h3{font-size:11.8px;margin:5px 0 1px;text-transform:uppercase;letter-spacing:.02em}
+.h1c h3{color:var(--w1)}.h2c h3{color:var(--w2)}.h3c h3{color:var(--w3)}.h4c h3{color:var(--w4)}.h5c h3{color:var(--w5)}.htc h3{color:var(--ink)}
+p{margin:1px 0}
+ul{margin:1px 0;padding-left:13px}li{margin:0}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.92em}
+code{background:var(--code);padding:0 3px;border-radius:3px}
+pre{background:var(--code);padding:3px 5px;border-radius:4px;margin:2px 0;white-space:pre-wrap;line-height:1.28}
+table{border-collapse:collapse;width:100%;margin:1px 0 2px}
+td,th{border-bottom:1px solid var(--line);padding:1px 3px;text-align:left;vertical-align:top}
+th{font-size:.95em}
+.t{background:var(--code);border-left:3px solid var(--w5);padding:3px 6px;border-radius:0 4px 4px 0}
+.small{font-size:.92em;color:var(--muted)}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  :root{--ink:#000;--muted:#444;--line:#bbb;--code:#eceef1;--bg:#fff}
+  body{font-size:10pt;line-height:1.36}
+  .page{max-width:none;padding:0}
+  .h8c h3{color:#a3336b!important}.h9c h3{color:#2b4fae!important}.h10c h3{color:#6b3fa0!important}.h11c h3{color:#2f6d2f!important}.h6c h3{color:#0b6e75!important}.h7c h3{color:#5a5a00!important}
+  .dl,.noprint{display:none}
+  .cols{column-count:3;column-gap:3.2mm}
+  .top h1{font-size:12pt}.top span{font-size:7pt}
+  .wk{font-size:9pt;padding:.4mm 1.6mm;margin:1.2mm 0 .6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h3{font-size:8.4pt;margin:1.2mm 0 .2mm}
+  pre,code,.t,.wk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre{font-size:8pt;white-space:pre-wrap}
+  code{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>Software Engineering · Final Cheat Sheet</h1><span><b class="by">Made by Sherif</b> · CSC3201 · Lectures 1–11 + sheets · name it, justify it from the text, draw it</span></div>
+<a class="dl noprint" href="SE-final-cheat-sheet.pdf" download>Download the PDF (A4)</a> <a class="noprint small" href="../../index.html">← All pages</a>
+
+<div class="cols">
+<div class="wk w1">LEC 1 · Processes</div>
+<div class="b h1c"><h3>Definitions</h3>
+<b>Software</b> = programs + associated documentation. <b>SE</b> = engineering discipline, <b>all aspects</b> of software production. CS theory · SE practice · System eng. = hardware + software + process. <b>CHAOS 2020</b>: 31% successful, 50% challenged (completed late / over / less), 19% failed.</div>
+<div class="b h1c"><h3>Process activities</h3>
+<p>Specification → design → implementation → validation → evolution. Plan-driven: all planned first. Agile: incremental planning. Most mix both.</p></div>
+<div class="b h1c"><h3>Models</h3>
+<table><tr><td><b>Waterfall</b></td><td>Requirements → Design → Impl. + <b>unit test</b> → Integration + <b>system test</b> → Operation. Stable requirements, several sites. Hard to change.</td></tr><tr><td><b>Incremental</b></td><td>+ cheap change, feedback, fast delivery. − not visible, structure degrades (refactor). Plan-driven or agile.</td></tr><tr><td><b>Reuse</b></td><td>component analysis → <b>requirements modification</b> → design with reuse → integration. COTS.</td></tr></table></div>
+
+<div class="wk w2">LEC 2 · Agile</div>
+<div class="b h2c"><h3>Values (left over right)</h3>
+<p>Individuals & interactions / processes & tools · Working software / documentation · Customer collaboration / contract · Responding to change / plan.</p></div>
+<div class="b h2c"><h3>Scrum</h3>
+<table><tr><td><b>Roles</b></td><td>Product Owner = what & order · Team = how · Scrum Master = process, obstacles</td></tr><tr><td><b>Events</b></td><td>Planning · Daily · <b>Review</b> (product + stakeholders) · <b>Retrospective</b> (team, way of working)</td></tr><tr><td><b>Artifacts</b></td><td>Product Backlog · Sprint Backlog · Increment (done, usable)</td></tr><tr><td><b>Sprint</b></td><td>2–4 weeks, fixed; unfinished → backlog</td></tr></table></div>
+<div class="b h2c"><h3>Kanban / XP</h3>
+<b>Kanban</b>: board + flow, no sprints. <b>XP 12</b>: planning game (business orders, developers estimate), small releases, metaphor, simple design, test first, refactoring, pair programming (1 machine), collective ownership, CI (few hours), 40-hour week, on-site customer, coding standards. Roles: developer, customer, tracker, coach.</div>
+
+<div class="wk w3">LEC 3 · Requirements</div>
+<div class="b h3c"><h3>Types</h3>
+<b>Functional</b> what · <b>Non-functional</b> how well (<b>product</b>, <b>organizational</b>, <b>external</b> = law) · <b>Domain</b> (understandability, implicitness). <b>User</b> req.: customer language. <b>System</b> req.: detailed, contract.</div>
+<div class="b h3c"><h3>Measures</h3>
+<table><tr><td><b>Speed</b></td><td>transactions/s, response time</td></tr><tr><td><b>Ease of use</b></td><td>training time, help frames</td></tr><tr><td><b>Reliability</b></td><td>mean time to failure, availability</td></tr><tr><td><b>Robustness</b></td><td>restart time, % events causing failure</td></tr><tr><td><b>Portability</b></td><td>% target-dependent statements</td></tr></table></div>
+<div class="b h3c"><h3>Process</h3>
+<p>Elicitation (interviews, scenarios, use cases, ethnography) · analysis · validation · management, <b>interleaved</b>. Checks: <b>validity</b> (needed?), consistency, completeness, realism, <b>verifiability</b> (testable?). Techniques: reviews, prototyping, test-case generation. Late fix up to <b>100×</b>.</p></div>
+<div class="b h3c"><h3>SRD</h3>
+<p>WHAT not HOW. shall = mandatory, should = desirable. 10 chapters: Preface (versions), Introduction, Glossary, User req., Architecture, System req., Models, Evolution (changes), Appendices, Index.</p></div>
+<div class="b h3c"><h3>Insulin dose</h3>
+<p>r2 ≤ r1 → 0 · rising but slower → 0 · rising same/faster → round((r2 − r1)/4), if 0 → minimum dose.</p></div>
+
+<div class="wk w4">LEC 4 · Activity & use case</div>
+<div class="b h4c"><h3>Activity</h3>
+<p>Bar = fork / join (parallel, join waits). Diamond = decision / merge (one guard true). Activity: 1 in, 1 out. Swimlane = who.</p></div>
+<div class="b h4c"><h3>Use case</h3>
+<table><tr><td><b>include</b></td><td><b>always</b>, shared; dashed original → shared</td></tr><tr><td><b>extend</b></td><td><b>if condition</b>; dashed extra → original</td></tr><tr><td><b>Actor</b></td><td>role, outside the box; arrow special → general</td></tr><tr><td><b>Description</b></td><td>ID & name, initiator, goal, pre, post (a <b>state</b>), main steps, extensions 3.a, 3.a.1</td></tr></table></div>
+<div class="b h4c"><h3>Remember</h3>
+<p>No time order in a use case diagram. Scenario = one path. Process = what / who / order; rule = constraint.</p></div>
+
+<div class="wk w6">LEC 5–6 · Class models</div>
+<div class="b h6c"><h3>Notation</h3>
+<p>Name / attributes / operations. − private, + public, # protected, / derived. <i>Italic</i> = abstract. Proper noun = object, common noun = class, verb = association.</p></div>
+<div class="b h6c"><h3>Relationships</h3>
+<table><tr><td><b>Association</b></td><td>line + verb; number at the <b>far</b> end</td></tr><tr><td><b>Aggregation ◇</b></td><td>part survives, may be shared</td></tr><tr><td><b>Composition ◆</b></td><td>part dies with the whole</td></tr><tr><td><b>Generalization ▷</b></td><td>is-a, head at the parent</td></tr><tr><td><b>Dependency - - ></b></td><td>parameter only</td></tr><tr><td><b>Realization - - ▷</b></td><td>implements interface</td></tr></table></div>
+<div class="b h6c"><h3>Many-to-many</h3>
+<p>With data: <b>association class</b> (one link per pair) or an <b>ordinary class</b> (repeats: Purchase, Borrowing).</p></div>
+<div class="b h6c"><h3>OO words</h3>
+<p>Encapsulation (data + implementation hiding) · polymorphism (one operation, many methods) · generics (type parameter) · override (same signature) · identity ≠ state.</p></div>
+
+<div class="wk w5">LEC 7 · Interaction & state</div>
+<div class="b h5c"><h3>Sequence</h3>
+<p>Time down. Solid = message, dashed = return, «create» at its height, «destroy» X, [guard], <b>alt</b>, <b>loop</b>. Arrow into B → B has the method.</p></div>
+<div class="b h5c"><h3>Communication</h3>
+<p>Numbers: 1, 1.1, 1.1.1 = sent <b>during</b> the previous. {new}, {destroyed}, * repeat. Same information as sequence. No multiplicity.</p></div>
+<div class="b h5c"><h3>Others</h3>
+<b>Object diagram</b>: snapshot, underlined, values, links. <b>SSD</b>: system = one box. Strategies: central / actor / use-case class. <b>Fork</b> 1, 2 · <b>Cascade</b> 1, 1.1. <b>State</b> = condition, stimulus = event.</div>
+<div class="b h5c"><h3>Cohesion ↑ Coupling ↓</h3>
+<p>Best → worst: functional, sequential, communicational, procedural, temporal, logical, coincidental.</p></div>
+
+<div class="wk w8">LEC 8 · Architecture</div>
+<div class="b h8c"><h3>Style → clue</h3>
+<table><tr><td><b>Client-Server</b></td><td>one central secure place</td></tr><tr><td><b>P2P</b></td><td>directly with each other</td></tr><tr><td><b>Data-Centred</b></td><td>all read / update the same store (repository passive, blackboard notifies)</td></tr><tr><td><b>Pub-Sub</b></td><td>independent actions, add more later</td></tr><tr><td><b>MVC</b></td><td>separate data / screen / input</td></tr><tr><td><b>Layered</b></td><td>uses the layer below (OSI 7, TCP/IP 5)</td></tr><tr><td><b>Data-flow</b></td><td>pipes & filters, one way (compiler)</td></tr><tr><td><b>Independent</b></td><td>concurrent, messages, real-time</td></tr><tr><td><b>SOA</b></td><td>providers, consumers, bus</td></tr><tr><td><b>Call-Return</b></td><td>call and wait</td></tr></table></div>
+<div class="b h8c"><h3>Also</h3>
+<p>Chosen mostly by <b>non-functional</b> requirements. Twin-peaks: concurrent + iterative. MVC: user → C → M (change), C → V, M → V (changed), V → M (data).</p></div>
+
+<div class="wk w9">LEC 9 · Design patterns</div>
+<div class="b h9c"><h3>The five</h3>
+<table><tr><td><b>Singleton (C)</b></td><td>− static instance, − constructor, + static getInstance()</td></tr><tr><td><b>Immutable (C)</b></td><td>set only in constructor, no setters</td></tr><tr><td><b>Delegation (S)</b></td><td>not is-a: field + forward. Anti: Stack extends LinkedList</td></tr><tr><td><b>Abstraction-Occurrence (S)</b></td><td>Title 1—* LibraryItem. Anti: one class, inheritance</td></tr><tr><td><b>Observer (B)</b></td><td>attach, detach, notify / update. Push = details, pull = asks after</td></tr></table></div>
+<div class="b h9c"><h3>Singleton code</h3>
+<pre>private static Company c;
+private Company() {}
+public static Company getInstance() {
+  if (c == null) c = new Company();
+  return c; }</pre></div>
+
+<div class="wk w10">LEC 10 · Testing basics</div>
+<div class="b h10c"><h3>Words</h3>
+<b>Verification</b> built right (spec) · <b>Validation</b> right product (user). Error (person) → fault (code) → failure (event). Testing finds, debugging fixes, <b>regression</b> checks the rest.</div>
+<div class="b h10c"><h3>Quality</h3>
+<table><tr><td><b>Primary 4</b></td><td>correctness (defects/KLOC), integrity, maintainability (MTTC), usability</td></tr><tr><td><b>Fix / modify</b></td><td>maintainability / flexibility</td></tr><tr><td><b>Move / connect</b></td><td>portability / interoperability</td></tr><tr><td><b>Conflicts</b></td><td>integrity–efficiency, usability–portability</td></tr></table></div>
+<div class="b h10c"><h3>Levels</h3>
+<p>Unit → Integration → System → System integration (other systems) → Acceptance (customer). Condition → case → procedure → script → schedule. Static = no run; dynamic = run.</p></div>
+
+<div class="wk w11">LEC 11 · Techniques</div>
+<div class="b h11c"><h3>Choose</h3>
+<table><tr><td><b>Ranges, groups</b></td><td>EP + BVA</td></tr><tr><td><b>Yes/no combinations</b></td><td>decision table, 2ⁿ rules, collapse with –</td></tr><tr><td><b>Depends on history</b></td><td>state transition: every arrow once</td></tr><tr><td><b>User journey</b></td><td>use case: main + each extension</td></tr><tr><td><b>No spec, no time</b></td><td>exploratory (charter, time box), error guessing</td></tr></table></div>
+<div class="b h11c"><h3>EP / BVA</h3>
+<p>Range = 1 valid + 2 invalid; set / boolean = 1 + 1. Each invalid test breaks <b>one</b> rule. BVA: min−1, min, (min+1), (max−1), max, max+1: slides 4, sheet 6.</p></div>
+<div class="b h11c"><h3>Coverage</h3>
+<p>Statement &lt; branch (each IF T and F) &lt; path. Condition: each small condition T and F, does <b>not</b> guarantee branch. Use the value of X <b>when the line is reached</b>. Two IFs in sequence: 4 paths minus infeasible; nested: 3.</p></div>
+
+<div class="wk w7">SHEETS · answers</div>
+<div class="b h7c"><h3>Sheet 2 classes</h3>
+<b>Clinic</b> Patient 1—* Appointment *—1 Doctor. <b>Library</b> Member 1—* Borrowing *—1 BookCopy *—◆1 Book. <b>Food</b> Customer 1—* Order 1—1 Payment, Order *—1..* FoodItem. <b>Courses</b> Student 1—* Registration *—1 Course *—1 Instructor. Sequence: select → check → alt → create → status → confirm.</div>
+<div class="b h7c"><h3>Patterns sheet</h3>
+<p>1 PayPal C-S · 2 calculator MVC · 3 Bitcoin P2P · 4 YouTube Pub-Sub · 5 hospital Data-C · 6 Coursera C-S · 7 supermarket Data-C · 8 update P2P · 9 Spotify MVC · 10 Ring Pub-Sub. B1–3 Singleton · B4–6 Delegation · B7–10 Observer.</p></div>
+<div class="b h7c"><h3>Sheet 4</h3>
+<p>Q3A <code>IF(A&gt;10 AND B==5) X+=A; IF(A==12 OR X&gt;50) X*=2</code>: statement (12,5,0); branch + (1,0,0); condition (12,0,60), (5,5,0); paths (12,5,0) (11,5,0) (12,0,0) (1,0,0). <b>Q3B</b>: R = 0 blocks IF2 → <b>2 tests</b> even for statement: (−1,0,30), (1,0,30). Q4 loan: 8 rules → 4. Q5 ATM: 7 transitions, 4 tests. Q6: decision table, state transition, use case, exploratory.</p></div>
+<div class="b h7c"><h3>UML → Java</h3>
+<p>◆ <code>new</code> in constructor · ◇ passed in · line = field · dashed = parameter · ▷ extends · alt = if · loop = for · return arrow = return type.</p></div>
+<div class="b h7c"><h3>unittest</h3>
+<p>Arrange, Act, Assert. assertEqual, assertTrue, assertIn, assertRaises. setUp before <b>each</b> test. Method names start with <code>test_</code>.</p></div>
+<div class="wk wt">TOP TRAPS</div>
+<div class="b htc"><div class="t"><p>Late but used = challenged, not failed · incremental ≠ always agile · "over" ≠ instead of · Review = product, Retrospective = team · shall / should · validity ≠ verifiability · extend arrow goes to the original · post-condition is a state · the system is not an actor of itself · number at the far end, diamond at the whole · method belongs to the receiver · 1.2 is sent by the receiver of 1 · high cohesion, low coupling · repository passive, blackboard active · Singleton is creational · decision table = black-box, decision coverage = white-box · KLOC = lines ÷ 1000 · check for infeasible paths</p></div></div>
+</div>
+</div>
+</body>
+</html>
