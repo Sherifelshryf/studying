@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering - Lecture 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Software Engineering · Lecture 11 · Testing techniques. Source: Lect 11.pdf */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const IG=(s,c)=>FG(`<img ${s} alt="${c.replace(/<[^>]+>|\[\[|\]\]|"/g,"")}">`,c);
+const TB=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const IM={flow:'data-asset="l11-flow.png"'};
+const EPL=`<svg viewBox="0 0 420 92" width="100%" style="max-width:420px" role="img" aria-label="Number line with an invalid class below 0, a valid class 0 to 9 and an invalid class above 9"><g font-family="system-ui" font-size="12" fill="currentColor"><rect x="150" y="26" width="130" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="5" y="26" width="140" height="28" rx="5" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><rect x="285" y="26" width="130" height="28" rx="5" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="75" y="44" text-anchor="middle">X &lt; 0</text><text x="215" y="44" text-anchor="middle">0 ≤ X ≤ 9</text><text x="350" y="44" text-anchor="middle">X &gt; 9</text><text x="75" y="17" text-anchor="middle">invalid</text><text x="215" y="17" text-anchor="middle">valid</text><text x="350" y="17" text-anchor="middle">invalid</text><text x="136" y="74" text-anchor="middle">−1</text><text x="160" y="74" text-anchor="middle">0</text><text x="270" y="74" text-anchor="middle">9</text><text x="297" y="74" text-anchor="middle">10</text></g></svg>`;
+const ST=(id)=>`<svg viewBox="0 0 440 130" width="100%" style="max-width:440px" role="img" aria-label="ATM PIN states"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs><g font-family="system-ui" font-size="11.5" fill="currentColor">${[[5,"Try 1"],[118,"Try 2"],[231,"Try 3"]].map(([x,t])=>`<rect x="${x}" y="70" width="66" height="34" rx="14" fill="none" stroke="var(--accent)"/><text x="${x+33}" y="91" text-anchor="middle">${t}</text>`).join("")}<rect x="344" y="70" width="90" height="34" rx="14" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="389" y="91" text-anchor="middle">Card kept</text><rect x="103" y="6" width="96" height="32" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="151" y="26" text-anchor="middle">Access</text><g fill="none" stroke="currentColor" marker-end="url(#${id})"><path d="M72 87H116"/><path d="M185 87H229"/><path d="M298 87H342"/></g><g fill="none" stroke="currentColor" marker-end="url(#${id})"><path d="M40 69 101 28"/><path d="M151 69V40"/><path d="M262 69 201 28"/></g><text x="94" y="118" text-anchor="middle">wrong</text><text x="207" y="118" text-anchor="middle">wrong</text><text x="320" y="118" text-anchor="middle">wrong</text><text x="52" y="42" text-anchor="middle">right</text></g></svg>`;
+const CODE=`<pre><code>1 if (x > 10) {
+2   print("High");
+3 } else {
+4   if (x == 10) {
+5     print("Equal");
+6   } else {
+7     print("Low");
+8   }
+9 }</code></pre>`.replace("x > 10","x &gt; 10");
+const PROG=`<pre><code>if ((A &gt; 1) &amp; (B = 0)) then X = X / A;
+if ((A = 2) | (X &gt; 1)) then X = X + 1;</code></pre>`;
+const EPT=[["TC1","−5","Amount &lt; 1","\"Select a valid number\""],["TC2","5","1 to 10 (valid)","Added to cart"],["TC3","15","between 10 and 20","\"Select max 10 pieces\""],["TC4","24","&gt; 20","Asks for phone number"],["TC5","3.5","non-integer","Rejected, integers only"]];
+const BVT=[["0","just below 1","\"Select a valid number\""],["1","minimum valid","Added to cart"],["10","upper valid limit","Added to cart"],["11","just above 10","\"Select max 10 pieces\""],["20","upper limit of the 10–20 group","\"Select max 10 pieces\""],["21","just above 20","Asks for phone number"],["3.5","non-integer","Rejected"],["empty","empty input","Rejected"]];
+
+const AR=[
+{id:"p1",title:"Black-box ولا white-box؟",
+ idea:"[[Black-box]]: من الـ [[specification]] ومش شايف الكود. [[White-box]]: من <strong>تركيب الكود</strong> وبيقيس [[coverage]]. [[Experience-based]]: من خبرة المختبر.",
+ body:TB(["العائلة","[[Techniques]]"],[["[[Specification-based / Black-box]]","[[Equivalence partitioning, Boundary value analysis, Use case, Decision table, State transition]]"],["[[Structure-based / White-box]]","[[Statement, Decision, Condition, Path coverage]]"],["[[Experience-based]]","[[Error guessing, Exploratory testing]]"]])+`<p>الـ [[specification]] بتقول النظام يعمل <strong>إيه</strong> مش <strong>إزاي</strong>، وممكن فيها [[non-functional]].</p><p>تعريف [[Hetzel (1988)]]: [[Testing is any activity aimed at evaluating an attribute or capability of a program or system and determining that it meets its required results]].</p><p>السلايد: [[black-box]] بيتعامل من ناحية الـ [[browser]]، و[[white-box]] بيبص على الطبقات اللي جوه.</p>`,
+ example:"[[Black-box]]: تجرب الغسالة بالزراير. [[White-box]]: تفتحها وتتأكد إن كل سلك بيشتغل.",
+ mistake:"تحط [[decision table]] في [[white-box]] عشان كلمة [[decision]]. هي [[black-box]]. اللي [[white-box]] هو [[decision coverage]].",
+ linkback:"أنواع تصميم الـ [[test case]] اللي اتعرّف في Lecture 10 p10.",
+ q:{text:"أنهي واحد white-box؟",opts:["Decision table testing","Boundary value analysis","Decision coverage","State transition"],correct:2,why:"[[Coverage]] بتتقاس على الكود."}},
+{id:"p2",title:"Equivalence partitioning",
+ idea:"قسم المدخلات لمجموعات النظام بيعاملها <strong>بنفس الطريقة</strong>، واختبر قيمة واحدة من كل مجموعة.",
+ body:FG(EPL,"قايمة حجمها 10: [[get(X)]] صحيح من 0 لـ 9")+TB(["نوع الشرط","مثال","[[valid]]","[[invalid]]"],[["[[Range]]","السن 1–99","1","2"],["[[Specific value]]","سنة 2005","1","2"],["[[Set]]","[[red, green, blue]]","1","1"],["[[Boolean]]","[[balance overdue = true]]","1","1"]])+`<ul><li>فيه مجموعات [[valid]] و[[invalid]]، والاتنين لازم.</li><li>تنفع لمدخلات الناس، و[[interfaces]]، و[[parameters]] في الـ [[integration]].</li></ul>`,
+ example:"تذكرة مترو بتتحدد بعدد المحطات: 3 محطات أو 5 نفس السعر، فتجربة واحدة تكفي للمجموعة.",
+ mistake:"الـ [[range]] ليه <strong>2</strong> [[invalid]]: تحت وفوق. ناس كتير بتكتب واحدة.",
+ linkback:"تطبيق \"اختبر اللي مش مفروض يحصل\" في Lecture 10 p8.",
+ q:{text:"درجة من 0 لـ 100. أقل عدد مجموعات:",opts:["1 valid و 1 invalid","1 valid و 2 invalid","2 valid و 1 invalid","100 valid"],correct:1,why:"[[range]]: أقل من 0، و0–100، وأكتر من 100."}},
+{id:"p3",title:"مثال: اسم متغير صحيح",
+ idea:"رقّم كل [[partition]]، واكتب [[tests]] لحد ما تغطي كل الأرقام.",
+ body:`<p>القواعد: يبدأ بحرف A-Z، فيه [A-Z, 0-9] بس، من 1 لـ 6 حروف.</p>`+TB(["[[Condition]]","[[Valid]]","[[Invalid]]"],[["[[Starting char]]","[[Starts A-Z]] <strong>(1)</strong>","[[Starts other]] <strong>(2)</strong>"],["[[Chars]]","[[[A-Z, 0-9]]] <strong>(3)</strong>".replace("[[[","[[ [").replace("]]]","] ]]"),"[[Has others]] <strong>(4)</strong>"],["[[Length]]","1–6 <strong>(5)</strong>","0 <strong>(6)</strong>، أكتر من 6 <strong>(7)</strong>"]])+TB(["[[Test]]","بيغطي"],[["[[AB36P]]","1, 3, 5"],["[[1XY12]]","2"],["[[A17#%X]]","4"],["(فاضي)","6"],["[[VERYLONG]]","7"]])+`<p>لاحظ: [[test]] صح واحد غطى كل الـ [[valid]]، وكل [[invalid]] ليه [[test]] <strong>لوحده</strong>.</p>`,
+ example:"لو جبت فورم فيه غلطتين مع بعض، مش هتعرف أنهي غلطة اللي اترفض بسببها.",
+ mistake:"[[#VERYLONG]] واحد يغطي 2 و4 و7. لو اترفض مش هتعرف ليه.",
+ linkback:"تطبيق p2 على تلات شروط.",
+ q:{text:"كام test على الأقل للمثال؟",opts:["3","4","5","7"],correct:2,why:"1 لكل الـ [[valid]] + 4 [[invalid]] = 5."}},
+{id:"p4",title:"Boundary value analysis",
+ idea:"الأخطاء بتتجمع عند <strong>الحدود</strong>. اختبر: [[min−1, min, max, max+1]].",
+ body:TB(["","ساعة (0–23)","أبريل (1–30)","النتيجة"],[["[[Minimum − 1]]","−1","00/4","[[invalid]]"],["[[Minimum]]","0","01/4","[[valid]]"],["[[Maximum]]","23","30/4","[[valid]]"],["[[Maximum + 1]]","24","31/4","[[invalid]]"]])+`<ul><li>بتعتبر امتداد للـ [[equivalence partitioning]].</li><li>اختبر كمان: الفاضي ([[empty / null / zero]]) والغلط ([[garbage data]]).</li></ul><p><strong>خد بالك من طريقتين:</strong> سلايدات المحاضرة بتستخدم <strong>4 قيم</strong>، وشيت Lecture 11 بيطلب <strong>6</strong>: [[min−1, min, min+1, max−1, max, max+1]]. اعمل اللي السؤال طالبه.</p>`,
+ example:"خصم \"من 5 قطع\": المبرمج بيغلط بين > و >=، والغلطة تبان عند 5 بالظبط.",
+ mistake:"تختبر 12 بدل 0 و23. الـ 12 في النص ومش هتكشف [[off-by-one]].",
+ linkback:"بتختار القيمة الأذكى من كل مجموعة في p2.",
+ q:{text:"كود بيقبل 1–10 بس مكتوب if (x > 1 && x <= 10). أنهي test بيكشف الغلطة؟",opts:["x = 5","x = 1","x = 10","x = 0"],correct:1,why:"1 المفروض يتقبل والكود بيرفضه. الباقي ناتجهم صح."}},
+{id:"p5",title:"مثال: سلة المشتريات",
+ idea:"نفس القصة بالطريقتين: 5 [[partitions]]، و8 [[boundary tests]].",
+ body:`<p>المتطلبات: من 1 لـ 10 مسموح. أقل من 1: اختار رقم صحيح. بين 10 و20: أقصى حاجة 10. أكتر من 20: اطلب رقم التليفون لسعر خاص. أرقام صحيحة بس.</p><h3>[[Equivalence partitioning]]</h3>`+TB(["[[TC]]","[[Input]]","[[Partition]]","[[Expected]]"],EPT)+`<h3>[[BVA]]</h3>`+TB(["[[Input]]","[[Boundary]]","[[Expected]]"],BVT),
+ example:"قبل ما تكتب الجدول ارسم خط أعداد وحط عليه 1 و10 و20. الـ [[boundaries]] هتبان.",
+ mistake:"تكتفي بحدود 1 و10. كل مجموعة ليها حدود، فـ 20 و21 مهمين.",
+ linkback:"p2 وp4 مع بعض على متطلب واحد.",
+ q:{text:"العميل كتب 21 قطعة. المتوقع:",opts:["Added to cart","Select max 10 pieces","يطلب رقم التليفون","Reject"],correct:2,why:"أكتر من 20. الـ 20 نفسها هي اللي بتقول [[max 10]]."}},
+{id:"p6",title:"أسئلة MCQ من السلايد",
+ idea:"اقرا السؤال: طالب <strong>كل</strong> القيم تبقى [[invalid]]؟ ولا قيمة واحدة؟",
+ body:`<ol><li><strong>سنة الميلاد بين 1900 و2004. الـ [[boundary values]]؟</strong><br>[[A) 0, 1900, 2004, 2005]]<br>[[B) 1900, 2004]]<br>[[C) 1899, 1900, 2004, 2005]]<br>[[D) 1899, 1900, 1901, 2003, 2004, 2005]]<br>بطريقة السلايد ([[min−1, min, max, max+1]]): <strong>C</strong>. السلايد مش كاتبة الإجابة، وطريقة الست قيم في الشيت بتدي D. لو السؤال جه، اسأل الدكتور أو امشي على طريقة المحاضرة.</li><li><strong>قيم من 18 لـ 25. الـ [[invalid class]]؟</strong> [[17 / 19 / 24 / 21]]<br>الإجابة <strong>17</strong>.</li><li><strong>نفس المدى:</strong> <br>[[A) 22, 23, 26]]<br>[[B) 21, 39, 40]]<br>[[C) 29, 30, 31]]<br>[[D) 0, 15, 22]]<br>الإجابة <strong>C</strong>: الوحيدة اللي <strong>كلها</strong> برا المدى ومن نفس المجموعة.</li></ol>`,
+ example:"زي \"أنهي شنطة كلها ممنوعات؟\". شنطة فيها حاجة مسموحة واحدة مش الإجابة.",
+ mistake:"تختار B في السؤال التالت عشان فيها 39 و40. الـ 21 [[valid]].",
+ linkback:"تطبيق مباشر على p2 وp4.",
+ q:{text:"المدى 18–25. أنهي مجموعة من نفس الـ equivalence class؟",opts:["17, 18, 19","18, 20, 25","24, 25, 26","0, 20, 30"],correct:1,why:"كلهم [[valid]]. الباقي خليط."}},
+{id:"p7",title:"Use case testing",
+ idea:"[[test]] لـ [[main success scenario]]، و[[test]] لكل [[extension]].",
+ body:TB(["الخطوة","مين","الوصف"],[["1","[[Actor]]","يدخل الكارت"],["2","[[System]]","يتحقق ويطلب [[PIN]]"],["3","[[Actor]]","يدخل [[PIN]]"],["4","[[System]]","يتحقق من [[PIN]]"],["5","[[System]]","يسمح بالدخول للحساب"],["<strong>2a</strong>","","الكارت مش صالح: رسالة ورفض الكارت"],["<strong>4a</strong>","","[[PIN]] غلط: رسالة وإعادة المحاولة (مرتين)"],["<strong>4b</strong>","","غلط 3 مرات: يبلع الكارت ويخرج"]])+`<p>4 [[tests]] على الأقل: الأساسي، 2a، 4a، 4b.</p><ul><li>الـ [[use case]] مكتوب من وجهة نظر الـ [[actor]]: بيعمل إيه وبيشوف إيه.</li><li>ممتاز للـ [[acceptance tests]] مع العميل.</li><li>بيكشف [[integration defects]] اللي اختبار الأجزاء لوحدها مش هيشوفها.</li><li>ممكن يتجمع مع تقنيات تانية.</li></ul>`,
+ example:"زي تجربة رحلة كاملة في تطبيق توصيل: من الطلب للاستلام، وبعدين \"المطعم قفل\" و\"الكارت اترفض\".",
+ mistake:"تختبر الـ [[happy path]] بس وتنسى الـ [[extensions]].",
+ linkback:"الـ [[scenarios]] من Lecture 4 p11.",
+ q:{text:"Use case فيه مسار أساسي و 5 extensions. أقل عدد test cases:",opts:["1","5","6","10"],correct:2,why:"واحد للأساسي + واحد لكل [[extension]]."}},
+{id:"p8",title:"Decision table و state transition",
+ idea:"شروط كتير بتتركب: [[decision table]]. نفس المدخل نتيجته بتختلف حسب اللي حصل قبله: [[state transition]].",
+ body:`<p>السلايد ذكرتهم في قائمة الـ [[black-box]] من غير شرح، بس الشيت بيطلبهم. الشرح ده إضافي.</p><h3>[[Decision table]]: [[2^n]] قاعدة لـ n شروط</h3>`+TB(["قرض","R1","R2","R3","R4"],[["[[Income ok]]","T","T","F","F"],["[[Good credit]]","T","F","T","F"],["<strong>[[Approve]]</strong>","<strong>X</strong>","","",""],["<strong>[[Reject]]</strong>","","<strong>X</strong>","<strong>X</strong>","<strong>X</strong>"]])+`<h3>[[State transition]]: محاولات [[PIN]]</h3>`+FG(ST("s1"),"الحالة بتفتكر كام مرة غلطت")+`<p>اختبر كل سهم مرة على الأقل. الرقم الغلط التالت نتيجته مختلفة عن الأول، مع إن المدخل واحد.</p>`,
+ example:"[[Decision table]]: خصم الطالب + الجمعة + الكوبون. [[State]]: باب المترو، التذكرة بتفتح لو مقفول بس.",
+ mistake:"تنسى قواعد في الجدول. 3 شروط = <strong>8</strong>، مش 6.",
+ linkback:"الـ [[state diagram]] من Lecture 7 p19.",
+ q:{text:"4 شروط true/false. كام rule كاملة؟",opts:["4","8","16","12"],correct:2,why:"[[2^4 = 16]]."}},
+{id:"p9",title:"Statement coverage",
+ idea:"كل <strong>سطر تنفيذي</strong> اتنفذ مرة على الأقل. أضعف معيار [[white-box]].",
+ body:`<p>[[Statement coverage = executed statements ÷ all executable statements × 100%]]</p>`+PROG+IG(IM.flow,"كل فرع عليه حرف: [[a, b, c, d, e]]")+`<p>حالة واحدة تكفي: <strong>[[A=2, B=0]]</strong>. الشرط الأول [[true]] (c) والتاني [[true]] عشان [[A=2]] (e). المسار <strong>[[ace]]</strong> نفذ السطرين.</p><p>استخدامين للـ [[white-box]]: قياس الـ [[coverage]] للاختبارات الموجودة، وبعدين تصميم اختبارات زيادة.</p>`,
+ example:"مشيت في كل أوض البيت مرة، بس مجربتش تقفل أي باب.",
+ mistake:"تفتكر 100% [[statement]] يعني مفيش [[bugs]]. في المثال فرع الـ [[false]] متجربش خالص.",
+ linkback:"أول [[technique]] من [[white-box]] في p1.",
+ q:{text:"برنامج 20 سطر تنفيذي والاختبارات شغلت 15. Statement coverage:",opts:["15%","75%","50%","100%"],correct:1,why:"[[15 / 20]]."}},
+{id:"p10",title:"Decision (branch) coverage",
+ idea:"كل قرار طلع <strong>[[true]]</strong> مرة و<strong>[[false]]</strong> مرة.",
+ body:`<p>[[Decision coverage = outcomes covered ÷ all possible outcomes]]</p>`+TB(["[[Test]]","القرار 1","القرار 2","[[Path]]"],[["[[A=2, B=0]]","T","T","[[ace]]"],["[[A=1, X=1]]","F","F","[[abd]]"]])+`<p><strong>أقوى من [[statement]]:</strong> [[100% decision ⇒ 100% statement]]، والعكس <strong>لأ</strong>.</p><p>القرارات: [[if, while, for, switch]].</p>`,
+ example:"جربت كل باب مفتوح ومقفول. أكيد عديت على كل الأوض.",
+ mistake:"تعد القرارات بدل النواتج. قرارين [[if]] = <strong>4</strong> نواتج.",
+ linkback:"بيسد ثغرة الـ [[false]] في p9.",
+ q:{text:"3 جمل if والاختبارات غطت 4 نواتج. Decision coverage تقريباً:",opts:["133%","75%","67%","50%"],correct:2,why:"[[4 / 6]]."}},
+{id:"p11",title:"Condition coverage",
+ idea:"كل <strong>شرط صغير</strong> ([[atomic condition]]) طلع [[true]] و[[false]]، بغض النظر عن القرار كله.",
+ body:TB(["[[Test]]","A&gt;1","B=0","A=2","X&gt;1 (بعد السطر الأول)","[[Path]]"],[["[[A=2, B=0, X=1]]","T","T","T","F (X=0.5)","[[ace]]"],["[[A=1, B=1, X=4]]","F","F","F","T","[[abe]]"]])+`<p>كل عمود فيه T وF، فالـ [[condition coverage]] = 100%.</p><p><strong>بس بص على القرار التاني:</strong> طلع [[true]] في المرتين. يعني 100% [[condition]] <strong>مش</strong> ضامنة 100% [[decision]]. (استنتاج إضافي من نفس مثال السلايد)</p><p>المعايير الأقوى: [[multiple condition coverage]].</p>`,
+ example:"لمبة بمفتاحين على التوازي: جربت كل مفتاح فوق وتحت، بس اللمبة منورة في المرتين.",
+ mistake:"تحسب X القديمة في الشرط التاني. X بتتغير لـ X/A لو الأول [[true]].",
+ linkback:"بيفتت القرارات بتاعة p10.",
+ q:{text:"if (age > 18 && member). كام atomic condition؟",opts:["1","2","3","4"],correct:1,why:"[[age > 18]] و[[member]]. القرار واحد."}},
+{id:"p12",title:"Path coverage",
+ idea:"كل <strong>طريق</strong> من البداية للنهاية. أعلى شمول.",
+ body:TB(["[[Test]]","القرارات","[[Path]]"],[["[[A=2, B=0, X=4]]","T, T","[[ace]]"],["[[A=2, B=1, X=1]]","F, T","[[abe]]"],["[[A=3, B=0, X=1]]","T, F","[[acd]]"],["[[A=1, B=1, X=1]]","F, F","[[abd]]"]])+`<p>قرارين ورا بعض = [[2 × 2 = 4 paths]].</p><p>تحقق من [[acd]]: [[X = 1/3]] مش أكبر من 1، و[[A=3]] مش 2، فالقرار التاني [[false]].</p><h3>من الأضعف للأقوى</h3><p>[[statement → decision → path]]. والـ [[condition]] معيار تاني على الشروط الصغيرة.</p>`,
+ example:"طريقين للميدان وطريقين من الميدان للجامعة: 4 رحلات مختلفة.",
+ mistake:"تقول عدد الـ [[paths]] = عدد القرارات + 1 دايماً. ده صح للمتداخل ([[nested]]) زي p13، مش لقرارين ورا بعض.",
+ linkback:"[[decision]] في p10 احتاج 2 بس، وهنا 4.",
+ q:{text:"3 جمل if مستقلة ورا بعض (من غير else). كام path؟",opts:["3","4","6","8"],correct:3,why:"[[2^3]]."}},
+{id:"p13",title:"مثال كامل: High / Equal / Low",
+ idea:"نفس التلات اختبارات غطوا كل المعايير، لأن القرارات متداخلة.",
+ body:CODE+TB(["[[Input]]","[[Output]]","[[Statement]]","[[Decision]]","[[Condition]]","[[Path]]"],[["11 (أو 12)","[[High]]","1–2","x&gt;10: T","x&gt;10 T","P1"],["10","[[Equal]]","4–5","x&gt;10: F، x==10: T","F, T","P2"],["5 (أو 2)","[[Low]]","4, 7","x&gt;10: F، x==10: F","F, F","P3"]])+`<p>3 [[paths]] بس مش 4، لأن [[x==10]] مبيتفحصش لو [[x>10]] [[true]].</p>`,
+ example:"حارس بيسأل \"معاك دعوة؟\" ولو لأ بس يسأل \"اسمك في القايمة؟\". تلات نهايات.",
+ mistake:"تكتب المسار \"High ثم Equal\". مستحيل.",
+ linkback:"p9 لـ p12 على كود واحد.",
+ q:{text:"شغلنا x=12 و x=2 بس. Statement coverage أقل من 100% عشان:",opts:["print(\"High\") متنفذش","print(\"Equal\") متنفذش","print(\"Low\") متنفذش","كله اتنفذ"],correct:1,why:"محتاج [[x = 10]] بالظبط."}},
+{id:"p14",title:"Black ولا white: العيوب",
+ idea:"[[White]] مش بيعرف <strong>اللي ناقص</strong>. [[Black]] مستحيل يجرب <strong>كل المدخلات</strong>.",
+ body:TB(["عيوب [[White]]","عيوب [[Black]]"],[["مش بيقول البرنامج مطابق للـ [[specification]] ولا لأ","مستحيل [[test]] لكل المدخلات والمخرجات"],["مش بيقول كل الوظائف اتنفذت","بعض الكود صعب توصله"],["مش بيكتشف [[missing logic]]","الـ [[specifications]] مش دايماً كاملة"]]),
+ example:"[[White]]: راجعت كل صفحة مكتوبة في الرسالة، بس محدش قالك إن فيه فصل ناقص.",
+ mistake:"تقول 100% [[code coverage]] يعني البرنامج كامل. لو وظيفة متكتبتش أصلاً، مفيش سطر ليها.",
+ linkback:"عشان كده محتاجين النوعين من p1.",
+ q:{text:"المبرمج نسي يكتب وظيفة \"استرجاع كلمة السر\". مين هيكشفها؟",opts:["Statement coverage","Path coverage","Black-box من الـ specification","Condition coverage"],correct:2,why:"الـ [[coverage]] على كود مش موجود ملوش معنى."}},
+{id:"p15",title:"Experience-based",
+ idea:"[[Error guessing]]: تخمين أماكن الغلط. [[Exploratory]]: تصميم + تنفيذ + تسجيل + تعلم <strong>في نفس الوقت</strong>.",
+ body:TB(["[[Error guessing]]","[[Exploratory testing]]"],[["حدس وخبرة","[[test charter]] فيه أهداف، و[[time-boxes]]"],["[[Ad hoc, not really a technique]]","مفيد لما الـ [[specifications]] قليلة والوقت ضيق"],["فاعليته بتختلف","بيكمّل الاختبار الرسمي وبيتأكد إن أخطر العيوب اتلقت"]])+`<p>الفاعلية بتعتمد على خبرة المختبر.</p>`,
+ example:"[[Error guessing]]: \"أكيد هيقع لو كتبت اسم فاضي أو تاريخ 30 فبراير\".",
+ mistake:"تقول [[exploratory]] عشوائي. ليه [[charter]] ووقت محدد.",
+ linkback:"العائلة التالتة في p1.",
+ q:{text:"معانا ساعتين ومفيش documentation. الأنسب:",opts:["Decision table","Exploratory testing","Path coverage","Use case testing"],correct:1,why:"[[few or inadequate specifications and severe time pressure]]."}},
+{id:"p16",title:"إزاي تختار",
+ idea:"[[Functional]] الأول، بعدين [[coverage]]، وفي الآخر الخبرة.",
+ body:`<ol><li>الـ <strong>[[functional testing]]</strong> دايماً الأولوية.</li><li>جربت كل الوظائف والمتطلبات والكود؟ لو ناقص، زود اختبارات.</li><li>حتى لو الوظائف متغطية، شوف [[statement]] و[[decision coverage]].</li><li>بعد المنظم، استخدم [[experience-based]] لأهم الأماكن وأكترها عرضة للغلط.</li></ol><h3>أنهي تقنية؟</h3><div class="drill" data-drill="tq"></div>`,
+ example:"مذاكرة: المنهج الأول، تتأكد إنك غطيت كل الفصول، وبعدين تخمن أسئلة الدكتور.",
+ mistake:"تبدأ بالـ [[coverage]]. الأول البرنامج بيعمل المطلوب.",
+ linkback:"خلاصة p1 لـ p15.",
+ q:{text:"أول أولوية عند اختيار التقنيات:",opts:["Path coverage","Functional testing","Error guessing","Condition coverage"],correct:1,why:"[[Always make functional testing the first priority]]."}}
+];
+
+const EN=[
+{id:"p1",title:"Black-box or white-box?",
+ idea:"Black-box: from the specification, code unseen. White-box: from the <strong>code structure</strong>, measuring coverage. Experience-based: from the tester's skill.",
+ body:TB(["Family","Techniques"],[["Specification-based / Black-box","Equivalence partitioning, Boundary value analysis, Use case, Decision table, State transition"],["Structure-based / White-box","Statement, Decision, Condition, Path coverage"],["Experience-based","Error guessing, Exploratory testing"]])+`<p>A specification says <strong>what</strong> the system does, not <strong>how</strong>, and may include non-functional elements.</p><p>Hetzel (1988): Testing is any activity aimed at evaluating an attribute or capability of a program or system and determining that it meets its required results.</p><p>On the slide, black-box works from the browser side while white-box looks into the inner layers.</p>`,
+ example:"Black-box: trying a washing machine by its buttons. White-box: opening it and checking each wire.",
+ mistake:"Putting decision table under white-box because of the word decision. It is black-box. White-box is decision coverage.",
+ linkback:"Ways to design the test case defined in Lecture 10 p10.",
+ q:{text:"Which is white-box?",opts:["Decision table testing","Boundary value analysis","Decision coverage","State transition"],correct:2,why:"Coverage is measured on code."}},
+{id:"p2",title:"Equivalence partitioning",
+ idea:"Divide inputs into groups the system treats <strong>the same way</strong>, and test one value from each.",
+ body:FG(EPL,"A list of size 10: get(X) is valid from 0 to 9")+TB(["Condition type","Example","valid","invalid"],[["Range","age 1–99","1","2"],["Specific value","year 2005","1","2"],["Set","red, green, blue","1","1"],["Boolean","balance overdue = true","1","1"]])+`<ul><li>There are valid and invalid partitions, and both are needed.</li><li>Applies to human input, interfaces, and parameters in integration testing.</li></ul>`,
+ example:"A metro fare by stations: 3 or 5 stations cost the same, so one trial covers the group.",
+ mistake:"A range has <strong>2</strong> invalid partitions: below and above. Many write one.",
+ linkback:"Lecture 10 p8's \"test what should not happen\" in practice.",
+ q:{text:"A grade from 0 to 100. The minimum partitions:",opts:["1 valid and 1 invalid","1 valid and 2 invalid","2 valid and 1 invalid","100 valid"],correct:1,why:"A range: below 0, 0–100, above 100."}},
+{id:"p3",title:"Example: a legal variable name",
+ idea:"Number each partition and write tests until all numbers are covered.",
+ body:`<p>Rules: begins with A-Z, contains only [A-Z, 0-9], has 1 to 6 characters.</p>`+TB(["Condition","Valid","Invalid"],[["Starting char","Starts A-Z <strong>(1)</strong>","Starts other <strong>(2)</strong>"],["Chars","[A-Z, 0-9] <strong>(3)</strong>","Has others <strong>(4)</strong>"],["Length","1–6 <strong>(5)</strong>","0 <strong>(6)</strong>, more than 6 <strong>(7)</strong>"]])+TB(["Test","Covers"],[["AB36P","1, 3, 5"],["1XY12","2"],["A17#%X","4"],["(empty)","6"],["VERYLONG","7"]])+`<p>Note: one valid test covered all valid partitions, and each invalid one has its <strong>own</strong> test.</p>`,
+ example:"If a form has two mistakes at once, you cannot tell which one got it rejected.",
+ mistake:"One #VERYLONG for 2, 4 and 7. If rejected you do not know why.",
+ linkback:"p2 applied to three conditions.",
+ q:{text:"At least how many tests for this example?",opts:["3","4","5","7"],correct:2,why:"1 for all valid + 4 invalid = 5."}},
+{id:"p4",title:"Boundary value analysis",
+ idea:"Errors concentrate at the <strong>edges</strong>. Test: min−1, min, max, max+1.",
+ body:TB(["","Hour (0–23)","April (1–30)","Result"],[["Minimum − 1","−1","00/4","invalid"],["Minimum","0","01/4","valid"],["Maximum","23","30/4","valid"],["Maximum + 1","24","31/4","invalid"]])+`<ul><li>Considered an extension of equivalence partitioning.</li><li>Also test empty input (empty / null / zero) and invalid input (garbage data).</li></ul><p><strong>Two versions exist:</strong> the lecture slides use <strong>4 values</strong>, while the Lecture 11 sheet asks for <strong>6</strong>: min−1, min, min+1, max−1, max, max+1. Do what the question asks.</p>`,
+ example:"A discount \"from 5 items\": the programmer confuses > and >=, and it shows exactly at 5.",
+ mistake:"Testing 12 rather than 0 and 23. 12 is in the middle and will not reveal an off-by-one.",
+ linkback:"It picks the smartest value from each of p2's groups.",
+ q:{text:"Code should accept 1–10 but says if (x > 1 && x <= 10). Which test reveals the error?",opts:["x = 5","x = 1","x = 10","x = 0"],correct:1,why:"1 should be accepted but is rejected. The others give the right result."}},
+{id:"p5",title:"Example: the shopping cart",
+ idea:"The same story both ways: 5 partitions and 8 boundary tests.",
+ body:`<p>Requirements: 1 to 10 allowed. Below 1: select a valid number. Between 10 and 20: maximum 10. Above 20: ask for the phone number for a special price. Integers only.</p><h3>Equivalence partitioning</h3>`+TB(["TC","Input","Partition","Expected"],EPT)+`<h3>BVA</h3>`+TB(["Input","Boundary","Expected"],BVT),
+ example:"Before writing the table draw a number line and mark 1, 10 and 20. The boundaries appear.",
+ mistake:"Stopping at boundaries 1 and 10. Every group has edges, so 20 and 21 matter.",
+ linkback:"p2 and p4 together on one requirement.",
+ q:{text:"The customer typed 21 pieces. Expected:",opts:["Added to cart","Select max 10 pieces","Asks for phone number","Reject"],correct:2,why:"More than 20. It is 20 itself that says max 10."}},
+{id:"p6",title:"MCQs from the slides",
+ idea:"Read carefully: must <strong>all</strong> values be invalid, or just one?",
+ body:`<ol><li><strong>Year of birth between 1900 and 2004. The boundary values?</strong><br>A) 0, 1900, 2004, 2005 — B) 1900, 2004 — C) 1899, 1900, 2004, 2005 — D) 1899, 1900, 1901, 2003, 2004, 2005<br>By the slides' method (min−1, min, max, max+1): <strong>C</strong>. The slide does not print the answer, and the sheet's six-value method gives D. If it comes up, ask the lecturer or follow the lecture's method.</li><li><strong>Values from 18 to 25. The invalid class?</strong> 17 / 19 / 24 / 21 → <strong>17</strong>.</li><li><strong>The same range:</strong> A) 22, 23, 26 — B) 21, 39, 40 — C) 29, 30, 31 — D) 0, 15, 22 → <strong>C</strong>: the only one <strong>entirely</strong> outside the range and in one group.</li></ol>`,
+ example:"Like \"which bag holds only forbidden items?\" A bag with one allowed item is not the answer.",
+ mistake:"Choosing B in the third because of 39 and 40. 21 is valid.",
+ linkback:"Direct use of p2 and p4.",
+ q:{text:"Range 18–25. Which set belongs to one equivalence class?",opts:["17, 18, 19","18, 20, 25","24, 25, 26","0, 20, 30"],correct:1,why:"All valid. The others are mixed."}},
+{id:"p7",title:"Use case testing",
+ idea:"One test for the main success scenario and one for each extension.",
+ body:TB(["Step","Who","Description"],[["1","Actor","Inserts card"],["2","System","Validates card and asks for PIN"],["3","Actor","Enters PIN"],["4","System","Validates PIN"],["5","System","Allows access to account"],["<strong>2a</strong>","","Card not valid: message and reject card"],["<strong>4a</strong>","","PIN not valid: message and retry (twice)"],["<strong>4b</strong>","","Invalid 3 times: eat card and exit"]])+`<p>At least 4 tests: main, 2a, 4a, 4b.</p><ul><li>A use case is written from the actor's view: what they do and see.</li><li>Very useful for acceptance tests with the customer.</li><li>It uncovers integration defects that testing parts alone would miss.</li><li>It can be combined with other techniques.</li></ul>`,
+ example:"Like trying a whole delivery order from ordering to receiving, then \"restaurant closed\" and \"card declined\".",
+ mistake:"Testing only the happy path and forgetting the extensions.",
+ linkback:"Scenarios from Lecture 4 p11.",
+ q:{text:"A use case has a main path and 5 extensions. The minimum number of test cases:",opts:["1","5","6","10"],correct:2,why:"One for the main + one per extension."}},
+{id:"p8",title:"Decision table and state transition",
+ idea:"Many conditions combining: decision table. The same input giving a different result depending on what came before: state transition.",
+ body:`<p>The slides only list them under black-box without explanation, but the sheet asks for them. This explanation is extra.</p><h3>Decision table: 2^n rules for n conditions</h3>`+TB(["Loan","R1","R2","R3","R4"],[["Income ok","T","T","F","F"],["Good credit","T","F","T","F"],["<strong>Approve</strong>","<strong>X</strong>","","",""],["<strong>Reject</strong>","","<strong>X</strong>","<strong>X</strong>","<strong>X</strong>"]])+`<h3>State transition: PIN attempts</h3>`+FG(ST("s2"),"The state remembers how many times you were wrong")+`<p>Test every arrow at least once. The third wrong PIN has a different result from the first, though the input is the same.</p>`,
+ example:"Decision table: student discount + Friday + coupon. State: a metro gate, where a ticket opens it only if locked.",
+ mistake:"Missing rules in the table. 3 conditions = <strong>8</strong>, not 6.",
+ linkback:"The state diagram from Lecture 7 p19.",
+ q:{text:"4 true/false conditions. How many full rules?",opts:["4","8","16","12"],correct:2,why:"2^4 = 16."}},
+{id:"p9",title:"Statement coverage",
+ idea:"Every <strong>executable statement</strong> has run at least once. The weakest white-box criterion.",
+ body:`<p>Statement coverage = executed statements ÷ all executable statements × 100%</p>`+PROG+IG(IM.flow,"Each branch has a letter: a, b, c, d, e")+`<p>One case is enough: <strong>A=2, B=0</strong>. The first condition is true (c) and the second is true because A=2 (e). Path <strong>ace</strong> ran both statements.</p><p>Two uses of white-box: measuring the coverage of existing tests, then designing additional ones.</p>`,
+ example:"You walked through every room once, but never tried closing a door.",
+ mistake:"Thinking 100% statement means no bugs. In the example the false branch was never tried.",
+ linkback:"The first of p1's white-box techniques.",
+ q:{text:"A program has 20 executable statements and tests ran 15. Statement coverage:",opts:["15%","75%","50%","100%"],correct:1,why:"15 / 20."}},
+{id:"p10",title:"Decision (branch) coverage",
+ idea:"Every decision has come out <strong>true</strong> once and <strong>false</strong> once.",
+ body:`<p>Decision coverage = outcomes covered ÷ all possible outcomes</p>`+TB(["Test","Decision 1","Decision 2","Path"],[["A=2, B=0","T","T","ace"],["A=1, X=1","F","F","abd"]])+`<p><strong>Stronger than statement:</strong> 100% decision ⇒ 100% statement, but <strong>not</strong> vice versa.</p><p>Decisions: if, while, for, switch.</p>`,
+ example:"You tried each door open and closed. You certainly passed every room.",
+ mistake:"Counting decisions rather than outcomes. Two ifs = <strong>4</strong> outcomes.",
+ linkback:"It closes p9's false-branch gap.",
+ q:{text:"3 ifs and the tests covered 4 outcomes. Decision coverage is about:",opts:["133%","75%","67%","50%"],correct:2,why:"4 / 6."}},
+{id:"p11",title:"Condition coverage",
+ idea:"Each <strong>atomic condition</strong> has been true and false, independent of the whole decision.",
+ body:TB(["Test","A&gt;1","B=0","A=2","X&gt;1 (after the first statement)","Path"],[["A=2, B=0, X=1","T","T","T","F (X=0.5)","ace"],["A=1, B=1, X=4","F","F","F","T","abe"]])+`<p>Every column has T and F, so condition coverage is 100%.</p><p><strong>But look at the second decision:</strong> it was true both times. So 100% condition does <strong>not</strong> guarantee 100% decision. (An extra conclusion from the slide's own example.)</p><p>Stronger still: multiple condition coverage.</p>`,
+ example:"A lamp with two parallel switches: you tried each up and down, but the lamp was on both times.",
+ mistake:"Using the old X in the second condition. X becomes X/A if the first was true.",
+ linkback:"It breaks p10's decisions into pieces.",
+ q:{text:"if (age > 18 && member). How many atomic conditions?",opts:["1","2","3","4"],correct:1,why:"age > 18 and member. There is one decision."}},
+{id:"p12",title:"Path coverage",
+ idea:"Every <strong>route</strong> from start to end. Maximum thoroughness.",
+ body:TB(["Test","Decisions","Path"],[["A=2, B=0, X=4","T, T","ace"],["A=2, B=1, X=1","F, T","abe"],["A=3, B=0, X=1","T, F","acd"],["A=1, B=1, X=1","F, F","abd"]])+`<p>Two decisions in sequence = 2 × 2 = 4 paths.</p><p>Check acd: X = 1/3 is not above 1 and A=3 is not 2, so the second decision is false.</p><h3>Weakest to strongest</h3><p>statement → decision → path. Condition is a different criterion on the small conditions.</p>`,
+ example:"Two roads to the square and two from it to the university: 4 different trips.",
+ mistake:"Saying paths = decisions + 1 always. That holds for nested ones as in p13, not two in sequence.",
+ linkback:"Decision coverage in p10 needed only 2; here 4.",
+ q:{text:"3 independent ifs in sequence (no else). How many paths?",opts:["3","4","6","8"],correct:3,why:"2^3."}},
+{id:"p13",title:"Full example: High / Equal / Low",
+ idea:"The same three tests cover every criterion, because the decisions are nested.",
+ body:CODE+TB(["Input","Output","Statement","Decision","Condition","Path"],[["11 (or 12)","High","1–2","x&gt;10: T","x&gt;10 T","P1"],["10","Equal","4–5","x&gt;10: F, x==10: T","F, T","P2"],["5 (or 2)","Low","4, 7","x&gt;10: F, x==10: F","F, F","P3"]])+`<p>Only 3 paths, not 4, because x==10 is not checked when x&gt;10 is true.</p>`,
+ example:"A guard asks \"Do you have an invitation?\" and only if not \"Is your name on the list?\" Three endings.",
+ mistake:"Writing the path \"High then Equal\". Impossible.",
+ linkback:"p9 to p12 on one piece of code.",
+ q:{text:"We ran only x=12 and x=2. Statement coverage is below 100% because:",opts:["print(\"High\") did not run","print(\"Equal\") did not run","print(\"Low\") did not run","Everything ran"],correct:1,why:"It needs x = 10 exactly."}},
+{id:"p14",title:"Black or white: the limits",
+ idea:"White does not see <strong>what is missing</strong>. Black cannot try <strong>every input</strong>.",
+ body:TB(["Limits of White","Limits of Black"],[["Does not say whether the program matches the specification","Impossible to test every possible set of inputs and outputs"],["Does not say all functionality was implemented","Some code is hard to reach"],["Does not discover missing logic","Specifications are not always complete"]]),
+ example:"White: you proofread every written page of a thesis, but nobody told you a chapter is missing.",
+ mistake:"Saying 100% code coverage means a complete program. If a function was never written, it has no lines.",
+ linkback:"Why both of p1's kinds are needed.",
+ q:{text:"The programmer forgot to write \"reset password\". What reveals it?",opts:["Statement coverage","Path coverage","Black-box from the specification","Condition coverage"],correct:2,why:"Coverage of code that does not exist means nothing."}},
+{id:"p15",title:"Experience-based",
+ idea:"Error guessing: guess where the errors are. Exploratory: design + execution + logging + learning <strong>at the same time</strong>.",
+ body:TB(["Error guessing","Exploratory testing"],[["Intuition and experience","A test charter with objectives, and time-boxes"],["Ad hoc, not really a technique","Useful with few specifications and severe time pressure"],["Effectiveness varies","Complements formal testing and checks that the most serious defects are found"]])+`<p>Effectiveness depends on the tester's experience.</p>`,
+ example:"Error guessing: \"It will surely crash with an empty name or 30 February\".",
+ mistake:"Calling exploratory random. It has a charter and a fixed time.",
+ linkback:"The third family of p1.",
+ q:{text:"We have two hours and no documentation. The best fit:",opts:["Decision table","Exploratory testing","Path coverage","Use case testing"],correct:1,why:"Few or inadequate specifications and severe time pressure."}},
+{id:"p16",title:"How to choose",
+ idea:"Functional first, then coverage, and finally experience.",
+ body:`<ol><li><strong>Functional testing</strong> is always the first priority.</li><li>Have you exercised all functions, requirements and code? If not, add tests.</li><li>Even if functional coverage is adequate, check statement and decision coverage.</li><li>After the systematic part, use experience-based techniques on the most important and error-prone areas.</li></ol><h3>Which technique?</h3><div class="drill" data-drill="tq"></div>`,
+ example:"Studying: the syllabus first, check that you covered every chapter, then guess the lecturer's questions.",
+ mistake:"Starting with coverage. First the program must do what is asked.",
+ linkback:"A summary of p1 to p15.",
+ q:{text:"The first priority when choosing techniques:",opts:["Path coverage","Functional testing","Error guessing","Condition coverage"],correct:1,why:"Always make functional testing the first priority."}}
+];
+
+const LECTURE=EX({
+key:"software-engineering/11",
+title:"Software Engineering - Lecture 11",
+course:{ar:"Software Engineering",en:"Software Engineering"},
+number:11,
+meta:{
+ ar:{title:"مذاكرة Software Engineering · Lecture 11",sub:"Testing Techniques · CSC3201 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من سلايدات [[Software Engineering 1, Lecture 11]]، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Software Engineering · Lecture 11",sub:"Testing Techniques · CSC3201 · study guide",foot:"Content comes from the Software Engineering 1, Lecture 11 slides; anything extra is marked."}
+},
+parts:{ar:AR,en:EN},
+drills:{tq:{choices:[{v:"E",label:"EP / BVA"},{v:"D",label:"Decision table"},{v:"S",label:"State transition"},{v:"U",label:"Use case"},{v:"W",label:"White-box"},{v:"X",label:"Experience"}],
+ ar:[{t:"خانة سن من 18 لـ 60",a:"E",why:"[[range]]."},{t:"خصم بيعتمد على عضوية وكوبون ويوم الجمعة",a:"D",why:"شروط بتتركب."},{t:"الحساب بيقفل بعد 5 محاولات غلط",a:"S",why:"بيعتمد على اللي حصل قبله."},{t:"رحلة شراء كاملة من البحث للدفع",a:"U",why:"[[scenario]]."},{t:"عايز تعرف كام سطر متنفذش",a:"W",why:"[[coverage]]."},{t:"مختبر خبير بيجرب أسماء فيها رموز غريبة",a:"X",why:"[[error guessing]]."}],
+ en:[{t:"An age field from 18 to 60",a:"E",why:"A range."},{t:"A discount depending on membership, coupon and Friday",a:"D",why:"Combined conditions."},{t:"An account locks after 5 wrong attempts",a:"S",why:"Depends on what came before."},{t:"A full purchase journey from search to payment",a:"U",why:"A scenario."},{t:"You want to know how many lines never ran",a:"W",why:"Coverage."},{t:"An expert tester tries names with odd symbols",a:"X",why:"Error guessing."}]}},
+final:{ar:[
+ {text:"Black-box test cases بتتاخد من:",opts:["الكود","الـ specification","الـ compiler","الـ coverage"],correct:1,part:"p1",why:"[[specification-based]]."},
+ {text:"شرط من نوع set (red, green, blue): كام invalid partition حسب الجدول؟",opts:["0","1","2","3"],correct:1,part:"p2",why:"أي لون تاني."},
+ {text:"A17#%X بيغطي أنهي partition؟",opts:["Starts other","Has others","Too long","Valid"],correct:1,part:"p3",why:"فيه # و%. بيبدأ بحرف وطوله 6."},
+ {text:"BVA لخانة شهر (1–12) بطريقة المحاضرة:",opts:["1, 12","0, 1, 12, 13","0, 6, 13","1, 6, 12"],correct:1,part:"p4",why:"[[min−1, min, max, max+1]]."},
+ {text:"في السلة، input = 20 المتوقع:",opts:["Added","Select max 10 pieces","Phone number","Valid number"],correct:1,part:"p5",why:"20 لسه في مجموعة 10–20."},
+ {text:"المدى 18–25. مجموعة كلها invalid:",opts:["22, 23, 26","21, 39, 40","29, 30, 31","0, 15, 22"],correct:2,part:"p6",why:"كلها برا المدى."},
+ {text:"في ATM، PIN غلط للمرة التالتة:",opts:["إعادة المحاولة","يبلع الكارت","يفتح الحساب","يرفض الكارت في الأول"],correct:1,part:"p7",why:"[[4b]]."},
+ {text:"3 شروط true/false في decision table:",opts:["3 rules","6 rules","8 rules","9 rules"],correct:2,part:"p8",why:"[[2^3]]."},
+ {text:"أضعف white-box criterion:",opts:["Statement","Decision","Condition","Path"],correct:0,part:"p9",why:"بالنص: [[weakest]]."},
+ {text:"100% decision coverage بيضمن:",opts:["100% path","100% statement","مفيش bugs","100% multiple condition"],correct:1,part:"p10",why:"والعكس مش صح."},
+ {text:"في مثال A,B,X: أنهي test بيعمل المسار acd؟",opts:["A=2, B=0, X=4","A=3, B=0, X=1","A=1, B=1, X=1","A=2, B=1, X=1"],correct:1,part:"p12",why:"الأول [[true]] والتاني [[false]]."},
+ {text:"في كود High/Equal/Low، كام path؟",opts:["2","3","4","9"],correct:1,part:"p13",why:"قرارات متداخلة."},
+ {text:"White-box مش بيكتشف:",opts:["سطر متنفذش","فرع متجربش","وظيفة ناقصة","شرط متقيمش"],correct:2,part:"p14",why:"[[missing program logic]]."},
+ {text:"Exploratory testing بيعتمد على:",opts:["Test charter و time-boxes","Decision table","100% coverage","العميل بس"],correct:0,part:"p15",why:"وتصميم وتنفيذ في نفس الوقت."}],
+ en:[
+ {text:"Black-box test cases come from:",opts:["The code","The specification","The compiler","Coverage"],correct:1,part:"p1",why:"Specification-based."},
+ {text:"A set condition (red, green, blue): how many invalid partitions per the table?",opts:["0","1","2","3"],correct:1,part:"p2",why:"Any other colour."},
+ {text:"A17#%X covers which partition?",opts:["Starts other","Has others","Too long","Valid"],correct:1,part:"p3",why:"It has # and %. It starts with a letter and has length 6."},
+ {text:"BVA for a month field (1–12) by the lecture's method:",opts:["1, 12","0, 1, 12, 13","0, 6, 13","1, 6, 12"],correct:1,part:"p4",why:"min−1, min, max, max+1."},
+ {text:"In the cart, input = 20 gives:",opts:["Added","Select max 10 pieces","Phone number","Valid number"],correct:1,part:"p5",why:"20 is still in the 10–20 group."},
+ {text:"Range 18–25. A set that is entirely invalid:",opts:["22, 23, 26","21, 39, 40","29, 30, 31","0, 15, 22"],correct:2,part:"p6",why:"All outside the range."},
+ {text:"In the ATM, a wrong PIN for the third time:",opts:["Retry","Eats the card","Opens the account","Rejects the card at first"],correct:1,part:"p7",why:"Extension 4b."},
+ {text:"3 true/false conditions in a decision table:",opts:["3 rules","6 rules","8 rules","9 rules"],correct:2,part:"p8",why:"2^3."},
+ {text:"The weakest white-box criterion:",opts:["Statement","Decision","Condition","Path"],correct:0,part:"p9",why:"The slide says weakest."},
+ {text:"100% decision coverage guarantees:",opts:["100% path","100% statement","No bugs","100% multiple condition"],correct:1,part:"p10",why:"Not vice versa."},
+ {text:"In the A,B,X example, which test takes path acd?",opts:["A=2, B=0, X=4","A=3, B=0, X=1","A=1, B=1, X=1","A=2, B=1, X=1"],correct:1,part:"p12",why:"First true, second false."},
+ {text:"In the High/Equal/Low code, how many paths?",opts:["2","3","4","9"],correct:1,part:"p13",why:"Nested decisions."},
+ {text:"White-box does not discover:",opts:["An unexecuted line","An untried branch","A missing function","An unevaluated condition"],correct:2,part:"p14",why:"Missing program logic."},
+ {text:"Exploratory testing relies on:",opts:["A test charter and time-boxes","A decision table","100% coverage","Only the customer"],correct:0,part:"p15",why:"With design and execution at the same time."}]},
+keyPoints:{ar:[
+ "[[EP]]: قيمة من كل مجموعة. الـ [[range]] = 1 [[valid]] + 2 [[invalid]].",
+ "[[BVA]]: [[min−1, min, max, max+1]] (الشيت بيزود [[min+1, max−1]]).",
+ "كل [[invalid]] في [[test]] لوحده.",
+ "[[Use case]]: الأساسي + كل [[extension]].",
+ "[[Decision table = 2^n]]. [[State transition]]: النتيجة بتعتمد على اللي قبلها.",
+ "[[Statement < Decision < Path]]. [[100% decision ⇒ 100% statement]].",
+ "[[Condition]]: كل شرط صغير T وF، ومش ضامن الـ [[decision]].",
+ "[[White]] مش بيكشف الوظايف الناقصة."],
+ en:[
+ "EP: one value per group. A range = 1 valid + 2 invalid.",
+ "BVA: min−1, min, max, max+1 (the sheet adds min+1, max−1).",
+ "Each invalid partition in its own test.",
+ "Use case: main + every extension.",
+ "Decision table = 2^n. State transition: result depends on history.",
+ "Statement < Decision < Path. 100% decision ⇒ 100% statement.",
+ "Condition: each small condition T and F; does not guarantee decision.",
+ "White-box does not reveal missing functions."]},
+glossary:[
+ ["Black-box","اختبار من المواصفات","Testing from the specification"],
+ ["White-box","اختبار من تركيب الكود","Testing from the code structure"],
+ ["Equivalence class","مدخلات بتتعامل زي بعض","Inputs treated the same way"],
+ ["Boundary value","قيمة على الحد أو جنبه","Value at or next to a limit"],
+ ["Extension","مسار بديل أو خطأ في use case","Alternative or error path"],
+ ["Decision table","جدول كل تركيبات الشروط","Table of all condition combinations"],
+ ["Coverage","نسبة اللي اتنفذ","Percentage exercised"],
+ ["Atomic condition","شرط منطقي واحد","A single logical expression"],
+ ["Path","طريق كامل من البداية للنهاية","A full route start to end"],
+ ["Error guessing","تخمين مكان الغلط","Guessing where errors are"],
+ ["Test charter","أهداف جلسة exploratory","Objectives of an exploratory session"],
+ ["Time-box","وقت محدد للجلسة","Fixed session time"]],
+tables:[{title:{ar:"معايير الـ white-box على مثال A, B, X",en:"White-box criteria on the A, B, X example"},head:{ar:["Criterion","المطلوب","أقل اختبارات"],en:["Criterion","Requires","Minimum tests"]},en:[0],rows:[
+ ["Statement",{ar:"كل سطر",en:"every statement"},"1: (2,0) ace"],["Decision",{ar:"كل قرار T و F",en:"each decision T and F"},"2: ace, abd"],["Condition",{ar:"كل شرط صغير T و F",en:"each atomic condition T and F"},"2: (2,0,1), (1,1,4)"],["Path",{ar:"كل طريق",en:"every path"},"4: ace, abe, acd, abd"]]}]
+});
+
+const ASSETS={"l11-flow.png":"data:image/png;base64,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"};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
