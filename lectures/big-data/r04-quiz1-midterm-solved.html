@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data - Quiz 1 and Midterm Solved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Big Data (INF3101) · Quiz 1 (Groups A-H) and Midterm versions A/B. Sources: Quiz_1.pdf, midterm answer keys (official keys). */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en" dir="ltr">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const TB=(h,r)=>`<table${/[\u0600-\u06ff]/.test(JSON.stringify([h,r]))?"":' dir="ltr"'}><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const CRS={ar:"Big Data",en:"Big Data"};
+const META=(n,topic,src)=>({
+ ar:{title:"مذاكرة Big Data · "+n,sub:topic+" · INF3101 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']] (ECU)، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Big Data · "+n,sub:topic+" · INF3101 · study guide",foot:"Content comes from "+src+" (ECU); anything extra is marked."}});
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PC=s=>`<pre dir="ltr"><code>${escH(s)}</code></pre>`;
+const IC=s=>`<code dir="ltr">${escH(s)}</code>`;
+const P=s=>`<p>${s}</p>`;
+const H3=s=>`<h3>${s}</h3>`;
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const OL=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const DR=k=>`<div class="drill" data-drill="${k}"></div>`;
+/* flow diagram: rows of boxes joined by arrows; "a|b" breaks a line; a leading * highlights the box, a trailing ~ drops the arrow after it */
+let flN=0;
+const FL=(rows,label,bw=132)=>{const bh=48,gx=30,gy=34,n=Math.max(...rows.map(r=>r.length)),w=n*bw+(n-1)*gx+8,h=rows.length*bh+(rows.length-1)*gy+8,id="fl"+(++flN);let s="";
+ rows.forEach((r,j)=>{const x0=(w-(r.length*bw+(r.length-1)*gx))/2,y=4+j*(bh+gy);
+  r.forEach((t,i)=>{const nx=t.endsWith("~");if(nx)t=t.slice(0,-1);const hi=t[0]==="*",x=x0+i*(bw+gx),ls=(hi?t.slice(1):t).split("|");
+   s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${hi?"var(--accent-soft)":"none"}" stroke="${hi?"var(--accent)":"currentColor"}" stroke-width="${hi?1.8:1}"/>`+ls.map((l,k)=>`<text x="${x+bw/2}" y="${y+bh/2+4+(k-(ls.length-1)/2)*15}" text-anchor="middle" font-size="12" ${k===0?'font-weight="600"':""} fill="currentColor">${escH(l)}</text>`).join("");
+   if(i<r.length-1&&!nx)s+=`<path d="M${x+bw+3} ${y+bh/2}h${gx-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+  if(j<rows.length-1)s+=`<path d="M${w/2} ${y+bh+3}v${gy-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+ return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="${w}" style="min-width:${Math.min(w,560)}px;max-width:100%;height:auto" role="img" aria-label="${escH(label)}" direction="ltr"><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${s}</svg></div>`;};
+const pk=(s,i)=>{const a=String(s).split("|");return a.length>1?a[i]:s;};
+/* final questions: [part, ar, en, ["same" or "ar|en"], correct, why ar, why en] */
+const FQ=F=>({ar:F.map(([p,a,,o,c,w])=>({text:a,opts:o.map(x=>pk(x,0)),correct:c,part:p,why:w})),en:F.map(([p,,e,o,c,,w])=>({text:e,opts:o.map(x=>pk(x,1)),correct:c,part:p,why:w}))});
+/* drill rows: [ar, en, answer, why ar, why en] */
+const DQ=(choices,R)=>({choices,ar:R.map(([a,,v,w])=>({t:a,a:v,why:w})),en:R.map(([,e,v,,w])=>({t:e,a:v,why:w}))});
+const AR=[],EN=[];
+/* one part: [title, idea, body, example, mistake, linkback, question, options, why] in Arabic then English, then the index of the right option */
+const PT=(ar,en,correct)=>{const id="p"+(AR.length+1),f=a=>({id,title:a[0],idea:a[1],body:a[2],example:a[3],mistake:a[4],linkback:a[5],q:{text:a[6],opts:a[7],correct,why:a[8]}});AR.push(f(ar));EN.push(f(en));};
+const QZ=[["A1", "Which Big Data characteristic refers to the uncertainty or reliability of data?", "Veracity"],
+["A2", "Which data format is considered semi-structured?", "JSON document"],
+["A3", "Which Hadoop component is responsible for resource management and job scheduling?", "YARN"],
+["A4", "Which data acquisition approach is most suitable for continuously collecting sensor readings in real time?", "Streaming Acquisition"],
+["A5", "Data integration creates a unified view from multiple data sources.", "True"],
+["A6", "HDFS is designed for distributed storage across cluster nodes.", "True"],
+["A7", "ETL loads data before transformation occurs.", "False"],
+["A8", "Variety refers to the different formats and sources of data.", "True"],
+["A9", "The five characteristics of Big Data are Volume, Velocity, Variety, Veracity, and ____.", "Value"],
+["A10", "Data extracted, transformed, and then loaded follows the ____ process.", "ETL"],
+["A11", "SQL-like querying in Hadoop is provided by ____.", "Hive"],
+["A12", "Adding more machines to a Hadoop cluster is known as ____ scaling.", "Horizontal"],
+["A13", "A smart transportation system receives location updates every second from thousands of buses. The Big Data characteristic that is most relevant to handling this rapid data generation is ____.", "Velocity"],
+["A14", "A city combines information from traffic cameras, weather stations, GPS devices, and social media into a single dashboard. This process is called ____.", "Data Integration"],
+["A15", "An online retailer stores sales records in HDFS and uses a Hadoop framework to process large datasets in parallel across multiple nodes. The processing framework used is ____.", "MapReduce"],
+["B1", "Which Big Data characteristic focuses on obtaining useful business benefits from data?", "Value"],
+["B2", "Which Hadoop component provides distributed file storage?", "HDFS"],
+["B3", "Which tool is commonly used to transfer bulk data between relational databases and Hadoop?", "Sqoop"],
+["B4", "Which type of data includes audio files, video streams, and photographs?", "Unstructured Data"],
+["B5", "Streaming acquisition is used for real-time data collection.", "True"],
+["B6", "Pig provides a high-level platform for analysing data in Hadoop.", "True"],
+["B7", "Veracity is associated with data accuracy and trustworthiness.", "True"],
+["B8", "Cluster computing relies on a single machine to perform all processing tasks.", "False"],
+["B9", "XML and JSON are common examples of ____ data.", "Semi-Structured"],
+["B10", "The Hadoop component used for distributed processing is ____.", "MapReduce"],
+["B11", "The first step in ETL is ____ data from the source.", "Extracting"],
+["B12", "Data arriving from sensors every second is often handled using ____ acquisition.", "Streaming"],
+["B13", "A weather-monitoring platform receives live measurements from thousands of stations nationwide. To process the incoming readings as they arrive, the most appropriate acquisition method is ____ acquisition.", "Streaming"],
+["B14", "A telecommunications company imports customer records from a traditional relational database directly into Hadoop. The tool most suitable for this transfer is ____.", "Sqoop"],
+["B15", "A banking organisation expands its Hadoop cluster by adding five new servers instead of upgrading existing hardware. This demonstrates ____ scaling.", "Horizontal"],
+["C1", "Which of the following Big Data characteristics refers to the amount of data being generated and stored?", "Volume"],
+["C2", "Which Hadoop component provides a high-level scripting platform for data analysis?", "Pig"],
+["C3", "Which data acquisition method is commonly used when data is collected and processed at scheduled intervals?", "Batch Acquisition"],
+["C4", "Which Hadoop ecosystem component is designed for workflow scheduling and coordination?", "Oozie"],
+["C5", "Structured data is commonly organized into rows and columns.", "True"],
+["C6", "Spark can be used for large-scale distributed data processing.", "True"],
+["C7", "ELT performs transformation before loading data into the target system.", "False"],
+["C8", "Flume is commonly used to collect large amounts of log and event data.", "True"],
+["C9", "Data stored in tables with predefined schemas is called ____ data.", "Structured"],
+["C10", "The Hadoop distributed storage system is known as ____.", "HDFS"],
+["C11", "The V in Big Data that refers to business usefulness is ____.", "Value"],
+["C12", "In ELT, data is loaded before it is ____.", "Transformed"],
+["C13", "A healthcare organisation receives patient-monitoring information continuously from wearable IoT devices. To handle the incoming data immediately, the most suitable data acquisition approach is ____ acquisition.", "Streaming"],
+["C14", "A social media company stores petabytes of posts, images, and videos across many computers instead of a single server. This architecture is based on ____ computing.", "Cluster"],
+["C15", "A government agency coordinates multiple Hadoop processing jobs that must execute in a predefined sequence every night. The Hadoop tool best suited for this task is ____.", "Oozie"],
+["D1", "Which Big Data characteristic describes data arriving from many different sources and formats?", "Variety"],
+["D2", "Which Hadoop component provides a NoSQL database capability within the Hadoop ecosystem?", "HBase"],
+["D3", "Which tool is designed to collect and transport streaming log data into Hadoop?", "Flume"],
+["D4", "Which Hadoop processing framework divides work into map and reduce phases?", "MapReduce"],
+["D5", "Data quality issues can include duplicate and inconsistent records.", "True"],
+["D6", "YARN is responsible for managing resources across a Hadoop cluster.", "True"],
+["D7", "Unstructured data is always stored in relational database tables.", "False"],
+["D8", "Horizontal scaling expands capacity by adding additional machines.", "True"],
+["D9", "XML is commonly classified as ____ -structured data.", "Semi"],
+["D10", "The process of combining data from multiple sources is called data ____.", "Integration"],
+["D11", "Hadoop clusters rely on ____ computing to share processing tasks among nodes.", "Distributed"],
+["D12", "The Big Data characteristic associated with trustworthiness and accuracy is ____.", "Veracity"],
+["D13", "A retail chain receives daily sales files from hundreds of stores and processes them overnight. The most appropriate acquisition approach is ____ acquisition.", "Batch"],
+["D14", "A weather analytics platform needs fast in-memory processing of large datasets for forecasting models. The Hadoop ecosystem technology commonly used is ____.", "Spark"],
+["D15", "A logistics company collects data from trucks, warehouses, and GPS systems and merges them into one consolidated platform. This activity is known as data ____.", "Integration"],
+["E1", "Which Big Data characteristic describes the speed at which data is generated and processed?", "Velocity"],
+["E2", "Which Hadoop component provides SQL-like access to data stored in Hadoop?", "Hive"],
+["E3", "Which type of data includes text documents, images, audio, and videos?", "Unstructured Data"],
+["E4", "Which Hadoop ecosystem component is responsible for coordinating distributed services?", "ZooKeeper"],
+["E5", "Data acquisition is the process of collecting data from various sources.", "True"],
+["E6", "HBase is a relational database management system.", "False"],
+["E7", "Hadoop supports distributed storage and distributed processing.", "True"],
+["E8", "Value refers to the usefulness that can be derived from data.", "True"],
+["E9", "Data generated from traffic sensors is an example of a data ____.", "Source"],
+["E10", "The Hadoop ecosystem tool used for importing data from relational databases is ____.", "Sqoop"],
+["E11", "Data accuracy and reliability are associated with the Big Data characteristic called ____.", "Veracity"],
+["E12", "In a Hadoop cluster, ____ manages resources and schedules tasks.", "YARN"],
+["E13", "An e-commerce company collects customer clicks, purchases, and browsing behaviour in real time. To handle these continuously arriving records, the company should use ____ acquisition.", "Streaming"],
+["E14", "A social media platform stores billions of posts across hundreds of servers. The Hadoop storage component responsible for storing these datasets is ____.", "HDFS"],
+["E15", "A smart healthcare system combines patient records, sensor readings, and laboratory results into one consistent repository. This process is known as data ____.", "Integration"],
+["F1", "Which Big Data characteristic refers to the diversity of data formats and sources?", "Variety"],
+["F2", "Which Hadoop tool is commonly used for high-speed in-memory processing?", "Spark"],
+["F3", "Which process extracts data, loads it, and then performs transformations in the target system?", "ELT"],
+["F4", "Which Hadoop component stores data in a distributed manner across cluster nodes?", "HDFS"],
+["F5", "Semi-structured data may contain tags or metadata that provide organization.", "True"],
+["F6", "Sqoop is mainly used for collecting streaming log data from web servers.", "False"],
+["F7", "MapReduce enables parallel processing of large datasets.", "True"],
+["F8", "Batch acquisition is generally used for continuously arriving real-time data.", "False"],
+["F9", "The amount of data generated and stored is called ____.", "Volume"],
+["F10", "The Hadoop scripting platform used for data analysis is ____.", "Pig"],
+["F11", "Data cleansing helps improve data ____.", "Quality"],
+["F12", "A group of connected computers working together is called a ____.", "Cluster"],
+["F13", "A weather forecasting agency receives sensor files from remote stations once every night for analysis the next morning. The most appropriate acquisition approach is ____ acquisition.", "Batch"],
+["F14", "A telecommunications company expands its Hadoop environment by adding additional commodity servers rather than upgrading existing machines. This demonstrates ____ scaling.", "Horizontal"],
+["F15", "A logistics company uses a framework that divides processing into map and reduce phases to analyse delivery records stored across many cluster nodes. The framework is ____.", "MapReduce"],
+["G1", "Which Big Data characteristic refers to the trustworthiness and consistency of data?", "Veracity"],
+["G2", "Which Hadoop ecosystem component is designed to store and manage large structured and semi-structured datasets as a NoSQL database?", "HBase"],
+["G3", "Which type of data is typically stored in rows and columns with a predefined schema?", "Structured Data"],
+["G4", "Which Hadoop tool is used to collect and transfer log data into Hadoop systems?", "Flume"],
+["G5", "MapReduce processes large datasets by dividing work into map and reduce tasks.", "True"],
+["G6", "Semi-structured data cannot contain tags or metadata.", "False"],
+["G7", "Data integration helps organizations obtain a unified view of data.", "True"],
+["G8", "Horizontal scaling increases system capacity by adding additional machines.", "True"],
+["G9", "The speed at which data is created and processed is known as ____.", "Velocity"],
+["G10", "____ is the Hadoop framework used for resource allocation and job scheduling.", "YARN"],
+["G11", "Extract, Load, Transform is abbreviated as ____.", "ELT"],
+["G12", "The Hadoop ecosystem component that provides SQL-like queries is ____.", "Hive"],
+["G13", "A smart city receives live traffic information from road sensors every second and requires immediate analysis for congestion management. The most appropriate acquisition method is ____ acquisition.", "Streaming"],
+["G14", "A social media company stores user posts, videos, and images across hundreds of servers and processes them on multiple nodes. This environment is an example of ____ computing.", "Distributed"],
+["G15", "A financial institution regularly imports customer transaction records from relational databases into Hadoop for advanced analytics. The tool most suitable for this task is ____.", "Sqoop"],
+["H1", "Which Big Data characteristic focuses on extracting meaningful business benefits from data?", "Value"],
+["H2", "Which Hadoop ecosystem technology is known for fast, in-memory distributed processing?", "Spark"],
+["H3", "Which type of data includes XML and JSON documents?", "Semi-Structured Data"],
+["H4", "Which Hadoop component provides coordination services for distributed applications?", "ZooKeeper"],
+["H5", "Data quality problems may include missing values and duplicate records.", "True"],
+["H6", "HDFS is responsible for distributed storage within Hadoop.", "True"],
+["H7", "Batch acquisition is primarily intended for continuous real-time processing.", "False"],
+["H8", "Variety refers to the existence of multiple data formats and sources.", "True"],
+["H9", "Data collected from multiple sources and merged into a unified view undergoes data ____.", "Integration"],
+["H10", "The Hadoop processing framework that uses map and reduce phases is ____.", "MapReduce"],
+["H11", "The amount of generated and stored data is called ____.", "Volume"],
+["H12", "A collection of interconnected computers working together is called a ____.", "Cluster"],
+["H13", "An online retail company receives sales files from branches at the end of each day and processes them overnight. The most suitable acquisition method is ____ acquisition.", "Batch"],
+["H14", "A national weather service runs forecasting workloads on many interconnected Hadoop nodes and uses a high-performance engine for rapid iterative analytics. The technology used is ____.", "Spark"],
+["H15", "A telecommunications provider expands storage capacity by adding new servers instead of replacing existing ones with larger machines. This demonstrates ____ scaling.", "Horizontal"]];
+/* why each answer is right: [Arabic, English] */
+const WY={Volume:["الحجم والكمية.","The amount of data."],Velocity:["السرعة: كل ثانية، [[rapid]].","Speed: every second, rapid."],Variety:["أشكال ومصادر مختلفة.","Different formats and sources."],Veracity:["الدقة والثقة.","Accuracy and trust."],Value:["الفايدة للبيزنس.","The business benefit."],
+S:["صفوف وأعمدة و [[schema]] ثابت.","Rows, columns, a fixed schema."],M:["[[tags]] أو [[keys]] زي [[JSON]] و [[XML]].","Tags or keys, as in JSON and XML."],U:["صور وصوت وفيديو ونص حر.","Images, audio, video, free text."],
+Batch:["دفعة في معاد: كل ليلة أو آخر اليوم.","A batch at a set time: nightly or end of day."],Streaming:["مستمر، وقت ما ييجي.","Continuous, as it arrives."],ETL:["[[Transform]] قبل [[Load]].","Transform before load."],ELT:["[[Load]] الأول، وبعدين [[Transform]].","Load first, then transform."],Integration:["مصادر كتير في صورة واحدة.","Many sources into one view."],
+HDFS:["تخزين موزع.","Distributed storage."],YARN:["موارد وجدولة.","Resources and scheduling."],MapReduce:["معالجة بـ [[map]] و [[reduce]].","Processing with map and reduce."],Hive:["استعلامات زي [[SQL]].","SQL-like queries."],Pig:["[[scripting]] عالي المستوى.","High-level scripting."],HBase:["[[NoSQL]] جوه [[Hadoop]].","NoSQL inside Hadoop."],Sqoop:["من [[RDBMS]] لـ [[Hadoop]].","From an RDBMS to Hadoop."],Flume:["[[logs]] و [[events]].","Logs and events."],Oozie:["ترتيب [[jobs]] ورا بعض.","Jobs in a sequence."],ZooKeeper:["تنسيق الخدمات.","Coordinates services."],Spark:["سريع في الذاكرة.","Fast, in memory."],
+Horizontal:["زودت أجهزة، مش كبرت جهاز.","Machines added, not enlarged."],Cluster:["أجهزة متوصلة بتشتغل كواحد.","Connected machines acting as one."],Distributed:["الشغل متوزع على الأجهزة.","Work shared among nodes."],Extracting:["أول حرف [[E]].","The first letter, E."],Transformed:["في [[ELT]] الـ [[T]] آخر حاجة.","In ELT the T comes last."],Source:["المكان اللي الداتا جاية منه.","Where the data comes from."],Quality:["التنضيف بيرفع الجودة.","Cleaning raises quality."]};
+const NM=a=>({"JSON document":"M","Semi-Structured":"M","Semi":"M","Semi-Structured Data":"M","Structured":"S","Structured Data":"S","Unstructured Data":"U","Streaming Acquisition":"Streaming","Batch Acquisition":"Batch","Data Integration":"Integration"}[a]||a);
+const pick=set=>QZ.filter(q=>set.includes(NM(q[2]))).map(q=>[q[0]+" · "+q[1],q[0]+" · "+q[1],NM(q[2]),...WY[NM(q[2])]]);
+const CH=(a,l={})=>a.map(v=>({v,label:l[v]||v}));
+const VS=["Volume","Velocity","Variety","Veracity","Value"],TY=["S","M","U"],AC=["Batch","Streaming","ETL","ELT","Integration"],ST=["HDFS","YARN","MapReduce","Spark"],TL=["Hive","Pig","HBase","Sqoop","Flume","Oozie","ZooKeeper"],WD=["Horizontal","Cluster","Distributed","Extracting","Transformed","Source","Quality"];
+const TFW={A5:["ده تعريفها.","That is the definition."],A6:["التخزين الموزع.","Distributed storage."],A7:["[[ETL]] بيحول الأول. الجملة دي وصف [[ELT]].","ETL transforms first. This describes ELT."],A8:["أشكال ومصادر.","Formats and sources."],
+B5:["[[real-time = streaming]].","Real-time = streaming."],B6:["[[high-level]] فوق [[MapReduce]].","High-level, above MapReduce."],B7:["الثقة.","Trust."],B8:["كذا جهاز مع بعض، مش واحد.","Many machines together, not one."],
+C5:["صفوف وأعمدة.","Rows and columns."],C6:["محرك موزع.","A distributed engine."],C7:["[[ELT]] بيحمل الأول. الجملة دي وصف [[ETL]].","ELT loads first. This describes ETL."],C8:["[[logs]] = [[Flume]].","Logs = Flume."],
+D5:["التكرار والتعارض مشاكل جودة.","Duplicates and conflicts are quality issues."],D6:["موارد الـ [[cluster]].","Cluster resources."],D7:["دي [[structured]]. الصور والفيديو مش في جداول.","That is structured data. Images and video do not sit in tables."],D8:["[[scale out]].","Scale out."],
+E5:["التعريف.","The definition."],E6:["[[NoSQL]] بالأعمدة، مش [[relational]].","A column-based NoSQL store, not relational."],E7:["[[HDFS + MapReduce]].","HDFS + MapReduce."],E8:["الفايدة.","Usefulness."],
+F5:["[[tags]] و [[metadata]].","Tags and metadata."],F6:["دي [[Flume]]. [[Sqoop]] للـ [[RDBMS]].","That is Flume. Sqoop is for RDBMSs."],F7:["على التوازي.","In parallel."],F8:["المستمر = [[streaming]]. [[Batch]] في مواعيد.","Continuous = streaming. Batch is scheduled."],
+G5:["[[map tasks]] و [[reduce tasks]].","Map tasks and reduce tasks."],G6:["العكس: الـ [[tags]] هي اللي بتميزها.","The opposite: tags are what mark it."],G7:["صورة موحدة.","A unified view."],G8:["أجهزة زيادة.","More machines."],
+H5:["ناقص ومكرر.","Missing and duplicate."],H6:["التخزين.","Storage."],H7:["ده [[streaming]].","That is streaming."],H8:["أشكال ومصادر.","Formats and sources."]};
+const TFR=QZ.filter(q=>q[2]==="True"||q[2]==="False").map(q=>[q[0]+" · "+q[1],q[0]+" · "+q[1],q[2],...TFW[q[0]]]);
+const GR="ABCDEFGH".split("");
+const KEYT=TB(["Q",...GR],Array.from({length:15},(_,i)=>[String(i+1),...GR.map(g=>QZ.find(q=>q[0]===g+(i+1))[2])]));
+const MKT=TB(["Q","Version A","Version B"],[["1","C","B"],["2","A","C"],["3","B","D"],["4","B","B"],["5","C","C"],["6","B","A"],["7","A","C"],["8","B","B"],["9","C","D"],["10","D","C"],["11","True","True"],["12","True","True"],["13","ETL","ELT"],["14","HDFS","YARN"],["15","Streaming","Streaming"],["16","Re-replication","Fault"],["17","C","D"]]);
+const MKS=TB(["Part","Type","Marks"],[["A","10 MCQ","10"],["B","2 True / False","2"],["C","2 fill in","2"],["D","2 analytical fill in","2"],["E","1 Spark labs question","1"],["F","HDFS diagram","3"],["","Total","<strong>20</strong>"]]);
+const FA=FL([["HDFS Client","*Write Request","Return Target DataNodes"],["*Stream Data Blocks","Replication Pipeline","*Acknowledgement"]],"Version A write path",168);
+const FB=FL([["HDFS Client","*NameNode","*Secondary NameNode"],["*DataNode~","DataNode~","*DataNode"]],"Version B architecture",150);
+
+PT(["الـ 5Vs في الكويز",
+"دور على الكلمة المفتاح: [[amount, speed, formats, trust, benefit]].",
+TB(["Word in the question","Answer"],[["amount, stored, how much","Volume"],["speed, every second, rapid","Velocity"],["formats, sources, diversity","Variety"],["uncertainty, reliability, accuracy, trust","Veracity"],["useful, business benefit","Value"]])+P("كل أسئلة الـ [[Vs]] من التمن جروبات ("+pick(VS).length+" سؤال). الحرف والرقم قدام السؤال هو مكانه في الورقة.")+DR("vs"),
+"محل عصير: كام برتقالة (volume)، بيوصلوا بسرعة قد إيه (velocity)، أنواع الفاكهة (variety)، طازة ولا لأ (veracity)، والمكسب (value).",
+"[[consistency]] في سؤال [[G1]] مقصود بيها [[veracity]]، مش الـ [[C]] بتاعة [[ACID]].",
+"المصدر: [[Lecture 02]].",
+"\"نص التقييمات على الموقع مزيف.\" أنهي V؟",["Variety","Veracity","Value","Velocity"],
+"المشكلة في الثقة."],
+["The 5Vs in the quiz",
+"Look for the key word: amount, speed, formats, trust, benefit.",
+TB(["Word in the question","Answer"],[["amount, stored, how much","Volume"],["speed, every second, rapid","Velocity"],["formats, sources, diversity","Variety"],["uncertainty, reliability, accuracy, trust","Veracity"],["useful, business benefit","Value"]])+P("Every V question from the eight groups ("+pick(VS).length+" questions). The letter and number show its place on the paper.")+DR("vs"),
+"A juice shop: how many oranges (volume), how fast they arrive (velocity), kinds of fruit (variety), fresh or not (veracity), and the profit (value).",
+"\"Consistency\" in G1 means veracity, not the C in ACID.",
+"Source: Lecture 02.",
+"\"Half the site's reviews are fake.\" Which V?",["Variety","Veracity","Value","Velocity"],
+"The problem is trust."],1);
+
+PT(["أنواع الداتا",
+"[[Structured]] جدول · [[Semi]] فيها [[tags]] · [[Unstructured]] من غير شكل.",
+DR("ty"),
+"كشف الغياب (structured)، رسالة واتساب فيها اسم ووقت ونص (semi)، فويس نوت (unstructured).",
+"[[JSON]] مش [[unstructured]] عشان شكله نص. الـ [[keys]] بتديله تنظيم.",
+"من [[Lecture −1]] و [[00]].",
+"ملف CSV بأعمدة ثابتة:",["Semi-structured","Unstructured","Structured","Streaming"],
+"صفوف وأعمدة معروفة."],
+["Data types",
+"Structured is a table · semi has tags · unstructured has no form.",
+DR("ty"),
+"An attendance sheet (structured), a WhatsApp message with name, time and text (semi), a voice note (unstructured).",
+"JSON is not unstructured because it looks like text. Its keys give it organization.",
+"From Lectures −1 and 00.",
+"A CSV file with fixed columns:",["Semi-structured","Unstructured","Structured","Streaming"],
+"Known rows and columns."],2);
+
+PT(["الـ Acquisition و ETL و Integration",
+"[[every second = streaming · every night = batch · combine = integration]].",
+TB(["Clue","Answer"],[["overnight, end of day, scheduled","Batch"],["continuously, live, as they arrive","Streaming"],["transform then load","ETL"],["load then transform","ELT"],["one dashboard, unified view, merges","Integration"]])+DR("ac"),
+"الجرنال بييجي الصبح (batch)، والراديو شغال طول اليوم (streaming).",
+"[[F13]] فيها كلمة [[sensor]] بس الإجابة [[batch]]، عشان [[once every night]]. الزمن هو اللي بيحدد، مش المصدر.",
+"من [[Lecture 03]].",
+"حساسات بتبعت ملف واحد كل أسبوع:",["Batch","Streaming","ELT","Integration"],
+"معاد ثابت."],
+["Acquisition, ETL and integration",
+"every second = streaming · every night = batch · combine = integration.",
+TB(["Clue","Answer"],[["overnight, end of day, scheduled","Batch"],["continuously, live, as they arrive","Streaming"],["transform then load","ETL"],["load then transform","ELT"],["one dashboard, unified view, merges","Integration"]])+DR("ac"),
+"The newspaper comes in the morning (batch); the radio plays all day (streaming).",
+"F13 says \"sensor\" yet the answer is batch, because of \"once every night\". Timing decides, not the source.",
+"From Lecture 03.",
+"Sensors that send one file every week:",["Batch","Streaming","ELT","Integration"],
+"A fixed schedule."],0);
+
+PT(["التخزين والمعالجة: HDFS و YARN و MapReduce و Spark",
+"[[HDFS]] يخزن · [[YARN]] يوزع الموارد · [[MapReduce]] على الديسك · [[Spark]] في الذاكرة.",
+DR("st"),
+"مخزن (HDFS)، مدير الوردية (YARN)، عمال (MapReduce)، عمال أسرع حاطين كل حاجة قدامهم (Spark).",
+"[[YARN]] مش بيعالج داتا. لو السؤال فيه [[resource]] أو [[scheduling]] يبقى هو.",
+"من [[Lectures 04, 05, 06, 07]].",
+"السؤال فيه \"in-memory\" و \"iterative\":",["MapReduce","HDFS","YARN","Spark"],
+"الكلمتين دول بتوع [[Spark]]."],
+["Storage and processing: HDFS, YARN, MapReduce and Spark",
+"HDFS stores · YARN shares resources · MapReduce works on disk · Spark works in memory.",
+DR("st"),
+"A warehouse (HDFS), the shift manager (YARN), workers (MapReduce), and faster workers with everything on the bench (Spark).",
+"YARN does not process data. If the question says resource or scheduling, it is YARN.",
+"From Lectures 04, 05, 06 and 07.",
+"The question says \"in-memory\" and \"iterative\":",["MapReduce","HDFS","YARN","Spark"],
+"Those two words belong to Spark."],3);
+
+PT(["أدوات الـ Ecosystem",
+"كل أداة ليها كلمة واحدة تفضحها.",
+TB(["Tool","Its word"],[["Hive","SQL"],["Pig","scripting"],["HBase","NoSQL"],["Sqoop","relational databases"],["Flume","logs"],["Oozie","workflow, sequence"],["ZooKeeper","coordination"]])+DR("tl"),
+"[[SQ]] في [[Sqoop]] من [[SQL]]: من قواعد البيانات. و [[Flume]] معناها مجرى مية: اللوجات بتجري.",
+"[[Oozie]] بيرتب [[jobs]]، و [[ZooKeeper]] بينسق خدمات. \"[[predefined sequence]]\" = [[Oozie]].",
+"من [[Lecture 04]].",
+"تنقل جدول MySQL لـ Hadoop:",["Flume","Sqoop","Hive","Pig"],
+"[[RDBMS]] = [[Sqoop]]."],
+["The ecosystem tools",
+"Each tool has one word that gives it away.",
+TB(["Tool","Its word"],[["Hive","SQL"],["Pig","scripting"],["HBase","NoSQL"],["Sqoop","relational databases"],["Flume","logs"],["Oozie","workflow, sequence"],["ZooKeeper","coordination"]])+DR("tl"),
+"The SQ in Sqoop comes from SQL: from databases. A flume is a water channel: logs flow through.",
+"Oozie orders jobs; ZooKeeper coordinates services. \"Predefined sequence\" = Oozie.",
+"From Lecture 04.",
+"Moving a MySQL table into Hadoop:",["Flume","Sqoop","Hive","Pig"],
+"RDBMS = Sqoop."],1);
+
+PT(["كلمات الـ Fill in the blank",
+"[[Horizontal, cluster, distributed, extracting, transformed, source, quality]].",
+DR("wd")+P("ملحوظة: [[C14]] إجابتها [[Cluster computing]] و [[G14]] إجابتها [[Distributed computing]]، والموقفين شبه بعض جداً. في [[G14]] فيه \"[[processes them on multiple nodes]]\"، وفي [[C14]] \"[[many computers instead of a single server]]\". الاتنين مقبولين منطقياً، بس اكتب اللي في الـ [[key]]."),
+"تزود كراسي في المدرج (horizontal) غير إنك تكبر الكرسي (vertical).",
+"[[Horizontal]] يعني أجهزة أكتر، مش أقوى.",
+"من [[Lectures 00]] و [[03]].",
+"شركة رقت السيرفر من 64 لـ 256 GB RAM. ده:",["Horizontal scaling","Clustering","Integration","Vertical scaling"],
+"نفس الجهاز بقى أكبر."],
+["The fill-in-the-blank words",
+"Horizontal, cluster, distributed, extracting, transformed, source, quality.",
+DR("wd")+P("Note: C14's answer is Cluster computing and G14's is Distributed computing, though the two situations are very alike. G14 says \"processes them on multiple nodes\"; C14 says \"many computers instead of a single server\". Either is reasonable, but write what the key has."),
+"Adding seats to a hall (horizontal) is not making one seat bigger (vertical).",
+"Horizontal means more machines, not stronger ones.",
+"From Lectures 00 and 03.",
+"A company upgraded a server from 64 to 256 GB of RAM. This is:",["Horizontal scaling","Clustering","Integration","Vertical scaling"],
+"The same machine became larger."],3);
+
+PT(["الـ True / False: 32 جملة",
+"الغلط دايماً بيبدل اتنين: [[ETL / ELT, Sqoop / Flume, batch / streaming]].",
+P("[[9]] جمل غلط من [[32]]. وكلهم بيلعبوا على تبديل أو على كلمة زي [[always]] و [[cannot]].")+DR("tf"),
+"نفس لعبة \"أوجد الفرق\": الجملة شكلها مألوف، بس كلمة واحدة اتبدلت.",
+"كلمات [[always, only, cannot, single]] إشارة تشك. مش دليل، بس بص عليها تاني.",
+"كل حاجة في الأجزاء اللي فاتت.",
+"\"ELT performs transformation before loading.\"",["False، ده ETL","True","True لو streaming","False، ده Sqoop"],
+"اقرا الحروف بالترتيب: [[E, L, T]]."],
+["True / false: 32 statements",
+"The false ones always swap a pair: ETL / ELT, Sqoop / Flume, batch / streaming.",
+P("9 of the 32 are false. They all play on a swap or a word such as always or cannot.")+DR("tf"),
+"A \"spot the difference\" game: the sentence looks familiar, but one word was swapped.",
+"The words always, only, cannot, single are a warning. Not proof, but look again.",
+"Everything in the earlier parts.",
+"\"ELT performs transformation before loading.\"",["False, that is ETL","True","True if streaming","False, that is Sqoop"],
+"Read the letters in order: E, L, T."],0);
+
+PT(["الـ Answer Keys الرسمية للجروبات التمنية",
+"نفس الـ [[15]] سؤال بتتكرر بصيغ مختلفة.",
+KEYT+P("الدرجات: [[A = 4]]، [[B = 2]]، [[C = 1]]، [[D = 3]]، المجموع [[10]]. يعني الـ [[analytical]] بـ [[3]] أسئلة فيها درجة لكل سؤال، أغلى من الـ [[fill in]] العادي."),
+"ماتش بيتلعب تمن مرات بنفس الخطة. احفظ الخطة مش النتيجة.",
+"ماتحفظش \"[[Q1 = B]]\". كل جروب ترتيبه مختلف.",
+"لو غلطت في سؤال، ارجع للجزء بتاع موضوعه.",
+"أنهي قسم أعلى درجة للسؤال الواحد؟",["MCQ","True / False","Fill in","Analytical مع الـ MCQ"],
+IC("4/4 = 1")+" و "+IC("3/3 = 1")+". الباقي نص وربع."],
+["The official answer keys for all eight groups",
+"The same 15 ideas return in different words.",
+KEYT+P("Marks: A = 4, B = 2, C = 1, D = 3, total 10. So the three analytical questions carry a mark each, more than an ordinary blank."),
+"One match played eight times with the same plan. Learn the plan, not the score.",
+"Do not memorise \"Q1 = B\". Every group is in a different order.",
+"If you miss one, go back to its topic's part.",
+"Which section gives the most marks per question?",["MCQ","True / False","Fill in","Analytical, level with MCQ"],
+"4/4 = 1 and 3/3 = 1. The others give a half and a quarter."],3);
+
+PT(["الـ Midterm: Version A و B",
+"الملف فيه الإجابات بس، من غير الأسئلة. بس رسمة الـ [[HDFS]] كاملة.",
+MKS+MKT+P("إجابات الـ [[Q1 – Q10]] و [[Q17]] حروف من غير أسئلة، فمانقدرش نشرحها. الباقي معناه واضح:")+TB(["Answer","The idea behind it"],[["ETL / ELT","Which comes first, transform or load"],["HDFS / YARN","Storage / resources"],["Streaming","Continuous data"],["Re-replication","A DataNode died, new copies are made"],["Fault","Fault tolerance"]])+H3("Version A: رتب خطوات الكتابة")+FG(FA,"المظلل كان الفراغات: درجة لكل واحد")+H3("Version B: سمي المكونات")+FG(FB,"المظلل كان الفراغات: [[0.75]] لكل واحد. الـ [[NameNode]] بيرجع [[metadata reply]] للـ [[client]]"),
+"طلب شحن: تطلب (write request)، يقولك أنهي مخازن (targets)، تبعت (stream)، المخازن تنسخ لبعض (pipeline)، ويجيلك تأكيد (ack).",
+"الـ [[NameNode]] مش بيستلم الداتا في رسمة [[A]]. بيرجع عناوين بس، والـ [[client]] بيبعت للـ [[DataNodes]].",
+"الشرح الكامل في [[Lecture 05]] أجزاء الكتابة والمعمارية.",
+"في رسمة A، إيه اللي بين Stream Data Blocks و Acknowledgement؟",["Write Request","Metadata reply","Replication Pipeline","Secondary NameNode"],
+"النسخ الأول، وبعدين التأكيد."],
+["The midterm: versions A and B",
+"The file has answers only, with no questions, but the HDFS diagram is complete.",
+MKS+MKT+P("Answers to Q1 to Q10 and Q17 are letters without questions, so we cannot explain them. The rest are clear:")+TB(["Answer","The idea behind it"],[["ETL / ELT","Which comes first, transform or load"],["HDFS / YARN","Storage / resources"],["Streaming","Continuous data"],["Re-replication","A DataNode died, new copies are made"],["Fault","Fault tolerance"]])+H3("Version A: order the write steps")+FG(FA,"The shaded boxes were the blanks: a mark each")+H3("Version B: name the components")+FG(FB,"The shaded boxes were the blanks: 0.75 each. The NameNode returns a metadata reply to the client"),
+"A shipping order: you ask (write request), they name the warehouses (targets), you send (stream), warehouses copy to each other (pipeline), and you get a confirmation (ack).",
+"The NameNode does not receive the data in diagram A. It returns addresses only, and the client sends to the DataNodes.",
+"The full explanation is in Lecture 05, in the write and architecture parts.",
+"In diagram A, what comes between Stream Data Blocks and Acknowledgement?",["Write Request","Metadata reply","Replication Pipeline","Secondary NameNode"],
+"Copy first, then confirm."],2);
+
+const LECTURE=EX({key:"big-data/r04",title:"Big Data - Quiz 1 and Midterm Solved",course:CRS,number:4,kind:"review",
+meta:META("Quiz 1 + Midterm","120 quiz questions sorted by topic, and the midterm keys","Quiz 1 (Groups A-H) and the Midterm answer keys"),parts:{ar:AR,en:EN},
+drills:{vs:DQ(CH(VS),pick(VS)),ty:DQ(CH(TY,{S:"Structured",M:"Semi-structured",U:"Unstructured"}),pick(TY)),ac:DQ(CH(AC),pick(AC)),st:DQ(CH(ST),pick(ST)),tl:DQ(CH(TL),pick(TL)),wd:DQ(CH(WD),pick(WD)),tf:DQ(CH(["True","False"]),TFR)},
+final:FQ([
+["p1","تطبيق بيستقبل 5 مليون رسالة في الدقيقة. أكتر V واضحة:","An app receives 5 million messages a minute. The clearest V:",["Veracity","Velocity","Variety","Value"],1,"\"في الدقيقة\" = سرعة.","\"A minute\" = speed."],
+["p1","تقارير متضاربة عن نفس العميل:","Conflicting records about one customer:",["Veracity","Volume","Velocity","Variety"],0,"ثقة.","Trust."],
+["p2","رسالة email فيها From و Subject ونص حر:","An email with From, Subject and free text:",["Structured","Unstructured","Relational","Semi-structured"],3,"فيها حقول ومعاها نص.","It has fields plus text."],
+["p3","بنك بيقفل حسابات اليوم الساعة 12 بالليل:","A bank settles the day's accounts at midnight:",["Streaming","Batch","ELT","Flume"],1,"معاد ثابت.","A set time."],
+["p3","Data lake بيستقبل الخام وبعدين يحوله:","A data lake takes raw data, then transforms it:",["ETL","Batch","ELT","OLTP"],2,"[[Load]] الأول.","Load first."],
+["p4","مين بيوزع الـ CPU والـ RAM على التطبيقات؟","What shares CPU and RAM among applications?",["YARN","HDFS","Hive","Oozie"],0,"مدير الموارد.","The resource manager."],
+["p5","محلل بيعرف SQL بس وعايز يشتغل على Hadoop:","An analyst who knows only SQL and needs Hadoop:",["Pig","Sqoop","Flume","Hive"],3,"[[HiveQL]].","HiveQL."],
+["p5","تجميع access logs من 50 web server:","Gathering access logs from 50 web servers:",["Sqoop","Flume","HBase","ZooKeeper"],1,"[[logs]].","Logs."],
+["p5","job B ماتبدأش غير لما A تخلص، كل ليلة:","Job B must wait for A, every night:",["Oozie","ZooKeeper","YARN","Pig"],0,"[[workflow]].","A workflow."],
+["p6","10 أجهزة رخيصة بدل سيرفر غالي:","Ten cheap machines instead of one dear server:",["Vertical","Integration","Horizontal","ETL"],2,"[[scale out]].","Scale out."],
+["p7","\"HBase is a relational DBMS.\"","\"HBase is a relational DBMS.\"",["True","True لو صغيرة|True if small","True مع Hive|True with Hive","False"],3,"[[NoSQL]].","NoSQL."],
+["p9","بعد ما DataNode يموت، HDFS يعمل:","After a DataNode dies, HDFS performs:",["Shuffle","Re-replication","Checkpoint","Partitioning"],1,"إجابة [[Q16]] في [[Version A]].","The answer to Q16 in version A."]]),
+keyPoints:{ar:["[[amount]] = [[Volume]] · [[speed]] = [[Velocity]] · [[formats]] = [[Variety]] · [[trust]] = [[Veracity]] · [[benefit]] = [[Value]].","الزمن بيحدد: [[nightly = batch]]، [[every second = streaming]].","[[SQL = Hive]] · [[script = Pig]] · [[RDBMS = Sqoop]] · [[logs = Flume]].","[[sequence = Oozie]] · [[coordination = ZooKeeper]] · [[NoSQL = HBase]].","[[resources = YARN]] · [[in-memory = Spark]].","الـ [[False]] تبديل: [[ETL/ELT, Sqoop/Flume, batch/streaming]].","رسمة الكتابة: [[Request → Targets → Stream → Pipeline → Ack]]."],
+en:["amount = volume · speed = velocity · formats = variety · trust = veracity · benefit = value.","Timing decides: nightly = batch, every second = streaming.","SQL = Hive · script = Pig · RDBMS = Sqoop · logs = Flume.","sequence = Oozie · coordination = ZooKeeper · NoSQL = HBase.","resources = YARN · in-memory = Spark.","False means a swap: ETL/ELT, Sqoop/Flume, batch/streaming.","The write diagram: request → targets → stream → pipeline → ack."]},
+glossary:[["Key word","الكلمة اللي بتحدد الإجابة","The word that decides the answer"],["Re-replication","نسخ جديدة بعد موت جهاز","New copies after a node dies"],["Metadata reply","رد الـ NameNode بالعناوين","The NameNode's reply with addresses"]],tables:[]});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>

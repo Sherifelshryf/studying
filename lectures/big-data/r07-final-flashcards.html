@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Data - Final Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#0f766e;--accent-soft:#dcf1ee;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#5fd0c4;--accent-soft:#12302d;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#5fd0c4;--accent-soft:#12302d;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{display:block;margin:-8px 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Final Flashcards &amp; Quiz<small>Big Data · INF3101 · Lectures −1 to 10 + Spark labs · Made by Sherif</small></h1></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"L0":"Lectures −1 to 02 · Foundations","L3":"Lecture 03 · Acquisition","L4":"Lecture 04 · Hadoop","L5":"Lecture 05 · HDFS","L6":"Lecture 06 · MapReduce","L7":"Lecture 07 · Spark","LB":"Labs 2–4 · Spark code","L8":"Lecture 08 · NoSQL","L9":"Lecture 09 · Analytics","LX":"Lecture 10 · AI ecosystems"};
+
+const CARDS = [
+["L0","The 5 Vs","**Volume** amount · **Velocity** speed · **Variety** formats · **Veracity** trust · **Value** benefit"],
+["L0","Structured, semi, unstructured","Tables with a fixed schema · tags or keys (JSON, XML) · no form (images, audio, video)"],
+["L0","Scale up vs scale out","Up: a **bigger** machine (vertical). Out: **more** machines (horizontal)."],
+["L0","Schema-on-write vs schema-on-read","RDBMS: schema **before** storing. Big data: store raw, apply the schema **when reading**."],
+["L0","Shared-nothing","Each node has its own CPU, memory and disk, so nodes can be added without a common bottleneck."],
+["L3","Batch vs streaming acquisition","Batch: at **set times** (nightly). Streaming: **as it arrives**."],
+["L3","ETL vs ELT","ETL: transform **before** loading (data warehouse). ELT: load **then** transform (data lake)."],
+["L3","Data integration","Combining many sources into **one unified view**."],
+["L3","Common data quality problems","Missing, duplicate, invalid, inconsistent."],
+["L4","HDFS, YARN, MapReduce in three words","**Stores · manages · processes**"],
+["L4","Hive vs Pig","Hive: **SQL-like** queries. Pig: high-level **scripting**."],
+["L4","Sqoop vs Flume","Sqoop: bulk data from **relational databases**. Flume: **logs** and events."],
+["L4","Oozie vs ZooKeeper","Oozie: **workflow** order. ZooKeeper: **coordination** of services."],
+["L4","HBase","A **NoSQL** column store on top of Hadoop. Not relational."],
+["L5","Default block size and replication","**128 MB** and **3** copies in total (original included)."],
+["L5","NameNode vs DataNode","NameNode: **metadata** (names, block locations). DataNode: the **blocks**."],
+["L5","Secondary NameNode","Merges the edit log into the FsImage (**checkpoint**). It is **not** a hot backup."],
+["L5","How many blocks is a 1 GB file?","{{1024 / 128 = 8}} full blocks."],
+["L5","How many blocks is a 300 MB file?","{{128 + 128 + 44}} = **3** blocks. The last uses only 44 MB."],
+["L5","HDFS write, in order","1. Client asks the NameNode\n2. It returns target DataNodes\n3. Client streams to the first\n4. Replication pipeline\n5. Acknowledgement"],
+["L5","Does data pass through the NameNode?","**No.** It gives addresses only; data goes client ↔ DataNodes."],
+["L5","How does HDFS notice a dead DataNode?","Its **heartbeats** stop. Then **re-replication** makes new copies."],
+["L5","HDFS is bad at what?","Many **small files**, low-latency reads, and editing in the middle of a file (WORM)."],
+["L5","Raw space for 5 TB at RF 3","{{5 × 3 = 15 TB}}"],
+["L6","Definition of MapReduce","A **distributed programming model and execution framework** for processing large datasets **in parallel** across a cluster of **commodity hardware**."],
+["L6","The core idea in three words","**Divide, process, combine**"],
+["L6","What does map do, and not do?","Turns a record into {{(key, value)}}. It does **not** aggregate."],
+["L6","Partition rule","{{hash(key) mod R}}. Same key → **same reducer**."],
+["L6","Shuffle & sort","Moves pairs over the network, sorts **by key**, and groups into {{key, [values]}}."],
+["L6","The most expensive stage","**Shuffle**: 60% in the slide's example (map 20%, reduce 20%)."],
+["L6","Combiner","A mini-reduce **on the map node**, before the shuffle. Fine for sum and max, not directly for averages."],
+["L6","ResourceManager vs ApplicationMaster vs NodeManager","Whole **cluster** · one **job** · one **machine's** tasks"],
+["L6","Task states","NEW → SCHEDULED → RUNNING → SUCCEEDED, FAILED (may retry) or KILLED"],
+["L6","Re-execution vs speculative execution","Failed task: run again. **Slow** task: run a second copy; the first to finish wins."],
+["L6","Data locality","Move the **computation to the data**, not the data to the computation."],
+["L6","Map tasks for 1 TB","{{1024 × 1024 / 128 = 8,192}}"],
+["L6","300 GB intermediate, 10 reducers, 500 MB/min","30 GB each: {{30,000 / 500 = 60 min}}"],
+["L6","How many output files?","One per **reducer** ({{part-r-00000}}, …)."],
+["L6","When not to use MapReduce","Real-time, interactive, iterative ML, small data."],
+["L7","Why is Spark faster?","**In-memory** processing: less disk I/O. 10× to 100×."],
+["L7","Driver vs executors","Driver: builds the **DAG**, schedules, collects. Executors: run **tasks** and cache data."],
+["L7","The three cluster managers","**Standalone** (easy, small) · **YARN** (Hadoop, enterprise) · **Kubernetes** (cloud-native)"],
+["L7","What does RDD stand for?","**Resilient Distributed Dataset**: immutable, partitioned, lazy, fault tolerant."],
+["L7","Transformation vs action","Transformation: **lazy**, returns an RDD. Action: **runs now**, returns a value or writes."],
+["L7","Lineage","The recorded chain of transformations. A lost partition is **recomputed**, not copied."],
+["L7","What starts a new stage?","A **shuffle** (wide transformation)."],
+["L7","Tasks in a stage","One per **partition**."],
+["L7","When does cache() store data?","At the **first action**, not when called."],
+["L7","MEMORY_ONLY vs MEMORY_AND_DISK","RAM only (fastest) · RAM, and what does not fit goes to disk"],
+["L7","Catalyst","Spark SQL's **optimizer**: predicate pushdown, column pruning, join reordering."],
+["L7","RDD vs DataFrame","RDD: any objects, low level. DataFrame: a **schema**, optimized, SQL."],
+["L7","Spark Streaming vs Structured Streaming","**Micro-batches** · a **table that keeps growing**, same DataFrame API"],
+["L7","Spark's five libraries","Core, SQL, Streaming, **MLlib**, **GraphX**"],
+["L7","How many partitions?","**2 to 4 per core**; avoid under 100 MB each."],
+["L7","Spark UI port","**4040**"],
+["L7","Is Spark a replacement for MapReduce?","The slide: **not a replacement but a significant evolution**."],
+["LB","map vs flatMap","[[lines.map(split)      # list per line\nlines.flatMap(split)  # single words]]"],
+["LB","groupBy(...).collect() returns","{{(key, ResultIterable)}}. Use {{list(v)}} to see it."],
+["LB","take(N) vs limit(N)","take: an **action**, a Python list. limit: a lazy **DataFrame**."],
+["LB","Narrow vs wide","Narrow: map, filter, flatMap. Wide: groupBy, distinct, join, sort. In explain() a shuffle is **Exchange**."],
+["LB","OR in a filter","One expression: {{where(\"A = 1 or B > 3\")}}. Chained where = **AND**."],
+["LB","na.drop: any, all, thresh=2","any: drop if **one** is null · all: drop if **every** one is · thresh=2: keep rows with **≥ 2 non-null**"],
+["LB","na.fill(\"x\") and na.fill(0)","Fill only columns of the **same type** as the value."],
+["LB","count(\"*\") vs count(\"X\")","All rows · rows where X is **not null**"],
+["LB","groupBy vs window","groupBy: **one row per group**. Window: **all rows stay**, plus a column."],
+["LB","regexp_replace vs regexp_extract","Every match · the **first** match"],
+["LB","udf(f) with no type returns","A **string**."],
+["LB","variance() is which one?","**var_samp**: divides by n − 1."],
+["L8","The four NoSQL types","Document **MongoDB** · Key-Value **Redis** · Column **Cassandra** · Graph **Neo4j**"],
+["L8","CAP theorem","A distributed system cannot guarantee **all three**: consistency, availability, partition tolerance."],
+["L8","CA, CP, AP examples","CA: PostgreSQL · CP: HBase · AP: Cassandra, DynamoDB"],
+["L8","CP vs AP when the network splits","CP **refuses** · AP **answers**, maybe with old data"],
+["L8","MongoDB: collection, document, mongos","Like a table · like a row (JSON) · the **query router**"],
+["L8","Which Redis type ranks items?","**Sorted Set**: {{ZADD}}"],
+["L8","Why has Cassandra no single point of failure?","**Peer-to-peer**: every node is equal."],
+["L8","Neo4j's parts and language","Nodes, relationships, properties · **Cypher**"],
+["L8","Replication vs sharding","**Same** data on many nodes · **different** data on each"],
+["L8","Hash sharding","{{userId % N}}: even spread, avoids hot spots; range queries hit all shards."],
+["L8","Strong vs eventual consistency","Everyone sees it **at once** · copies **agree later**"],
+["L8","BASE","**B**asically **A**vailable, **S**oft state, **E**ventual consistency"],
+["L8","30 TB/day, one year, RF 3","{{30 × 365 × 3 = 32,850 TB = 32.85 PB}}"],
+["L9","The value chain","Data → Information → **Insight** → Action → Impact"],
+["L9","The four types of analytics","**Descriptive** what · **Diagnostic** why · **Predictive** what next · **Prescriptive** what to do"],
+["L9","Correlation of r = 0.82","A **strong** relationship. It does **not** prove cause."],
+["L9","Optimization belongs to which type?","**Prescriptive**, with rules and constraints."],
+["L9","ARIMA, Prophet, LSTM","**Time-series** forecasting (predictive)."],
+["L9","Line, bar, pie, heat map","Trend · comparison · parts of a whole · density"],
+["L9","What does a DSS do?","**Suggests** options. A person decides."],
+["L9","MAE vs RMSE","Average error · punishes **large** errors more"],
+["L9","Digital twin","A digital copy of the city for trying decisions first."],
+["L9","Masking vs anonymization","Hidden on display, original kept · identity removed for good"],
+["LX","AI model vs AI ecosystem","One **task**, judged by accuracy · a whole **service**, judged by public outcomes"],
+["LX","The seven layers","Data, Storage, Processing, Analytics, AI, Decision, Value (governance across all)"],
+["LX","AI supports decisions…","…**people authorize actions**."],
+["LX","How do you split time data?","**In time order**: train on the past, test on the later part."],
+["LX","\"Deployment is a milestone\"","…**not the end**: monitor, review, improve or retire."],
+["LX","In-flight requests","{{rate × service time}}. 579/s × 0.02 s ≈ **12**"],
+["LX","What makes an agent?","**Goal + context + tools**, looping observe, reason, act, evaluate"],
+["LX","RAG","**Retrieve** documents, then generate from them. Supports grounding, **not** guaranteed correctness."],
+["LX","OneLake, Data Factory, Power BI","Unified lake · ingest and orchestrate · reports"],
+["LX","Edge vs centralized AI","Edge: lowest latency, works offline. Central: easiest to manage."],
+["LX","Automation bias","Trusting the machine **without checking**."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["L0","Half of a survey's answers are fake. Which V suffers?",["Veracity","Volume","Velocity","Variety"],"Trust in the data."],
+["L0","Adding ten cheap servers is:",["Horizontal scaling","Vertical scaling","Data integration","Replication"],"More machines, not a bigger one."],
+["L0","An XML file is:",["Semi-structured","Structured","Unstructured","Relational"],"It has tags."],
+["L3","Shops send sales files at midnight:",["Batch","Streaming","ELT","Clustering"],"A set time."],
+["L3","Raw data goes to a lake and is transformed there:",["ELT","ETL","OLTP","Batch"],"Load before transform."],
+["L4","Import a MySQL table into Hadoop:",["Sqoop","Flume","Oozie","Pig"],"Relational databases = Sqoop."],
+["L4","Job B must run after job A each night:",["Oozie","ZooKeeper","YARN","Hive"],"Workflow scheduling."],
+["L5","A 500 MB file with 128 MB blocks has:",["4 blocks","3 blocks","5 blocks","12 blocks"],"500 / 128 = 3.9, round up."],
+["L5","Total space for a 500 MB file at RF 3:",["1,500 MB","500 MB","2,000 MB","1,536 MB"],"The last block uses only what it needs."],
+["L5","Who stores block locations?",["NameNode","DataNode","Client","NodeManager"],"Metadata."],
+["L5","After a DataNode dies, HDFS:",["Re-replicates its blocks","Stops","Loses the files","Asks the client to resend"],"The other copies are the source."],
+["L6","Map output for counting cars per road:",["(road, 1)","(1, road)","(road, total)","(car, road)"],"The key is what you group by."],
+["L6","hash = 14, R = 4. The remainder:",["2","3","4","0"],"14 % 4 = 2."],
+["L6","One reducer has 90% of the data. This is:",["Data skew","Data locality","Speculation","Compression"],"One hot key."],
+["L6","Which cuts shuffle traffic on the map node?",["Combiner","Counter","OutputFormat","Heartbeat"],"Local aggregation."],
+["L6","2 TB in 128 MB blocks gives how many maps?",["16,384","8,192","2,048","32,768"],"Twice 8,192."],
+["L6","Which component coordinates a single job?",["ApplicationMaster","ResourceManager","NameNode","DataNode"],"One per job."],
+["L7","Which line triggers execution?",["rdd.count()","rdd.map(f)","rdd.distinct()","rdd.cache()"],"The only action."],
+["L7","filter, map, reduceByKey, map, collect. Stages?",["2","1","4","5"],"One shuffle."],
+["L7","A lost partition is recovered by:",["Lineage","A third replica","Restarting the job","The NameNode"],"Recomputed from its parents."],
+["L7","Best for social network analysis:",["GraphX","MLlib","Spark SQL","Streaming"],"Vertices and edges."],
+["L7","Reading only the 2 columns you select:",["Column pruning","Predicate pushdown","Caching","Shuffle"],"A Catalyst rule."],
+["L7","100 cores. A sensible number of partitions:",["200 to 400","10","100,000","50"],"2 to 4 per core."],
+["L7","What builds the DAG?",["Driver","Executor","Cluster manager","Worker disk"],"The brain."],
+["LB","[1,1,2].map(x*2).distinct().count():",["2","3","1","4"],"2, 2, 4 has two distinct values."],
+["LB","['a b','c d e'] with flatMap(split): elements?",["5","2","3","6"],"2 + 3 words."],
+["LB","Both wide:",["distinct, join","map, sort","filter, join","flatMap, map"],"Both shuffle."],
+["LB","A row (7, NULL, NULL) after na.drop(thresh=2):",["Dropped","Kept","Filled","Error"],"Only one good value."],
+["LB","8 rows, 3 NULLs in X. count(\"X\"):",["5","8","3","11"],"NULLs are not counted."],
+["LB","df.withColumnRenamed(\"a\",\"b\") on its own changes df:",["No, it returns a new one","Yes","Only the schema","Only after show()"],"DataFrames are immutable."],
+["LB","Keep every row and add its group's total:",["Window","groupBy","distinct","limit"],"groupBy would collapse them."],
+["L8","User sessions that expire:",["Redis","Neo4j","HBase","PostgreSQL"],"Fast key-value with expiry."],
+["L8","A fraud ring between accounts:",["Neo4j","Redis","Cassandra","MongoDB"],"Relationships."],
+["L8","During a split the system refuses writes. It is:",["CP","AP","CA","BASE"],"It gave up availability."],
+["L8","userId % 4 for user 23:",["3","2","1","0"],"23 = 4 × 5 + 3."],
+["L8","A like counter can use:",["Eventual consistency","Strong consistency only","ACID only","No storage"],"A second's lag is harmless."],
+["L8","10 TB/day × 365 × RF 3:",["10.95 PB","3.65 PB","30 PB","109.5 PB"],"3.65 × 3."],
+["L9","\"Why did sales fall in May?\"",["Diagnostic","Descriptive","Predictive","Prescriptive"],"The word why."],
+["L9","\"Raise the price by 5%\" is:",["Prescriptive","Predictive","Diagnostic","Descriptive"],"A recommended action."],
+["L9","Ice cream and drowning rise together. The real cause:",["Summer","Ice cream","Drowning","None is possible"],"Correlation is not causation."],
+["L9","Compare accidents in six districts:",["Bar chart","Line chart","Pie chart","Heat map"],"Categories."],
+["L9","A temperature reading is NULL. The worst fix:",["Replace with 0","Fill with the average","Flag it","Drop the row"],"Zero falsifies the mean."],
+["LX","432,000 events a day is how many a second?",["5","50","12","0.5"],"432,000 / 86,400."],
+["LX","100 requests/s at 30 ms: in flight?",["3","30","300","0.3"],"100 × 0.03."],
+["LX","Who approves the signal change?",["A person","The agent","The model","Spark"],"People authorize."],
+["LX","A random split on time data causes:",["Data leakage","Drift","Automation bias","Skew"],"The model sees the future."],
+["LX","The chatbot must follow rules updated weekly:",["RAG","Retrain weekly","Clustering","A bigger model"],"Update the documents."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("bdffc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bdffc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>
