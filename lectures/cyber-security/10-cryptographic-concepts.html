@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security - Lecture 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Cyber Security · Lecture 10 · Cryptographic concepts. Source: Lec 10 Cryptographic Concepts.pdf. */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const IG=(s,c)=>FG(`<img ${s} alt="${c.replace(/<[^>]+>|\[\[|\]\]|"/g,"")}">`,c);
+const TB=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const META=(n,topic,src)=>({
+ ar:{title:"مذاكرة Cyber Security · "+n,sub:topic+" · CSC3104 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']]، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Cyber Security · "+n,sub:topic+" · CSC3104 · study guide",foot:"Content comes from "+src+"; anything extra is marked."}});
+const CRS={ar:"Cyber Security",en:"Cyber Security"};
+/* small UML drawing helpers (inline SVG, theme-aware) */
+let umN=0;
+const UMH='font-size="11" stroke="var(--surface)" stroke-width="3.5" paint-order="stroke"';
+const umE=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const umS=(w,h,label,f)=>{const k="um"+(++umN),q=`url(#${k}a)`,o=`url(#${k}o)`,t=`url(#${k}t)`;return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="${w}" style="min-width:${Math.min(w,600)}px;max-width:100%;height:auto" role="img" aria-label="${umE(label)}" direction="ltr"><defs><marker id="${k}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker><marker id="${k}o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 9 5 0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker><marker id="${k}t" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="var(--surface)" stroke="currentColor"/></marker></defs><g font-family="system-ui" font-size="12" fill="currentColor" stroke-width="1.3">${f(q,o,t)}</g></svg></div>`};
+const umT=(x,y,s,a,e)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" ${e||""}>${umE(s)}</text>`;
+/* class diagram: boxes [id,x,y,w,name,[attrs],[ops]], links [a,b,multA,multB,label,type] (type: t=generalization to b, d=aggregation at a, c=composition at a) */
+const UMC=(w,h,label,bs,ls)=>umS(w,h,label,(q,o,t)=>{const B={};let s="";
+ bs.forEach(([id,x,y,W,n,A=[],O=[]])=>{const hh=26+A.length*16+(A.length?8:0)+O.length*16+(O.length?8:0);B[id]={x,y,w:W,h:hh};});
+ ls.forEach(([a,b,ma,mb,lab,ty])=>{const p=B[a],r=B[b];const ox1=Math.max(p.x,r.x),ox2=Math.min(p.x+p.w,r.x+r.w),oy1=Math.max(p.y,r.y),oy2=Math.min(p.y+p.h,r.y+r.h);let x1,y1,x2,y2,v;
+  if(ox2-ox1>12){v=1;x1=x2=(ox1+ox2)/2;if(p.y<r.y){y1=p.y+p.h;y2=r.y}else{y1=p.y;y2=r.y+r.h}}else{v=0;const m=oy2>oy1?(oy1+oy2)/2:null;y1=m??p.y+p.h/2;y2=m??r.y+r.h/2;if(p.x<r.x){x1=p.x+p.w;x2=r.x}else{x1=p.x;x2=r.x+r.w}}
+  const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);let X1=x1,Y1=y1;
+  if(ty==="d"||ty==="c"){const l=16;s+=v?`<path d="M${x1} ${y1}l6 ${dy*l/2}l-6 ${dy*l/2}l-6 ${-dy*l/2}z" fill="${ty==="c"?"currentColor":"none"}" stroke="currentColor"/>`:`<path d="M${x1} ${y1}l${dx*l/2} 6l${dx*l/2} -6l${-dx*l/2} -6z" fill="${ty==="c"?"currentColor":"none"}" stroke="currentColor"/>`;if(v)Y1+=dy*l;else X1+=dx*l;}
+  s+=`<path d="M${X1} ${Y1}L${x2} ${y2}" stroke="currentColor" fill="none" ${ty==="t"||ty==="r"?`marker-end="${t}"`:""} ${ty==="r"?'stroke-dasharray="5 4"':""}/>`;
+  const g=(ty==="d"||ty==="c")?18:0;
+  if(v){if(ma)s+=umT(x1+8,y1+dy*(12+g)+4,ma,"start");if(mb)s+=umT(x2+8,y2-dy*10+4,mb,"start");if(lab)s+=umT(x1-8,(y1+y2)/2+4,lab,"end",'font-style="italic"');}
+  else{if(ma)s+=umT(x1+dx*(8+g),y1-6,ma,dx>0?"start":"end");if(mb)s+=umT(x2-dx*8,y2-6,mb,dx>0?"end":"start");if(lab)s+=umT((x1+x2)/2,(y1+y2)/2+16,lab,"middle",'font-style="italic"');}});
+ bs.forEach(([id,x,y,W,n,A=[],O=[]])=>{const b=B[id];s+=`<rect x="${x}" y="${y}" width="${W}" height="${b.h}" rx="3" fill="var(--surface)" stroke="var(--accent)"/><rect x="${x}" y="${y}" width="${W}" height="26" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/>`+umT(x+W/2,y+17,n,"middle",'font-weight="700"'+(/^\{abstract\}|abstract/.test(n)?' font-style="italic"':""));let yy=y+26;
+  if(A.length){A.forEach((l,i)=>s+=umT(x+7,yy+17+i*16,l,"start",'font-size="11"'));yy+=A.length*16+8;}
+  if(O.length){s+=`<path d="M${x} ${yy}h${W}" stroke="var(--accent)"/>`;O.forEach((l,i)=>s+=umT(x+7,yy+17+i*16,l,"start",'font-size="11"'));}});
+ return s;});
+/* sequence: parts ["*Actor",":Obj"], msgs [from,to,text,kind] kind: "" call, "r" return, "n" create; ["alt",text],["else",text],["end"] */
+const UMQ=(w,label,ps,ms)=>{const n=ps.length,cw=w/n,cx=i=>cw*i+cw/2,top=46,rh=31;let y=top+22,s2="",f0={},f1={},born={},st=[];
+ const H=top+40+ms.length*rh+14;return umS(w,H,label,(q,o)=>{
+  ms.forEach(m=>{const[a,b,tx,k]=m;
+   if(a==="alt"||a==="loop"){st.push(y-14);s2+=`<rect x="6" y="${y-14}" width="38" height="17" fill="var(--accent-soft)" stroke="var(--accent)"/>`+umT(25,y-1,a,"middle",'font-weight="700" font-size="11"')+umT(50,y-1,b,"start",UMH);y+=rh;return;}
+   if(a==="else"){s2+=`<path d="M6 ${y-14}H${w-6}" stroke="var(--accent)" stroke-dasharray="5 4"/>`+umT(12,y,b,"start",UMH);y+=rh;return;}
+   if(a==="end"){const y0=st.pop();s2+=`<rect x="6" y="${y0}" width="${w-12}" height="${y-12-y0}" fill="none" stroke="var(--accent)"/>`;y+=10;return;}
+   if(k==="n"){born[b]=y;}
+   [a,b].forEach(i=>{if(f0[i]===undefined)f0[i]=y;f1[i]=y+4;});
+   if(a===b){const x=cx(a)+5;s2+=`<path d="M${x} ${y-4}h26v13h-24" fill="none" stroke="currentColor" marker-end="${q}"/>`+(a===n-1?umT(x-14,y+6,tx,"end",UMH):umT(x+32,y+6,tx,"start",UMH));f1[a]=y+12;}
+   else{const d=b>a?1:-1,x1=cx(a)+d*5,x2=k==="n"?cx(b)-d*(cw/2-8):cx(b)-d*6;s2+=`<path d="M${x1} ${y}H${x2}" fill="none" stroke="currentColor" ${k?'stroke-dasharray="5 4"':""} marker-end="${k?o:q}"/>`+umT((x1+x2)/2,y-6,tx,"middle",UMH);}
+   y+=rh;});
+  let s="";ps.forEach((p,i)=>{const act=p[0]==="*",nm=act?p.slice(1):p,y0=born[i]?born[i]-13:14,x=cx(i);
+   if(act)s+=`<circle cx="${x}" cy="8" r="5" fill="none" stroke="currentColor"/><path d="M${x} 13v11M${x-8} 17h16M${x-6} 32l6-8 6 8" fill="none" stroke="currentColor"/>`+umT(x,44,nm,"middle",'font-weight="600"');
+   else s+=`<rect x="${x-cw/2+8}" y="${y0}" width="${cw-16}" height="26" fill="var(--accent-soft)" stroke="var(--accent)"/>`+umT(x,y0+17,nm,"middle",'text-decoration="underline" font-size="11.5"');
+   const b0=act?48:y0+26;s+=`<path d="M${x} ${b0}V${H-4}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/>`;
+   if(f0[i]!==undefined){const a0=Math.max(f0[i]-4,b0+2);s+=`<rect x="${x-5}" y="${a0}" width="10" height="${Math.max(8,f1[i]-a0+4)}" fill="var(--surface)" stroke="var(--accent)"/>`;}});
+  return s+s2;});};
+/* communication: nodes [id,x,y,w,text], links [a,b,[lines],tx,ty,anchor,rev] with a direction arrow in each line text */
+const UMM=(w,h,label,ns,ls)=>umS(w,h,label,q=>{const N={};ns.forEach(n=>N[n[0]]=n);let s="";ls.forEach(([a,b,L,x,y,an])=>{const p=N[a],r=N[b];if(a===b){s+=`<path d="M${p[1]+p[3]-26} ${p[2]}v-16h18v16" fill="none" stroke="currentColor"/>`;}else s+=`<path d="M${p[1]+p[3]/2} ${p[2]+15}L${r[1]+r[3]/2} ${r[2]+15}" stroke="currentColor"/>`;L.forEach((l,i)=>s+=umT(x,y+i*15,l,an||"middle",'font-size="11.5"'));});ns.forEach(([id,x,y,W,t])=>{const act=t[0]==="*";s+=`<rect x="${x}" y="${y}" width="${W}" height="30" rx="${act?15:2}" fill="${act?"var(--surface)":"var(--accent-soft)"}" stroke="var(--accent)"/>`+(act?"":`<rect x="${x}" y="${y}" width="${W}" height="30" fill="none" stroke="none"/>`)+umT(x+W/2,y+19,act?t.slice(1):t,"middle",act?'font-weight="600"':'text-decoration="underline"')});return s;});
+/* use cases: actors [name,x,y], ovals [id,x,y,w,text], links [actorIndex,id], deps [a,b,"include"|"extend"], frame [x,y,w,h,title] */
+const UMU=(w,h,label,fr,as,os,ls,ds)=>umS(w,h,label,(q,o)=>{const O={};os.forEach(v=>O[v[0]]=v);let s=`<rect x="${fr[0]}" y="${fr[1]}" width="${fr[2]}" height="${fr[3]}" fill="none" stroke="var(--accent)"/>`+umT(fr[0]+fr[2]/2,fr[1]+16,fr[4],"middle",'font-weight="700"');
+ ls.forEach(([i,id])=>{const a=as[i],v=O[id],r=a[1]<v[1];s+=`<path d="M${a[1]+(r?14:-14)} ${a[2]+16}L${r?v[1]-v[3]/2:v[1]+v[3]/2} ${v[2]}" stroke="currentColor" opacity=".75"/>`;});
+ (ds||[]).forEach(([a,b,k])=>{const p=O[a],r=O[b];let x1=p[1],y1=p[2],x2=r[1],y2=r[2];if(Math.abs(x1-x2)<20){const d=Math.sign(y2-y1);y1+=d*15;y2-=d*15;}else{const d=Math.sign(x2-x1);x1+=d*p[3]/2;x2-=d*r[3]/2;}s+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="currentColor" stroke-dasharray="5 4" fill="none" marker-end="${o}"/>`+umT((x1+x2)/2+(Math.abs(x1-x2)<20?6:0),(y1+y2)/2+(Math.abs(x1-x2)<20?4:-5),"«"+k+"»",Math.abs(x1-x2)<20?"start":"middle",'font-size="10.5"');});
+ os.forEach(([id,x,y,W,t])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${W/2}" ry="15" fill="var(--accent-soft)" stroke="var(--accent)"/>`+umT(x,y+4,t,"middle",'font-size="11"'));
+ as.forEach(([n,x,y])=>s+=`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="currentColor"/><path d="M${x} ${y+6}v14M${x-9} ${y+11}h18M${x-7} ${y+30}l7-10 7 10" fill="none" stroke="currentColor"/>`+umT(x,y+44,n,"middle",'font-size="11.5" font-weight="600"'));return s;});
+/* activity: nodes [id,type,x,y,w,text] type s=start e=end a=action d=decision; edges [[points...],label,lx,ly] or ["a","b",label] straight */
+const UMA=(w,h,label,ns,es)=>umS(w,h,label,q=>{const N={};ns.forEach(n=>N[n[0]]=n);const hh=n=>({s:7,e:9,a:15,d:16})[n[1]],hw=n=>({s:7,e:9,a:n[4]/2,d:n[4]/2})[n[1]];let s="";
+ es.forEach(e=>{if(Array.isArray(e[0])){s+=`<path d="M${e[0].map(p=>p.join(" ")).join("L")}" fill="none" stroke="currentColor" marker-end="${q}"/>`;if(e[1])s+=umT(e[2],e[3],e[1],"start",'font-size="11"');return;}
+  const a=N[e[0]],b=N[e[1]];let x1=a[2],y1=a[3],x2=b[2],y2=b[3],v=Math.abs(x1-x2)<4;if(v){const d=Math.sign(y2-y1);y1+=d*hh(a);y2-=d*hh(b);}else if(Math.abs(y1-y2)<4){const d=Math.sign(x2-x1);x1+=d*hw(a);x2-=d*hw(b);}
+  s+=`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="currentColor" marker-end="${q}"/>`;if(e[2])s+=v?umT(x1+7,(y1+y2)/2+4,e[2],"start",'font-size="11"'):umT((x1+x2)/2,y1-6,e[2],"middle",'font-size="11"');});
+ ns.forEach(([id,t,x,y,W,tx])=>{if(t==="s")s+=`<circle cx="${x}" cy="${y}" r="7" fill="currentColor"/>`;else if(t==="e")s+=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="currentColor"/><circle cx="${x}" cy="${y}" r="5" fill="currentColor"/>`;else if(t==="a")s+=`<rect x="${x-W/2}" y="${y-15}" width="${W}" height="30" rx="13" fill="var(--accent-soft)" stroke="var(--accent)"/>`+umT(x,y+4,tx,"middle",'font-size="11.5"');else s+=`<path d="M${x-W/2} ${y}L${x} ${y-16}L${x+W/2} ${y}L${x} ${y+16}z" fill="var(--surface)" stroke="var(--accent)"/>`+umT(x,y+4,tx||"","middle",'font-size="11"');});return s;});
+/* boxes and arrows: boxes [id,x,y,w,text,h?], arrows [a,b,label,kind,dx,dy] kind: "" one-way, "2" two-way, "r" dashed */
+const UMB=(w,h,label,bs,as)=>umS(w,h,label,q=>{const B={};bs.forEach(b=>B[b[0]]=[b[1],b[2],b[3],b[5]||34]);let s="";
+ const edge=(b,tx,ty)=>{const cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,dx=tx-cx,dy=ty-cy,k=Math.min(dx?(b[2]/2+2)/Math.abs(dx):1e9,dy?(b[3]/2+2)/Math.abs(dy):1e9);return[cx+dx*k,cy+dy*k];};
+ as.forEach(([a,b,l,k,ox,oy])=>{const p=B[a],r=B[b],[x1,y1]=edge(p,r[0]+r[2]/2,r[1]+r[3]/2),[x2,y2]=edge(r,p[0]+p[2]/2,p[1]+p[3]/2);s+=`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="currentColor" ${k==="r"?'stroke-dasharray="5 4"':""} marker-end="${q}" ${k==="2"?`marker-start="${q}"`:""}/>`;if(l)s+=umT((x1+x2)/2+(ox||0),(y1+y2)/2+(oy===undefined?-6:oy),l,"middle",UMH);});
+ bs.forEach(([id,x,y,W,t,H=34])=>s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>`+t.split("|").map((l,i,a)=>umT(x+W/2,y+H/2+4+(i-(a.length-1)/2)*15,l,"middle",i?'font-size="11"':'font-weight="600"')).join(""));return s;});
+const HASH=UMB(620,150,"Checking a file by its hash",[["a",5,10,130,"Alice's file"],["h",200,10,160,"Published hash|on her website",42],["b",5,95,130,"Bob's download"],["g",200,91,160,"Hash Bob computes",42],["c",440,46,170,"Equal? file is intact|Different? tampered",50]],[["a","h","hash"],["b","g","hash"],["h","c",""],["g","c",""]]);
+const SYM=UMB(620,120,"Symmetric encryption",[["p",5,60,120,"Plaintext"],["c",250,60,120,"Ciphertext"],["q",495,60,120,"Plaintext"],["k",235,5,150,"Same secret key"]],[["p","c","encrypt","",0,18],["c","q","decrypt","",0,18],["k","p","","r"],["k","q","","r"]]);
+const ASY=UMB(620,130,"Asymmetric encryption",[["p",5,75,120,"Alice: plaintext"],["c",250,75,120,"Ciphertext"],["q",495,75,120,"Bob: plaintext"],["u",60,5,170,"Bob's PUBLIC key"],["r",395,5,170,"Bob's PRIVATE key"]],[["p","c","encrypt","",0,18],["c","q","decrypt","",0,18],["u","p","","r"],["r","q","","r"]]);
+const AR=[
+{id:"p1",title:"Cryptography يعني إيه؟",
+idea:"[[Cryptography]] = [[secret writing]] = [[the art of making information secure by encoding it]].",
+body:`<p>عكسها [[security through obscurity]]: تحمي السر بإنك تخبيه. وده [[impossible, or at least high risk]] على أي شبكة.</p><p>مع الـ [[cryptography]] مش مشكلة لو حد عرف إن فيه سر، لأنه مش هيعرف هو إيه [[without obtaining an appropriate credential]].</p>`+TB(["المصطلح","المعنى"],[["[[Plaintext / cleartext]]","رسالة [[unencrypted]]"],["[[Ciphertext]]","رسالة [[encrypted]]"],["[[Cipher]]","العملية أو الـ [[algorithm]] اللي بيشفر ويفك"],["[[Cryptanalysis]]","[[the art of cracking cryptographic systems]]"]]),
+example:"تخبي الدهب تحت البلاطة = [[obscurity]]. تحطه في خزنة قدام الناس كلها = [[cryptography]].",
+mistake:"تخلط [[cipher]] بـ [[ciphertext]]: الأول الطريقة، والتاني الناتج. و [[cryptanalysis]] = كسر مش تشفير.",
+linkback:"[[Unsecure protocol]] في محاضرة 5 كان بيبعت [[cleartext]]. ده الحل.",
+q:{text:"الـ cipher هو:",opts:["الرسالة المشفرة","المفتاح","الـ algorithm اللي بيشفر ويفك","الشخص اللي بيكسر التشفير"],correct:2,why:"الرسالة المشفرة = [[ciphertext]]."}},
+{id:"p2",title:"Alice و Bob و Mallory",
+idea:"[[Alice]] بتبعت، [[Bob]] بيستلم، [[Mallory]] المهاجم.",
+body:TB(["الشخصية","الدور"],[["[[Alice]]","[[the sender of a genuine message]]"],["[[Bob]]","[[the intended recipient]]"],["[[Mallory]]","[[a malicious attacker attempting to subvert the message in some way]]"]])+`<p>كل أسئلة التشفير بتتكلم بيهم، فاحفظ الأدوار.</p>`,
+example:"[[Mallory]] من [[malicious]]. و A تبعت لـ B.",
+mistake:"تفتكر إن [[Bob]] هو المهاجم لأنه بيفك التشفير. [[Bob]] صاحب الحق.",
+linkback:"[[MITM]] من محاضرة 5 هو اللي بيعمله [[Mallory]].",
+q:{text:"مين اللي بيحاول يعدل الرسالة في الطريق؟",opts:["Mallory","Alice","Bob","CISO"],correct:0,why:"[[malicious attacker]]."}},
+{id:"p3",title:"Hashing",
+idea:"[[Hashing]] = أبسط عملية: من أي طول بيطلع [[fixed length string]]، و [[one-way]].",
+body:`<p>الناتج ليه 3 أسامي: [[checksum, message digest, hash value]].</p><p>خاصيتين:</p><ul><li><strong>[[One-way]]</strong>: مستحيل ترجع للـ [[plaintext]].</li><li>مدخلات مختلفة [[unlikely to produce the same output]]. لو حصل اسمه [[collision]].</li></ul>`+TB(["","[[SHA]]","[[MD5]]"],[["القوة","[[considered the strongest]]","أقل أماناً"],["الطول","الأشهر [[SHA-256]] = 256 بت، والأطول أأمن","128 بت"],["ليه تستخدمه","الاختيار الأساسي","[[compatibility]] بين المنتجات"]]),
+example:"بصمة الإصبع: طولها ثابت مهما كان حجم الشخص، ومن البصمة مش هتعرف ترسم الشخص.",
+mistake:"\"الـ [[hash]] تشفير وممكن أفكه\". مفيش مفتاح ومفيش فك. وناتج ملف 1 جيجا وكلمة واحدة نفس الطول.",
+linkback:"[[Cipher]] بيرجع للأصل، والـ [[hash]] لأ. ده أول فرق في المحاضرة.",
+q:{text:"عملت SHA-256 لفيلم حجمه 4 جيجا. طول الناتج:",opts:["4 جيجا","بيزيد مع الحجم","128 بت","256 بت"],correct:3,why:"[[fixed length]]. 128 ده [[MD5]]."}},
+{id:"p4",title:"استخدامات الـ Hash: باسورد وملف",
+idea:"بتقارن الـ [[digest]] مش البيانات نفسها: تتأكد من [[password]] أو من [[integrity]] لملف.",
+body:`<h3>الباسورد</h3><ol><li>[[Bob]] عنده [[digest]] لباسورد [[Alice]]، ومش قادر يرجعه للأصل.</li><li>[[Alice]] تكتب الباسورد، يتحول [[hash]]، ويتبعت لـ [[Bob]].</li><li>[[Bob]] يقارن. متطابقين؟ يبقى كتبت نفس الباسورد.</li></ol><h3>الملف</h3>`+FG(HASH,"[[setup.exe]]: [[Alice]] تنشر الـ [[hash]]، و [[Bob]] يحسبه تاني ويقارن")+`<p>لو [[Mallory]] بدّل الملف، الـ [[hash]] هيطلع مختلف، لأنه [[cannot change the reference hash]]، فـ [[Bob]] يرفض الملف.</p>`,
+example:"بتنزل برنامج والموقع كاتب جنبه [[SHA-256]]. حسبته عندك وطلع مختلف: امسح الملف.",
+mistake:"\"الـ [[hash]] متطابق يبقى الملف سري\". بيثبت [[integrity]] بس، مش [[confidentiality]].",
+linkback:"[[Integrity]] من محاضرة 1 أخيراً ليها أداة.",
+q:{text:"Bob حمّل ملف والـ hash طلع مختلف عن المنشور. معناه:",opts:["الملف سليم ومشفر","الملف اتغير أو اتلاعب فيه","الباسورد غلط","الـ hash لازم يختلف كل مرة"],correct:1,why:"نفس المدخل بيدي نفس الـ [[hash]] دايماً."}},
+{id:"p5",title:"من الـ Hash للـ Encryption",
+idea:"الـ [[hash]] بيثبت [[integrity]] بس [[cannot be used to store or transmit data]]. لو عايز ترجع البيانات: [[encryption]] ومفتاح.",
+body:TB(["","[[Hashing]]","[[Encryption]]"],[["بيرجع للأصل؟","لأ","أيوه، [[can be recovered, or decrypted]]"],["مفتاح؟","لأ","أيوه، عشان [[only authorized persons]] يفكوا"],["الهدف","[[integrity]]","[[confidentiality]]"],["الطول","ثابت","حسب البيانات"]]),
+example:"تبعت رسالة لصاحبك: لو بعتله [[hash]] مش هيفهم حاجة. لو شفرتها ومعاه المفتاح هيقراها.",
+mistake:"تختار [[hashing]] في سؤال \"نبعت ملف سري\". السري والمحتاج يتقري = [[encryption]].",
+linkback:"مقارنة بين الجزئين 3 و 4 واللي جاي.",
+q:{text:"عايز تخزن أرقام كروت العملاء وترجع تستخدمها بعدين. تستخدم:",opts:["Encryption","Hashing بـ SHA-256","MD5","Security through obscurity"],correct:0,why:"محتاج ترجعها، والـ [[hash]] [[one-way]]."}},
+{id:"p6",title:"Symmetric encryption",
+idea:"[[Symmetric]] = نفس الـ [[secret key]] بيشفر ويفك. سريع، ومشكلته توصيل المفتاح.",
+body:FG(SYM,"مفتاح واحد عند الطرفين")+`<p>أساميه: [[single key, private key, shared secret]].</p><ul><li>[[very fast]]، ومناسب لـ [[bulk encryption of large amounts of data]].</li><li>بيحقق [[confidentiality]].</li><li><strong>المشكلة الأساسية</strong>: [[secure distribution and storage of the key]]. إزاي [[Alice]] و [[Bob]] يتفقوا؟ لو [[Mallory]] خد المفتاح والـ [[ciphertext]]، خلص.</li><li>[[cannot be used for authentication or integrity]]، لأن الاتنين معاهم نفس المفتاح وأي واحد يقدر يعمل نفس الرسالة.</li></ul>`,
+example:"قفل ليه نسختين من نفس المفتاح: سهل وسريع. بس هتوصل النسخة التانية لصاحبك في أسوان إزاي؟",
+mistake:"[[Symmetric]] بيتسمى [[private key]] في السلايد. ده مش الـ [[private key]] بتاع الـ [[asymmetric]]. اقرا السياق.",
+linkback:"أول نوع من الـ [[encryption]].",
+q:{text:"ليه symmetric مش بيثبت مين اللي بعت؟",opts:["لأنه بطيء","لأنه مالوش مفتاح","لأن الطرفين معاهم نفس المفتاح وأي حد فيهم يقدر يعملها","لأن الناتج طوله ثابت"],correct:2,why:"[[able to create exactly the same secrets]]."}},
+{id:"p7",title:"Asymmetric encryption",
+idea:"[[Asymmetric]] = مفتاحين مرتبطين: [[public]] للناس كلها و [[private]] ليك لوحدك. اللي يتقفل بواحد يتفتح بالتاني بس.",
+body:FG(ASY,"[[Alice]] بتشفر بالـ [[public key]] بتاع <strong>[[Bob]]</strong>، و [[Bob]] يفك بالـ [[private]] بتاعه")+`<ol><li>[[Bob]] يعمل [[key pair]] ويحتفظ بالـ [[private]].</li><li>ينشر الـ [[public]].</li><li>[[Alice]] تاخد نسخة من الـ [[public key]] بتاع [[Bob]].</li><li>تشفر بيه.</li><li>تبعت الـ [[ciphertext]].</li><li>[[Bob]] يفك بالـ [[private key]].</li><li>[[Mallory]] ممكن يمسك الرسالة والـ [[public key]].</li><li>بس مايقدرش يفك بالـ [[public]]، فالنظام آمن.</li></ol><ul><li>مستحيل تستنتج مفتاح من التاني.</li><li>بيثبت [[identity]]: صاحب الـ [[private key]] محدش يقدر ينتحله.</li><li>العيب: [[substantial computing overhead]] مقارنة بالـ [[symmetric]].</li></ul>`,
+example:"صندوق بريد في الشارع: أي حد يرمي جواب ([[public]])، وانت بس معاك مفتاح تفتحه ([[private]]).",
+mistake:"\"[[Alice]] بتشفر بالمفتاح بتاعها\". لو عايزة السر يوصل لـ [[Bob]]، لازم الـ [[public]] بتاع <strong>المستلم</strong>.",
+linkback:"حل مشكلة توصيل المفتاح في الـ [[symmetric]]: الـ [[public]] ينفع يتنشر.",
+q:{text:"Alice عايزة تبعت رسالة سرية لـ Bob. تشفر بـ:",opts:["Bob's public key","Bob's private key","Alice's private key","Alice's public key"],correct:0,why:"عشان [[Bob]] بس يفكها بالـ [[private]] بتاعه، واللي مش معاها أصلاً."}},
+{id:"p8",title:"RSA والـ Trapdoor function",
+idea:"[[Asymmetric]] = [[public key cryptography]]، وأشهر [[algorithm]] هو [[RSA]].",
+body:`<p>[[RSA]] بيدي الخصائص الرياضية لعمل الـ [[key pairs]] والتشفير والفك.</p><p>اسمها [[trapdoor function]] لأنها [[easy to perform using the public key, but difficult to reverse without knowing the private key]].</p>`+TB(["","[[Symmetric]]","[[Asymmetric]]"],[["عدد المفاتيح","1 مشترك","2: [[public + private]]"],["السرعة","سريع جداً","بطيء ([[overhead]])"],["الاستخدام","بيانات كتير ([[bulk]])","إثبات هوية، تبادل آمن"],["المشكلة","توصيل المفتاح","حسابات كتير"],["أسامي","[[single / private key / shared secret]]","[[public key cryptography]]"],["بيثبت الهوية؟","لأ","أيوه"]])+`<h3>أنهي أداة؟</h3><div class="drill" data-drill="cr"></div>`,
+example:"باب مصعد بيقفل بدفعة ويتفتح بمفتاح خاص: القفل سهل لأي حد، والفتح لصاحب المفتاح.",
+mistake:"تحط [[RSA]] مع [[SHA]] و [[MD5]]. دول [[hash]]، و [[RSA]] [[asymmetric]].",
+linkback:"كده 3 أدوات: [[hash]] للـ [[integrity]]، [[symmetric]] للسرعة، [[asymmetric]] للهوية.",
+q:{text:"شركة عايزة تشفر 5 تيرا backup كل يوم. الأنسب:",opts:["RSA","Symmetric","MD5","Security through obscurity"],correct:1,why:"[[very fast, bulk encryption]]. [[RSA]] [[overhead]] عالي، و [[MD5]] مش تشفير."}}
+];
+const EN=[
+{id:"p1",title:"What is cryptography?",
+idea:"Cryptography, literally \"secret writing\", is the art of making information secure by encoding it.",
+body:`<p>Its opposite is security through obscurity: keeping a secret by hiding it. That is impossible, or at least high risk, on any computer network.</p><p>With cryptography it does not matter if others know a secret exists, because they can never know what it is without obtaining an appropriate credential.</p>`+TB(["Term","Meaning"],[["Plaintext / cleartext","An unencrypted message"],["Ciphertext","An encrypted message"],["Cipher","The process or algorithm that encrypts and decrypts"],["Cryptanalysis","The art of cracking cryptographic systems"]]),
+example:"Gold hidden under a tile = obscurity. Gold in a safe in front of everybody = cryptography.",
+mistake:"Mixing cipher and ciphertext: the first is the method, the second the result. And cryptanalysis is breaking, not encrypting.",
+linkback:"The unsecure protocol of Lecture 5 sent cleartext. This is the cure.",
+q:{text:"A cipher is:",opts:["The encrypted message","The key","The algorithm that encrypts and decrypts","The person who breaks encryption"],correct:2,why:"The encrypted message is the ciphertext."}},
+{id:"p2",title:"Alice, Bob and Mallory",
+idea:"Alice sends, Bob receives, Mallory attacks.",
+body:TB(["Character","Role"],[["Alice","The sender of a genuine message"],["Bob","The intended recipient"],["Mallory","A malicious attacker attempting to subvert the message in some way"]])+`<p>All cryptography questions use them, so learn the roles.</p>`,
+example:"Mallory as in malicious. And A sends to B.",
+mistake:"Thinking Bob is the attacker because he decrypts. Bob is the rightful receiver.",
+linkback:"The MITM of Lecture 5 is what Mallory does.",
+q:{text:"Who tries to change the message on the way?",opts:["Mallory","Alice","Bob","The CISO"],correct:0,why:"The malicious attacker."}},
+{id:"p3",title:"Hashing",
+idea:"Hashing is the simplest operation: input of any length gives a fixed length string, one-way.",
+body:`<p>The output has three names: checksum, message digest, hash value.</p><p>Two properties:</p><ul><li><strong>One-way</strong>: the plaintext cannot be recovered.</li><li>Different inputs are unlikely to produce the same output. If they do, it is a collision.</li></ul>`+TB(["","SHA","MD5"],[["Strength","Considered the strongest","Less safe"],["Length","The popular SHA-256 gives 256 bits; longer is more secure","128 bits"],["Why use it","The main choice","Compatibility between products"]]),
+example:"A fingerprint has the same size for a small or large person, and you cannot draw the person from it.",
+mistake:"\"A hash is encryption and can be undone.\" There is no key and no way back. A 1 GB file and one word give the same length.",
+linkback:"A cipher can go back; a hash cannot. That is the first distinction of the lecture.",
+q:{text:"You compute SHA-256 of a 4 GB film. The output length is:",opts:["4 GB","It grows with size","128 bits","256 bits"],correct:3,why:"Fixed length. 128 is MD5."}},
+{id:"p4",title:"Using a hash: password and file",
+idea:"You compare digests, not the data: to check a password or a file's integrity.",
+body:`<h3>Password</h3><ol><li>Bob holds a digest of Alice's password and cannot recover the original.</li><li>Alice types her password, it is converted to a hash and sent to Bob.</li><li>Bob compares. Equal? She typed the same password.</li></ol><h3>File</h3>`+FG(HASH,"setup.exe: Alice publishes the hash, Bob computes it again and compares")+`<p>If Mallory swaps the file, the hash comes out different, because Mallory cannot change the reference hash, so Bob rejects it.</p>`,
+example:"You download a program and the site lists its SHA-256. Yours is different: delete the file.",
+mistake:"\"The hash matches, so the file is secret.\" It proves integrity only, not confidentiality.",
+linkback:"Integrity from Lecture 1 finally has a tool.",
+q:{text:"Bob downloads a file and its hash differs from the published one. It means:",opts:["The file is fine and encrypted","The file was changed or tampered with","The password is wrong","A hash always differs each time"],correct:1,why:"The same input always gives the same hash."}},
+{id:"p5",title:"From hash to encryption",
+idea:"A hash proves integrity but cannot be used to store or transmit data. To get data back you need encryption and a key.",
+body:TB(["","Hashing","Encryption"],[["Can you get the original back?","No","Yes, it can be recovered, or decrypted"],["Key?","No","Yes, so that only authorized persons can decrypt"],["Purpose","Integrity","Confidentiality"],["Length","Fixed","Depends on the data"]]),
+example:"You message a friend: send a hash and they understand nothing. Encrypt it and, with the key, they read it.",
+mistake:"Choosing hashing for \"send a secret file\". Secret and to be read later means encryption.",
+linkback:"A comparison of parts 3 and 4 with what follows.",
+q:{text:"You store customers' card numbers and need to use them later. You use:",opts:["Encryption","Hashing with SHA-256","MD5","Security through obscurity"],correct:0,why:"You need them back, and a hash is one-way."}},
+{id:"p6",title:"Symmetric encryption",
+idea:"Symmetric: the same secret key encrypts and decrypts. Fast; the problem is delivering the key.",
+body:FG(SYM,"One key, held by both sides")+`<p>Other names: single key, private key, shared secret.</p><ul><li>Very fast, used for bulk encryption of large amounts of data.</li><li>Provides confidentiality.</li><li><strong>Main problem</strong>: secure distribution and storage of the key. How do Alice and Bob agree on it? If Mallory gets the key and the ciphertext, security is broken.</li><li>Cannot be used for authentication or integrity, because both hold the same key and either could create the same message.</li></ul>`,
+example:"A lock with two copies of one key: easy and fast. But how do you get the second copy to a friend in Aswan?",
+mistake:"The slide also calls symmetric \"private key\". That is not the private key of asymmetric encryption. Read the context.",
+linkback:"The first kind of encryption.",
+q:{text:"Why does symmetric encryption not prove who sent a message?",opts:["It is slow","It has no key","Both sides hold the same key, so either could have made it","Its output has a fixed length"],correct:2,why:"Able to create exactly the same secrets."}},
+{id:"p7",title:"Asymmetric encryption",
+idea:"Asymmetric: two related keys, public for everyone and private for you alone. What one locks, only the other opens.",
+body:FG(ASY,"Alice encrypts with <strong>Bob's</strong> public key and Bob decrypts with his private key")+`<ol><li>Bob generates a key pair and keeps the private key secret.</li><li>Bob publishes the public key.</li><li>Alice takes a copy of Bob's public key.</li><li>She encrypts with it.</li><li>She sends the ciphertext.</li><li>Bob decrypts it using his private key.</li><li>Mallory may intercept the message and the public key.</li><li>But Mallory cannot decrypt with the public key, so the system stays secure.</li></ol><ul><li>It is impossible to derive one key from the other.</li><li>It can prove identity: the holder of a private key cannot be impersonated.</li><li>Drawback: substantial computing overhead compared to symmetric.</li></ul>`,
+example:"A street post box: anyone can drop a letter (public), only you have the key to open it (private).",
+mistake:"\"Alice encrypts with her own key.\" To keep a secret for Bob, she needs the public key of the <strong>receiver</strong>.",
+linkback:"It solves the key delivery problem of symmetric: a public key can be published.",
+q:{text:"Alice wants to send Bob a confidential message. She encrypts with:",opts:["Bob's public key","Bob's private key","Alice's private key","Alice's public key"],correct:0,why:"Then only Bob can decrypt it with his private key, which she never has."}},
+{id:"p8",title:"RSA and the trapdoor function",
+idea:"Asymmetric encryption is also called public key cryptography, and the best known algorithm is RSA.",
+body:`<p>RSA provides the mathematical properties for deriving key pairs and performing encryption and decryption.</p><p>Trapdoor function: easy to perform using the public key, but difficult to reverse without knowing the private key.</p>`+TB(["","Symmetric","Asymmetric"],[["Keys","1 shared","2: public + private"],["Speed","Very fast","Slow (overhead)"],["Use","Large data (bulk)","Proving identity, safe exchange"],["Problem","Delivering the key","Heavy computation"],["Names","Single / private key / shared secret","Public key cryptography"],["Proves identity?","No","Yes"]])+`<h3>Which tool?</h3><div class="drill" data-drill="cr"></div>`,
+example:"A door that locks with a push and opens only with a special key: locking is easy for anyone, opening only for the key holder.",
+mistake:"Putting RSA with SHA and MD5. Those are hashes; RSA is asymmetric.",
+linkback:"Three tools now: hash for integrity, symmetric for speed, asymmetric for identity.",
+q:{text:"A company encrypts a 5 TB backup every day. The best fit:",opts:["RSA","Symmetric","MD5","Security through obscurity"],correct:1,why:"Very fast, bulk encryption. RSA has high overhead and MD5 is not encryption."}}
+];
+const LECTURE=EX({key:"cyber-security/10",title:"Cyber Security - Lecture 10",course:CRS,number:10,
+meta:META("Lecture 10","Cryptographic Concepts","Lec 10 Cryptographic Concepts"),parts:{ar:AR,en:EN},
+drills:{cr:{choices:[{v:"H",label:"Hashing"},{v:"S",label:"Symmetric"},{v:"A",label:"Asymmetric"}],
+ar:[{t:"SHA-256",a:"H",why:"[[digest]] 256 بت."},{t:"RSA",a:"A",why:"[[public key]]."},{t:"تشفير هارد كامل بسرعة",a:"S",why:"[[bulk, fast]]."},{t:"التأكد إن الملف المحمل متغيرش",a:"H",why:"[[integrity]]."},{t:"إثبات هوية صاحب المفتاح",a:"A",why:"[[prove identity]]."},{t:"Shared secret",a:"S",why:"اسم تاني."},{t:"One-way",a:"H",why:"مابيرجعش."},{t:"Trapdoor function",a:"A",why:"[[RSA]]."},{t:"المشكلة: إزاي نوصل المفتاح بأمان",a:"S",why:"[[key distribution]]."}],
+en:[{t:"SHA-256",a:"H",why:"A 256-bit digest."},{t:"RSA",a:"A",why:"Public key."},{t:"Encrypting a whole disk quickly",a:"S",why:"Bulk and fast."},{t:"Checking a downloaded file was not changed",a:"H",why:"Integrity."},{t:"Proving the identity of the key holder",a:"A",why:"Prove identity."},{t:"Shared secret",a:"S",why:"Another name."},{t:"One-way",a:"H",why:"No way back."},{t:"Trapdoor function",a:"A",why:"RSA."},{t:"Problem: how to deliver the key safely",a:"S",why:"Key distribution."}]}},
+final:{ar:[
+{text:"المعنى الحرفي لـ cryptography:",opts:["Hidden key","Secret writing","Fast code","Safe network"],correct:1,part:"p1",why:"نص السلايد."},
+{text:"فن كسر أنظمة التشفير:",opts:["Cipher","Hashing","Cryptanalysis","Encoding"],correct:2,part:"p1",why:"[[the art of cracking cryptographic systems]]."},
+{text:"Security through obscurity معناها:",opts:["الاعتماد على إخفاء السر","تشفير بمفتاحين","استخدام SHA","عمل backup"],correct:0,part:"p1",why:"و [[high risk]] على أي شبكة."},
+{text:"الـ intended recipient هو:",opts:["Alice","Mallory","Eve","Bob"],correct:3,part:"p2",why:"المستلم."},
+{text:"مدخلين مختلفين طلعوا نفس الـ hash:",opts:["Trapdoor","Collision","Digest","Overhead"],correct:1,part:"p3",why:"[[unlikely]] بس اسمها كده."},
+{text:"طول ناتج MD5:",opts:["64","256","128","512"],correct:2,part:"p3",why:"128 بت، و [[SHA-256]] ضعفه."},
+{text:"ليه Mallory مش قادر يخدع Bob بملف مبدل؟",opts:["لأنه مايقدرش يغير الـ reference hash","لأن الملف مشفر","لأن Bob معاه المفتاح","لأن الـ hash سري"],correct:0,part:"p4",why:"الـ [[hash]] منشور على موقع [[Alice]]، والملف المبدل هيطلع مختلف."},
+{text:"أنهي عملية مالهاش مفتاح؟",opts:["Symmetric","Asymmetric","RSA","Hashing"],correct:3,part:"p5",why:"[[one-way]] من غير مفتاح."},
+{text:"أكبر مشكلة في symmetric:",opts:["البطء","توزيع وتخزين المفتاح بأمان","طول الناتج","مالوش استخدام"],correct:1,part:"p6",why:"[[secure distribution and storage of the key]]."},
+{text:"رسالة اتشفرت بـ public key بتاع Bob. مين يفكها؟",opts:["أي حد معاه الـ public key","Alice","صاحب الـ private key بتاع Bob","Mallory"],correct:2,part:"p7",why:"[[only the paired private key]]."},
+{text:"عيب الـ asymmetric:",opts:["Computing overhead","مالوش private key","مايثبتش هوية","لازم مفتاح مشترك"],correct:0,part:"p7",why:"مقارنة بالـ [[symmetric]]."},
+{text:"RSA مثال على:",opts:["Hash","Symmetric","Obscurity","Trapdoor / public key"],correct:3,part:"p8",why:"سهل في اتجاه وصعب في العكس."}],
+en:[
+{text:"The literal meaning of cryptography:",opts:["Hidden key","Secret writing","Fast code","Safe network"],correct:1,part:"p1",why:"The slide's text."},
+{text:"The art of cracking cryptographic systems:",opts:["Cipher","Hashing","Cryptanalysis","Encoding"],correct:2,part:"p1",why:"The slide's definition."},
+{text:"Security through obscurity means:",opts:["Relying on hiding the secret","Encrypting with two keys","Using SHA","Making a backup"],correct:0,part:"p1",why:"High risk on any network."},
+{text:"The intended recipient is:",opts:["Alice","Mallory","Eve","Bob"],correct:3,part:"p2",why:"The receiver."},
+{text:"Two different inputs give the same hash:",opts:["Trapdoor","Collision","Digest","Overhead"],correct:1,part:"p3",why:"Unlikely, but that is its name."},
+{text:"The output length of MD5:",opts:["64","256","128","512"],correct:2,part:"p3",why:"128 bits; SHA-256 is twice that."},
+{text:"Why can Mallory not fool Bob with a swapped file?",opts:["Mallory cannot change the reference hash","The file is encrypted","Bob has the key","The hash is secret"],correct:0,part:"p4",why:"The hash is on Alice's site and the swapped file gives another one."},
+{text:"Which operation has no key?",opts:["Symmetric","Asymmetric","RSA","Hashing"],correct:3,part:"p5",why:"One-way, without a key."},
+{text:"The main problem of symmetric encryption:",opts:["Slowness","Distributing and storing the key safely","Output length","It has no use"],correct:1,part:"p6",why:"Secure distribution and storage of the key."},
+{text:"A message was encrypted with Bob's public key. Who can decrypt it?",opts:["Anyone with the public key","Alice","The holder of Bob's private key","Mallory"],correct:2,part:"p7",why:"Only the paired private key."},
+{text:"The drawback of asymmetric encryption:",opts:["Computing overhead","No private key","It cannot prove identity","It needs a shared key"],correct:0,part:"p7",why:"Compared to symmetric."},
+{text:"RSA is an example of:",opts:["Hash","Symmetric","Obscurity","Trapdoor / public key"],correct:3,part:"p8",why:"Easy one way, hard to reverse."}]},
+keyPoints:{ar:["[[Plaintext]] قبل · [[ciphertext]] بعد · [[cipher]] الطريقة · [[cryptanalysis]] الكسر.","[[Alice]] تبعت · [[Bob]] يستلم · [[Mallory]] يهاجم.","[[Hash]]: طول ثابت، [[one-way]]، [[integrity]]. [[SHA-256]] = 256، [[MD5]] = 128.","[[Symmetric]]: مفتاح واحد، سريع، [[confidentiality]]، مشكلته توصيل المفتاح.","[[Asymmetric]]: [[public]] + [[private]]، يثبت هوية، بطيء، [[RSA]].","رسالة سرية لـ [[Bob]] = الـ [[public key]] بتاع [[Bob]]."],
+en:["Plaintext before, ciphertext after, cipher the method, cryptanalysis the breaking.","Alice sends, Bob receives, Mallory attacks.","Hash: fixed length, one-way, integrity. SHA-256 = 256 bits, MD5 = 128.","Symmetric: one key, fast, confidentiality; problem is key delivery.","Asymmetric: public + private, proves identity, slow, RSA.","A secret for Bob uses Bob's public key."]},
+glossary:[["Plaintext","رسالة قبل التشفير","Unencrypted message"],["Ciphertext","رسالة مشفرة","Encrypted message"],["Cipher","طريقة التشفير","Encryption algorithm"],["Cryptanalysis","كسر التشفير","Cracking cryptographic systems"],["Hash / digest / checksum","ناتج ثابت الطول","Fixed-length output"],["Collision","مدخلين بنفس الـ hash","Two inputs, same hash"],["SHA-256","256 بت","256-bit hash"],["MD5","128 بت وأقل أمان","128-bit hash, less safe"],["Symmetric","نفس المفتاح","Same key both ways"],["Asymmetric","زوج مفاتيح","Public / private key pair"],["RSA","أشهر public key algorithm","Public key algorithm"],["Trapdoor function","سهلة في اتجاه واحد","Easy one way, hard to reverse"]]
+});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
