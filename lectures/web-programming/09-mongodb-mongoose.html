@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Programming - Week 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Web & Network Programming (CSC3101) · Week 9 · Databases: MongoDB & Mongoose. Source: CSC3101_Week09_Lecture.pdf (19 slides). */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const IG=(s,c)=>FG(`<img ${s} alt="${c.replace(/<[^>]+>|\[\[|\]\]|"/g,"")}">`,c);
+const TB=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const CRS={ar:"Web & Network Programming",en:"Web & Network Programming"};
+const META=(n,topic,src,x="")=>({
+ ar:{title:"مذاكرة Web Programming · "+n,sub:topic+" · CSC3101 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']] (ECU)، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Web Programming · "+n,sub:topic+" · CSC3101 · study guide",foot:"Content comes from "+src+" (ECU); anything extra is marked."}});
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PC=s=>`<pre dir="ltr"><code>${escH(s)}</code></pre>`;
+const IC=s=>`<code dir="ltr">${escH(s)}</code>`;
+const AR=[],EN=[];
+/* one part: [title, idea, body, example, mistake, linkback, question, options, why] in Arabic then English, then the index of the right option */
+const PT=(ar,en,correct)=>{const id="p"+(AR.length+1),f=a=>({id,title:a[0],idea:a[1],body:a[2],example:a[3],mistake:a[4],linkback:a[5],q:{text:a[6],opts:a[7],correct,why:a[8]}});AR.push(f(ar));EN.push(f(en));};
+const C_DOC=`// One document in a "todos" collection
+{
+  "_id": "65f1a2b3c4d5e6f7a8b9c0d1",
+  "title": "Learn MongoDB",
+  "completed": false,
+  "createdAt": "2026-03-10T09:00:00Z"
+}`;
+const C_URI=`mongodb+srv://ada:<password>@cluster0.ab12c.mongodb.net/
+  csc3101?retryWrites=true&w=majority
+
+# ada:<password>   -> database user
+# cluster0...net   -> your cluster
+# /csc3101         -> database name`;
+const C_ENV=`// .env   (never commit this file!)
+MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/mydb
+
+// server.js
+require("dotenv").config();
+console.log(process.env.MONGO_URI);
+
+// .gitignore
+.env
+node_modules`;
+const C_MOD=`const mongoose = require("mongoose");
+mongoose.connect(process.env.MONGO_URI);
+
+const todoSchema = new mongoose.Schema({
+  title: String,
+  completed: { type: Boolean, default: false }
+});
+
+const Todo = mongoose.model("Todo", todoSchema);`;
+const C_START=`require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+const app = express();
+app.use(express.json());
+
+async function start() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connected to MongoDB");
+    app.listen(3000, () =>
+      console.log("API on :3000"));
+  } catch (err) {
+    console.error("DB failed:", err.message);
+    process.exit(1);
+  }
+}
+start();`;
+const C_SCH=`const todoSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: [true, "title is required"],
+    trim: true,
+    minlength: 2,
+    maxlength: 100
+  },
+  completed: { type: Boolean, default: false },
+  priority: {
+    type: String,
+    enum: ["low", "medium", "high"],
+    default: "medium"
+  },
+  dueDate: Date
+}, { timestamps: true });`;
+const C_CRUD=`app.get("/todos", async (req, res) => {
+  const todos = await Todo.find();
+  res.json(todos);
+});
+
+app.post("/todos", async (req, res) => {
+  const todo = await Todo.create({
+    title: req.body.title
+  });
+  res.status(201).json(todo);
+});`;
+const C_CRUD2=`app.patch("/todos/:id", async (req, res) => {
+  const todo = await Todo.findByIdAndUpdate(
+    req.params.id,
+    { completed: req.body.completed },
+    { new: true, runValidators: true }
+  );
+  if (!todo) return res.status(404).json({ error: "Todo not found" });
+  res.json(todo);
+});
+
+app.delete("/todos/:id", async (req, res) => {
+  const todo = await Todo.findByIdAndDelete(req.params.id);
+  if (!todo) return res.status(404).json({ error: "Todo not found" });
+  res.status(204).end();
+});`;
+const C_Q=`// completed, newest first, 10 max
+await Todo.find({ completed: true })
+  .sort({ createdAt: -1 }).limit(10);
+
+// priority is high OR medium
+await Todo.find({
+  priority: { $in: ["high", "medium"] } });
+
+// due before a date
+await Todo.find({
+  dueDate: { $lt: new Date("2026-12-01") } });
+
+// title contains "exam", any case
+await Todo.find({
+  title: { $regex: "exam", $options: "i" } });
+
+// only some fields
+await Todo.find().select("title completed");`;
+const C_REL=`const userSchema = new mongoose.Schema({
+  name: String,
+  email: { type: String, required: true, unique: true }
+});
+const User = mongoose.model("User", userSchema);
+
+const todoSchema = new mongoose.Schema({
+  title: String,
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+  }
+});
+// replace each owner id with the user document
+const todos = await Todo.find()
+  .populate("owner", "name email");`;
+const C_POP=`// without populate()
+{ "title": "Study", "owner": "65f1a2b3c4d5e6f7a8b9c0d1" }
+
+// with .populate("owner", "name email")
+{ "title": "Study", "owner": { "_id": "65f1…", "name": "Ada", "email": "ada@ecu.edu" } }`;
+const C_ERR=`app.use((err, req, res, next) => {
+  if (err.name === "ValidationError")
+    return res.status(400)
+      .json({ error: err.message });
+  if (err.name === "CastError")
+    return res.status(400)
+      .json({ error: "Invalid id" });
+  if (err.code === 11000)
+    return res.status(409)
+      .json({ error: "Already exists" });
+  console.error(err);
+  res.status(500).json({ error: "Server error" });
+});`;
+const C_NEXT=`app.post("/todos", async (req, res, next) => {
+  try {
+    const todo = await Todo.create({ title: req.body.title });
+    res.status(201).json(todo);
+  } catch (err) {
+    next(err);          // → the error handler decides 400, 409 or 500
+  }
+});`;
+const DOCS=[["1","Study for exam","true","high","2026-11-20"],["2","Buy milk","false","low","2026-12-10"],["3","Exam papers","false","medium","2026-11-25"],["4","Call Sara","true","medium","2026-12-05"]];
+const TD=TB([IC("_id"),"title","completed","priority","dueDate"],DOCS);
+
+PT(["ليه محتاجين Database؟",
+"الـ [[array]] بتاع [[Week 8]] بيتمسح مع كل [[restart]]. الـ [[database]] بتحفظ البيانات وتدور فيها بكفاءة.",
+TB(["","[[In-memory array]]","[[MongoDB]]"],[["السيرفر عمل [[restart]]","كل حاجة راحت","البيانات موجودة"],["مين يستخدمه","[[process]] واحد","عملاء كتير بأمان"],["الكود",IC("let todos = [ ... ]"),IC("Todo.find()")]])+`<p>التعريف: برنامج [[specifically engineered to store, retrieve, and manage data durably and efficiently at scale]].</p><p>المعادلة في السلايد: [[Week 8 API + a database = persistence]].</p>`,
+"[[array]] زي الكتابة على السبورة: أول ما تتمسح خلاص. الـ [[database]] زي الكشكول.",
+"\"أحفظ في ملف [[JSON]] وخلاص\". طلبين يكتبوا في نفس اللحظة ممكن يبوظوا الملف، والـ [[database]] معمولة تتعامل مع ده.",
+"[[Persistence]] كانت من شغل الـ [[back end]] في أول [[Week 7]].",
+"nodemon شغال وعندك 5 todos في array. حفظت الملف. كام todo؟",["0","5","1","10"],"[[nodemon]] عمل [[restart]]، والـ [[array]] بيبدأ من الأول."],
+["Why do we need a database?",
+"Week 8's array is wiped at every restart. A database keeps data and queries it efficiently.",
+TB(["","In-memory array","MongoDB"],[["The server restarts","Everything is gone","Data is still there"],["Used by","One process only","Many clients, safely"],["Code",IC("let todos = [ ... ]"),IC("Todo.find()")]])+`<p>Definition: software specifically engineered to store, retrieve, and manage data durably and efficiently at scale.</p><p>The slide's equation: Week 8 API + a database = persistence.</p>`,
+"An array is writing on the board: once wiped, gone. A database is the notebook.",
+"\"I will just save to a JSON file.\" Two requests writing at once can corrupt it; a database is built to handle that.",
+"Persistence was one of the back end's jobs at the start of Week 7.",
+"nodemon is running and the array holds 5 todos. You save the file. How many todos now?",["0","5","1","10"],"nodemon restarted the server and the array starts again."],0);
+
+PT(["مقارنة: SQL و NoSQL",
+"[[SQL]] جداول بأعمدة ثابتة وعلاقات. [[NoSQL]] مستندات مرنة شبه [[JSON]]. ومفيش واحد أحسن دايماً.",
+TB(["","[[SQL (relational)]]","[[NoSQL (MongoDB)]]"],[["الشكل","[[tables: rows and columns]]","[[documents]] جوه [[collections]]"],["الـ [[schema]]","محدد من الأول وصارم","مرن: مفيش [[rigid predefined schema]]"],["الربط","[[relationships]] بين الجداول","[[references]] أو [[embedding]]"],["مناسب لـ","بيانات منظمة ومترابطة جداً","بيانات بتتغير بسرعة أو شكلها مستند"],["أمثلة","[[PostgreSQL, MySQL]]","[[MongoDB]]"]])+`<p>اخترنا [[MongoDB]] عشان مستنداته بتطابق الـ [[JSON]] اللي الـ [[front end]] بيتكلمه.</p>`,
+"[[SQL]]: استمارة حكومية بخانات ثابتة. [[NoSQL]]: دوسيه لكل واحد فيه اللي يخصه.",
+"\"[[NoSQL]] أحسن عشان أحدث\". السلايد نصاً: [[Neither is universally better]].",
+"[[document]] شكله نفس الـ [[object]] اللي كنت بتبعته بـ [[res.json]].",
+"بنك محتاج حسابات وتحويلات مترابطة وثابتة الشكل. الأنسب غالباً:",["NoSQL دايماً","array في Node","SQL","ملف .env"],"[[highly structured, relational data]]."],
+["SQL vs NoSQL",
+"SQL has tables with fixed columns and relationships. NoSQL has flexible JSON-like documents. Neither is always better.",
+TB(["","SQL (relational)","NoSQL (MongoDB)"],[["Shape","tables: rows and columns","documents in collections"],["Schema","predefined and strict","flexible: no rigid predefined schema"],["Linking","relationships between tables","references or embedding"],["Suits","highly structured, relational data","rapidly evolving or document-shaped data"],["Examples","PostgreSQL, MySQL","MongoDB"]])+`<p>We use MongoDB because its documents map naturally onto the JSON the front end already speaks.</p>`,
+"SQL: a government form with fixed boxes. NoSQL: a folder per person with whatever concerns them.",
+"\"NoSQL is better because it is newer.\" The slide says: neither is universally better.",
+"A document looks like the object you sent with res.json.",
+"A bank needs accounts and transfers, linked and fixed in shape. Usually the best fit:",["NoSQL always","An array in Node","SQL","A .env file"],"Highly structured, relational data."],2);
+
+PT(["الـ Documents والـ Collections",
+"[[MongoDB]] بيخزن [[JSON-like documents]] جوه [[collections]]، وكل [[document]] بياخد [[_id]] فريد لوحده.",
+PC(C_DOC)+TB(["[[MongoDB]]","المقابل في [[SQL]]"],[["[[collection]]","[[table]]"],["[[document]]","[[row]]"],["[[field]]","[[column]]"],["[[_id]]","[[primary key]]"]])+`<p>(الجدول إضافي للتقريب.)</p><p>الـ [[_id]] زي [[nextId]] اللي كنت بتعمله بإيدك في [[Week 8]]، بس أوتوماتيك.</p>`,
+"[[collection]] = درج \"الطلبة\". [[document]] = ورقة طالب. [[_id]] = رقم الورقة.",
+"تعامل [[_id]] كرقم: "+IC("Number(req.params.id)")+" هتدي [[NaN]]. ده [[ObjectId]] مش رقم، سيبه زي ما هو.",
+"نفس الـ [[resource]] بتاع [[REST]]، بس متخزن.",
+"مين بيعمل الـ _id؟",["المستخدم في الفورم","لازم تكتبه في الـ schema","express.json()","بيتعمل أوتوماتيك لكل document"],"[[Every document gets a unique _id]]."],
+["Documents and collections",
+"MongoDB stores JSON-like documents grouped into collections, and every document gets a unique _id automatically.",
+PC(C_DOC)+TB(["MongoDB","SQL counterpart"],[["collection","table"],["document","row"],["field","column"],["_id","primary key"]])+`<p>(The table is extra, to help the comparison.)</p><p>_id is like the nextId you made by hand in Week 8, but automatic.</p>`,
+"A collection is the \"students\" drawer, a document is one student's sheet, _id is the sheet's number.",
+"Treating _id as a number: Number(req.params.id) gives NaN. It is an ObjectId; leave it as it is.",
+"The same resource as in REST, now stored.",
+"Who creates _id?",["The user in a form","You must write it in the schema","express.json()","It is created automatically for every document"],"Every document gets a unique _id."],3);
+
+PT(["قاعدة بيانات على Atlas",
+"[[Atlas]] نسخة [[cloud]] مجانية: اعمل [[cluster]]، ومستخدم للـ [[database]]، واسمح بالـ [[IP]]، وخد الـ [[connection string]].",
+`<ol><li>حساب على [[mongodb.com/atlas]] و [[M0 (free) cluster]]: مفيش حاجة تتثبت.</li><li>مستخدم للـ [[database]] (اسم وباسورد). ده مش حساب [[Atlas]] بتاعك.</li><li>[[Network Access]]: اسمح للـ [[IP]] بتاعك. `+IC("0.0.0.0/0")+` للتجربة في الكلاس بس.</li><li>[[Connect → Drivers]] بيديك الـ [[string]]: غير الباسورد وضيف اسم الـ [[database]].</li></ol>`+PC(C_URI),
+"زي مخزن بتأجره: العنوان ([[cluster]])، مفتاح أمين المخزن ([[database user]])، وقايمة المسموح لهم يدخلوا ([[IP]]).",
+"تحط باسورد حساب [[Atlas]] في الـ [[string]]. المطلوب باسورد الـ [[database user]].",
+"نفس تشريح الـ [[URL]] في [[Week 1]]: [[scheme, host, path, query]].",
+"في الـ string، كلمة csc3101 بعد الـ / هي:",["اسم الـ database","اسم المستخدم","الـ port","اسم الـ collection"],"والباقي بعد علامة الاستفهام خيارات."],
+["A database on Atlas",
+"Atlas is a free cloud tier: create a cluster, a database user, allow your IP, and take the connection string.",
+`<ol><li>An account at mongodb.com/atlas and an M0 (free) cluster: nothing to install.</li><li>A database user (username + password). This is not your Atlas login.</li><li>Network Access: allow your current IP. 0.0.0.0/0 only for classroom testing.</li><li>Connect → Drivers gives the string: replace the password and add a database name.</li></ol>`+PC(C_URI),
+"Like a rented store room: the address (cluster), the keeper's key (database user), and the list of who may enter (IP).",
+"Putting your Atlas account password in the string. It needs the database user's password.",
+"The same URL anatomy as Week 1: scheme, host, path, query.",
+"In the string, csc3101 after the / is:",["The database name","The user name","The port","The collection name"],"What follows the ? is options."],0);
+
+PT(["الأسرار في .env",
+"الـ [[connection string]] والـ [[API keys]] والباسوردات مكانهم [[.env]]، مش الكود. و [[dotenv]] بيحملهم في [[process.env]].",
+PC(C_ENV)+`<ul><li>[[require("dotenv").config()]] لازم أول سطر.</li><li>ضيف [[.env]] في [[.gitignore]]. ماترفعوش أبداً.</li><li>لو سر اتسرب: غيره. مسحه من الكود مش كفاية.</li></ul>`,
+"رقم الكارت مابيتكتبش على ضهر الكارت.",
+"تمسح الباسورد من الكود وتعمل [[commit]] جديد وتفتكر خلاص. القديم لسه في الـ [[history]]، لازم يتغير.",
+"[[Security]] في [[Week 7]]: خلي الأسرار بره المتصفح. وهنا كمان بره [[GitHub]].",
+"process.env.MONGO_URI طلعت undefined. السبب الأقرب:",["MongoDB واقع","الـ schema غلط","ناقص app.listen","نسيت dotenv أو كتبته بعد السطر اللي بيقراها"],"[[dotenv]] الأول، قبل أي حد يقرا [[process.env]]."],
+["Secrets in .env",
+"Connection strings, API keys and passwords live in .env, not in code. dotenv loads them into process.env.",
+PC(C_ENV)+`<ul><li>require("dotenv").config() must be the very first line.</li><li>Add .env to .gitignore. Never commit it.</li><li>If a secret leaks, change it. Deleting it from the code is not enough.</li></ul>`,
+"You do not write the card's PIN on the back of the card.",
+"Deleting the password from the code, committing, and thinking it is over. The old one is still in the history; it must be changed.",
+"Security in Week 7: keep secrets out of the browser. Here, out of GitHub too.",
+"process.env.MONGO_URI is undefined. The most likely reason:",["MongoDB is down","The schema is wrong","app.listen is missing","dotenv was forgotten or placed after the line that reads it"],"dotenv first, before anything reads process.env."],3);
+
+PT(["الـ Mongoose: Schema وبعدين Model",
+"[[Mongoose]] هو [[ODM]]. الـ [[schema]] بيوصف الحقول وأنواعها، والـ [[model]] هو اللي بيديك [[find, create, update, delete]].",
+PC(C_MOD)+TB(["","[[Schema]]","[[Model]]"],[["إيه هو","وصف","أداة شغل"],["بيتعمل بـ",IC("new mongoose.Schema({...})"),IC('mongoose.model("Todo", todoSchema)')],["بيكلم الـ [[database]]؟","لأ","أيوه"]])+`<ul><li>[[mongoose.connect()]] مرة واحدة عند بداية السيرفر.</li><li>(إضافي) [[model("Todo")]] بيستخدم [[collection]] اسمها [[todos]]: حروف صغيرة وجمع. و [[ODM = Object Data Modeling]].</li></ul>`,
+"[[schema]] = الرسم الهندسي للكرسي. [[model]] = الورشة اللي بتصنع وتصلح الكراسي.",
+"تنادي "+IC("todoSchema.find()")+". الـ [[schema]] مفيهاش [[find]]، النداء على الـ [[model]]: "+IC("Todo.find()")+".",
+"الـ [[database]] مرنة، والـ [[schema]] هي اللي بتخلي الشكل ثابت في التطبيق.",
+"أنهي سطر بيدي الكود القدرة إنه يحفظ؟",["new mongoose.Schema","mongoose.model(\"Todo\", todoSchema)","require(\"mongoose\")","default: false"],"الـ [[model]]."],
+["Mongoose: schema, then model",
+"Mongoose is an ODM. The schema describes fields and types; the model gives you find, create, update and delete.",
+PC(C_MOD)+TB(["","Schema","Model"],[["What it is","A description","The working tool"],["Made with",IC("new mongoose.Schema({...})"),IC('mongoose.model("Todo", todoSchema)')],["Talks to the database?","No","Yes"]])+`<ul><li>Call mongoose.connect() once, at startup.</li><li>(Extra) model("Todo") uses a collection named todos: lower case and plural. ODM = Object Data Modeling.</li></ul>`,
+"The schema is the drawing of a chair; the model is the workshop that makes and repairs chairs.",
+"Calling todoSchema.find(). A schema has no find; call the model: Todo.find().",
+"The database is flexible; the schema is what keeps the shape consistent in your app.",
+"Which line gives the code the ability to save?",["new mongoose.Schema","mongoose.model(\"Todo\", todoSchema)","require(\"mongoose\")","default: false"],"The model."],1);
+
+PT(["التشغيل الآمن: dotenv، اتصل، اسمع",
+"تلات خطوات بالترتيب: حمل [[.env]]، استنى الاتصال، وبعدين [[app.listen()]]. ولو فشل اقفل بصوت عالي.",
+PC(C_START)+`<ul><li>[[dotenv first]]: قبل أي سطر بيقرا [[process.env]].</li><li>[[Connect, then listen]]: متستقبلش طلبات والـ [[database]] مش جاهزة.</li><li>[[Fail loudly]]: رسالة واضحة و [[process.exit(1)]] أحسن من سيرفر شغال نص شغل.</li></ul>`,
+"مطعم مابيفتحش بابه قبل ما الغاز يشتغل. ولو الغاز مقطوع يعلق \"مغلق\" بدل ما ياخد طلبات.",
+"تكتب "+IC("app.listen(3000)")+" قبل [[connect]] ومن غير [[await]]. أول طلبات هتيجي والـ [[database]] لسه.",
+"ترتيب [[Week 7]] ونفس الـ [[async/await]] و [[try/catch]] من [[Week 6]].",
+"ليه process.exit(1) مش بس console.error؟",["عشان السيرفر من غير database هيقبل طلبات ويفشل فيها كلها","عشان يمسح البيانات","عشان يعيد المحاولة","عشان 1 معناها نجاح"],"[[A clear error and exit beats a server that half-works]]."],
+["Starting safely: dotenv, connect, listen",
+"Three steps in order: load .env, await the connection, then app.listen(). If it fails, fail loudly.",
+PC(C_START)+`<ul><li>dotenv first: before any line reads process.env.</li><li>Connect, then listen: do not accept requests until the database is ready.</li><li>Fail loudly: a clear error and process.exit(1) beat a server that half-works.</li></ul>`,
+"A restaurant does not open before the gas is on. If the gas is cut, it hangs a \"closed\" sign instead of taking orders.",
+"Writing app.listen(3000) before connect and without await. The first requests arrive before the database is ready.",
+"Week 7's order, with async/await and try/catch from Week 6.",
+"Why process.exit(1) and not only console.error?",["A server without its database would accept requests and fail them all","To delete the data","To try again","Because 1 means success"],"A clear error and exit beats a server that half-works."],0);
+
+PT(["أنواع الـ Schema والـ Validation",
+"القواعد بتتكتب مرة في الـ [[schema]] وبتتفحص قبل أي حفظ.",
+PC(C_SCH)+TB(["القاعدة","بتعمل إيه"],[["[[required]]","لازم موجود، وممكن برسالة خاصة"],["[[minlength / maxlength]]","طول النص"],["[[enum]]","قيمة من قايمة محددة بس"],["[[trim]]","بيشيل المسافات من الأطراف"],["[[default]]","بيملا اللي العميل ماكتبوش"],["[[timestamps: true]]","بيضيف [[createdAt]] و [[updatedAt]]"]])+`<h3>هيحصل إيه؟</h3><div class="drill" data-drill="val"></div><p>(النتايج دي جربناها على [[Mongoose]] فعلاً.)</p>`,
+"موظف الشباك: ناقص ورقة يرجعك ([[required]])، كاتب محافظة مش في القايمة يرجعك ([[enum]])، وسايب خانة الجنسية يكتب \"مصري\" ([[default]]).",
+"[[trim]] و [[default]] مش [[validation]]: دول بيعدلوا القيمة، مش بيرفضوها.",
+"نفس اللي [[validateTodo]] كان بيعمله في [[Week 8]]، بس دلوقتي جنب البيانات نفسها.",
+"title قيمته \"  A  \" و minlength: 2 و trim: true. النتيجة:",["بيتقبل لأن طوله 5","بيتحفظ فاضي","بيترفض لأن بعد trim طوله 1","بيتقبل ويتكمل بـ default"],"الـ [[trim]] بيحصل الأول."],
+["Schema types and validation",
+"Rules are written once in the schema and checked before any document is stored.",
+PC(C_SCH)+TB(["Rule","What it does"],[["required","Must be present; can carry its own message"],["minlength / maxlength","Text length"],["enum","Only a value from the list"],["trim","Removes spaces at both ends"],["default","Fills what the client left out"],["timestamps: true","Adds createdAt and updatedAt"]])+`<h3>What happens?</h3><div class="drill" data-drill="val"></div><p>(We ran these on Mongoose to confirm.)</p>`,
+"A clerk at a window: a missing paper sends you back (required), a governorate not on the list sends you back (enum), an empty nationality box gets \"Egyptian\" (default).",
+"trim and default are not validation: they change the value, they do not reject it.",
+"What validateTodo did in Week 8, now next to the data itself.",
+"title is \"  A  \" with minlength: 2 and trim: true. Result:",["Accepted, its length is 5","Stored empty","Rejected, because after trim its length is 1","Accepted and filled by default"],"trim happens first."],2);
+
+PT(["دوال الـ Model",
+"الـ [[model]] هو الريموت بتاع الـ [[collection]]. واللي بيفرق: مين بيرجع [[array]] ومين بيرجع [[null]].",
+TB(["[[Method]]","بتعمل إيه","لو مفيش"],[[IC("Todo.find(filter)"),"كل اللي يطابق","[[array]] فاضية"],[IC("Todo.findById(id)"),"واحد بالـ [[_id]]","[[null]]"],[IC("Todo.findOne(filter)"),"أول واحد يطابق","[[null]]"],[IC("Todo.create(data)"),"[[validate, save, return]]","[[ValidationError]]"],[IC("Todo.findByIdAndUpdate(id, data, options)"),"يعدل واحد","[[null]]"],[IC("Todo.findByIdAndDelete(id)"),"يمسح واحد ويرجعه","[[null]]"],[IC("Todo.countDocuments(filter)"),"العدد","0"]])+`<p>`+IC("{ new: true }")+` بيرجع النسخة بعد التعديل. من غيرها بترجع القديمة.</p><h3>بيرجع إيه؟</h3><div class="drill" data-drill="ret"></div>`,
+"[[find]] زي \"هات كل الحمر\": ممكن ترجع بإيد فاضية بس بترجع ([[array]]). [[findById]] زي \"هات رقم 5\": يا تجيبه يا تقول مفيش ([[null]]).",
+"تفحص نتيجة [[find]] بـ "+IC("if (!todos)")+". الـ [[array]] الفاضية [[truthy]] فالشرط عمره ما هيتحقق. استخدم "+IC("todos.length === 0")+".",
+IC("find()")+" بدل "+IC("todos.find()")+": نفس الاسم، بس دي بترجع كل اللي يطابق مش أول واحد.",
+"عدلت العنوان بـ findByIdAndUpdate من غير options ورجعت النتيجة للعميل. هيشوف:",["العنوان الجديد","null","العنوان القديم، رغم إن الـ database اتعدلت","error"],"زود [[{ new: true }]]."],
+["The model's methods",
+"The model is your collection's remote control. What matters: which return an array and which return null.",
+TB(["Method","What it does","If nothing matches"],[[IC("Todo.find(filter)"),"All matching documents","An empty array"],[IC("Todo.findById(id)"),"One by _id","null"],[IC("Todo.findOne(filter)"),"The first match","null"],[IC("Todo.create(data)"),"Validates, saves, returns","ValidationError"],[IC("Todo.findByIdAndUpdate(id, data, options)"),"Updates one","null"],[IC("Todo.findByIdAndDelete(id)"),"Removes one and returns it","null"],[IC("Todo.countDocuments(filter)"),"How many match","0"]])+`<p>{ new: true } returns the updated version. Without it you get the old one.</p><h3>What does it return?</h3><div class="drill" data-drill="ret"></div>`,
+"find is \"bring all the red ones\": you may come back with an empty bag, but with a bag (array). findById is \"bring number 5\": you bring it or say there is none (null).",
+"Testing find's result with if (!todos). An empty array is truthy, so the condition never holds. Use todos.length === 0.",
+"find() instead of todos.find(): the same name, but this one returns every match, not the first.",
+"You change the title with findByIdAndUpdate without options and send the result back. The client sees:",["The new title","null","The old title, although the database was updated","An error"],"Add { new: true }."],2);
+
+PT(["نفس الـ CRUD بس بـ Mongoose",
+"نفس الـ [[routes]] ونفس الـ [[status codes]]، والفرق إن كل عملية بترجع [[Promise]] فلازم [[async/await]].",
+PC(C_CRUD)+TB(["في [[Week 8 (array)]]","في [[Week 9 (Mongoose)]]"],[[IC("todos"),IC("await Todo.find()")],[IC("todos.find(t => t.id === id)"),IC("await Todo.findById(id)")],[IC("todos.push(todo)"),IC("await Todo.create({...})")],["تعديل الـ [[object]]",IC("await Todo.findByIdAndUpdate(...)")],[IC("todos.splice(index, 1)"),IC("await Todo.findByIdAndDelete(id)")]])+`<h3>باقي الـ [[routes]] (من عندنا)</h3>`+PC(C_CRUD2)+`<p>(إضافي) التعديل مابيشغلش قواعد الـ [[schema]] لوحده، عشان كده [[runValidators: true]].</p>`,
+"نفس المحل ونفس الموظفين، بس المخزن بقى في مبنى تاني: لازم تستنى ([[await]]) اللي راح يجيب.",
+"تنسى [[await]]: "+IC("const todos = Todo.find()")+" بيدي [[query object]] مش البيانات.",
+"[[await]] زي بتاعة [[fetch()]] في [[Week 6]] بالظبط.",
+"نسيت await قبل Todo.findById(id) وبعدها if (!todo) return 404. لو الـ id مش موجود:",["مش هيرجع 404 أبداً، لأن todo قيمته query object مش null","هيرجع 404 عادي","هيرجع 400","السيرفر هيقفل"],"الـ [[object]] [[truthy]] دايماً."],
+["The same CRUD with Mongoose",
+"The same routes and status codes; the difference is that every operation returns a Promise, so async/await is needed.",
+PC(C_CRUD)+TB(["Week 8 (array)","Week 9 (Mongoose)"],[[IC("todos"),IC("await Todo.find()")],[IC("todos.find(t => t.id === id)"),IC("await Todo.findById(id)")],[IC("todos.push(todo)"),IC("await Todo.create({...})")],["Change the object",IC("await Todo.findByIdAndUpdate(...)")],[IC("todos.splice(index, 1)"),IC("await Todo.findByIdAndDelete(id)")]])+`<h3>The remaining routes (ours)</h3>`+PC(C_CRUD2)+`<p>(Extra) An update does not run the schema's rules by itself, hence runValidators: true.</p>`,
+"The same shop and staff, but the store room moved to another building: you must wait (await) for whoever went to fetch.",
+"Forgetting await: const todos = Todo.find() gives a query object, not the data.",
+"await works exactly as with fetch() in Week 6.",
+"You forget await before Todo.findById(id), then write if (!todo) return 404. If the id does not exist:",["It never returns 404, because todo is a query object, not null","It returns 404 as usual","It returns 400","The server stops"],"An object is always truthy."],0);
+
+PT(["فلاتر البحث والـ Operators",
+"الـ [[filter object]] بيقول إيه اللي يطابق، والـ [[operators]] بتبدأ بـ "+IC("$")+"، والـ [[chain]] بيشكل النتيجة.",
+PC(C_Q)+TB(["[[Operator / method]]","معناها"],[[IC("$in"),"واحدة من القايمة ([[OR]])"],[IC("$lt / $gt"),"أقل من / أكبر من"],[IC("$regex + $options: \"i\""),"يحتوي على، من غير فرق حروف"],[IC(".sort({ createdAt: -1 })"),"الأحدث الأول، و [[1]] الأقدم الأول"],[IC(".limit(10) / .skip(10)"),"أقصى عدد / عدّي"],[IC('.select("title")'),"حقول معينة بس"]])+`<h3>جرب على الأربعة دول</h3>`+TD+`<div class="drill" data-drill="qry"></div>`,
+"فلتر [[Amazon]]: \"الماركة سوني أو سامسونج ([[$in]])، أقل من 5000 ([[$lt]])، الأحدث الأول ([[sort]])، 10 في الصفحة ([[limit]])\".",
+"تكتب "+IC('{ priority: ["high", "medium"] }')+" من غير [[$in]]. دي بتدور على قيمة هي الـ [[array]] نفسها.",
+"نفس خيارات الـ [[req.query]]: "+IC("?sort=...&page=2")+" بتتحول لـ [[sort]] و [[skip]].",
+"تجيب الصفحة التالتة، 10 في الصفحة:",["find().limit(3).skip(10)","find().skip(30).limit(10)","find().limit(30)","find().skip(20).limit(10)"],"عدّي صفحتين = 20، وخد 10."],
+["Query filters and operators",
+"The filter object says what matches, operators start with $, and the chain shapes the result.",
+PC(C_Q)+TB(["Operator / method","Meaning"],[[IC("$in"),"One of the list (OR)"],[IC("$lt / $gt"),"Less than / greater than"],[IC("$regex + $options: \"i\""),"Contains, any case"],[IC(".sort({ createdAt: -1 })"),"Newest first; 1 is oldest first"],[IC(".limit(10) / .skip(10)"),"At most / skip over"],[IC('.select("title")'),"Only some fields"]])+`<h3>Try it on these four</h3>`+TD+`<div class="drill" data-drill="qry"></div>`,
+"Amazon's filters: \"brand Sony or Samsung ($in), under 5000 ($lt), newest first (sort), 10 per page (limit)\".",
+"Writing { priority: [\"high\", \"medium\"] } without $in. That looks for a value equal to the array itself.",
+"The same options as req.query: ?sort=...&page=2 becomes sort and skip.",
+"Get the third page, 10 per page:",["find().limit(3).skip(10)","find().skip(30).limit(10)","find().limit(30)","find().skip(20).limit(10)"],"Skip two pages = 20, take 10."],3);
+
+PT(["العلاقات: ref و populate()",
+"خزن الـ [[_id]] بتاع المستخدم في الـ [[todo]]، و [[ref]] تقول ده من أنهي [[model]]، و [[populate()]] تجيب المستخدم نفسه.",
+PC(C_REL)+PC(C_POP)+`<ul><li>الـ [[owner]] زي [[foreign key]] في [[SQL]].</li><li>[[populate("owner", "name email")]]: الحقول اللي طلبتها بس (و [[_id]]).</li></ul>`,
+"كشف حضور مكتوب فيه أرقام جلوس بس. [[populate]] زي إنك تبدل كل رقم باسم صاحبه من كشف تاني.",
+"تفتكر [[ref]] لوحدها بتجيب المستخدم. من غير [[populate()]] هترجع [[id]] بس.",
+"بدل الـ [[JOIN]] في [[SQL]].",
+"ref: \"User\" بتقول لـ Mongoose:",["يعمل user جديد","يمنع التكرار","الـ id ده تبع أنهي model","يمسح الـ user مع الـ todo"],"[[which model that id points to]]."],
+["Relationships: ref and populate()",
+"Store the user's _id in the todo, ref says which model it belongs to, and populate() fetches the user.",
+PC(C_REL)+PC(C_POP)+`<ul><li>owner is like a foreign key in SQL.</li><li>populate("owner", "name email"): only the fields you ask for (plus _id).</li></ul>`,
+"An attendance sheet with seat numbers only. populate is like replacing each number with its owner's name from another list.",
+"Thinking ref alone fetches the user. Without populate() you get only the id.",
+"It takes the place of a JOIN in SQL.",
+"ref: \"User\" tells Mongoose:",["To create a new user","To prevent duplicates","Which model that id points to","To delete the user with the todo"],"Which model that id points to."],2);
+
+PT(["تضمين ولا إشارة: Embed or Reference?",
+"لو البيانات تبع أب واحد وصغيرة: [[embed]]. لو مشتركة أو بتكبر: [[reference]].",
+TB(["[[Embed]]","[[Reference]]"],[["بتتقري دايماً مع الأب","بيستخدمها مستندات كتير"],["قوايم صغيرة ومحدودة: عنوان، 3 [[tags]]","قوايم كبيرة أو بتزيد: [[orders, comments]]"],["قراية واحدة ترجع كل حاجة","محتاجة [[populate()]] أو [[query]] تاني"],["مثال: روابط صور منتج","مثال: كاتب البوست"],["القاعدة: [[it belongs to one parent]]","القاعدة: [[it lives on its own]]"]])+`<h3>تختار إيه؟</h3><div class="drill" data-drill="emb"></div>`,
+"عنوانك مكتوب في بطاقتك ([[embed]]). لكن شركتك ليها سجل لوحدها ومكتوب عندك رقمها بس ([[reference]])، عشان لو غيرت اسمها ماتغيرش آلاف البطايق.",
+"تضمن الـ [[comments]] جوه البوست عشان \"قراية واحدة\". مع آلاف التعليقات المستند بيكبر من غير حد.",
+"[[embed]] ممكن في [[NoSQL]] عشان المستند مرن.",
+"عنوان توصيل واحد لكل طلب، ومابيتغيرش بعد الطلب:",["Embed","Reference","في .env","collection لكل عنوان"],"تبع أب واحد، صغير، وبيتقري معاه."],
+["Embed or reference?",
+"If the data belongs to one parent and is small: embed. If it is shared or keeps growing: reference.",
+TB(["Embed","Reference"],[["Always read together with the parent","Shared by many documents"],["Small, bounded lists: an address, 3 tags","Large or growing lists: orders, comments"],["One read returns everything","Needs populate() or a second query"],["Example: a product's image URLs","Example: a post's author"],["Rule: it belongs to one parent","Rule: it lives on its own"]])+`<h3>What do you choose?</h3><div class="drill" data-drill="emb"></div>`,
+"Your address is written on your ID card (embed). Your company has its own record and you hold only its number (reference), so if it changes its name, thousands of cards stay unchanged.",
+"Embedding comments in the post for \"one read\". With thousands of comments the document grows without limit.",
+"Embedding is possible in NoSQL because the document is flexible.",
+"One delivery address per order, never changed after ordering:",["Embed","Reference","In .env","A collection per address"],"It belongs to one parent, is small, and is read with it."],0);
+
+PT(["أخطاء الـ Database",
+"تلات أخطاء احفظهم: [[ValidationError]] يبقى [[400]]، و [[CastError]] يبقى [[400]]، وكود [[11000]] يبقى [[409]].",
+PC(C_ERR)+TB(["الخطأ","السبب","الكود"],[["[[ValidationError]]","قاعدة في الـ [[schema]] فشلت: [[required, enum, minlength]]","[[400]]"],["[[CastError]]",IC("/todos/abc")+" مش [[ObjectId]] صحيح","[[400]]"],["[[11000 duplicate key]]","قيمة [[unique]] متكررة زي الإيميل","[[409 Conflict]]"],["غير كده","غلطة سيرفر","[[500]]"]])+`<h3>أنهي خطأ؟</h3><div class="drill" data-drill="err"></div><h3>إزاي الخطأ بيوصل هنا؟</h3>`+PC(C_NEXT)+`<p>(إضافي) في [[Express 4]] لازم [[try/catch]] و [[next(err)]] مع [[async]]. من غيرها الخطأ مابيوصلش للـ [[handler]].</p>`,
+"[[Validation]]: استمارة ناقصة. [[Cast]]: كاتب اسمك في خانة الرقم. [[11000]]: الرقم القومي ده متسجل قبل كده.",
+"تفتكر [[CastError]] يبقى [[404]]. الـ [[id]] شكله أصلاً غلط، فالطلب نفسه غلط: [[400]]. الـ [[404]] لما الشكل صح ومفيش مستند.",
+"نفس الـ [[error handler]] بأربع [[parameters]] من [[Week 8]].",
+"الـ id شكله سليم بس مفيش todo بيه. findById بيرجع:",["CastError","11000","ValidationError","null، وانت ترد 404"],"مفيش [[error]] هنا، لازم تفحص [[null]] بنفسك."],
+["Database errors",
+"Three errors to memorize: ValidationError is 400, CastError is 400, and code 11000 is 409.",
+PC(C_ERR)+TB(["Error","Cause","Code"],[["ValidationError","A schema rule failed: required, enum, minlength","400"],["CastError","/todos/abc is not a valid ObjectId","400"],["11000 duplicate key","A unique value such as email is already used","409 Conflict"],["Anything else","A server fault","500"]])+`<h3>Which error?</h3><div class="drill" data-drill="err"></div><h3>How does the error get here?</h3>`+PC(C_NEXT)+`<p>(Extra) In Express 4, async routes need try/catch and next(err). Without them the error never reaches the handler.</p>`,
+"Validation: an incomplete form. Cast: your name written in the number box. 11000: this national ID is already registered.",
+"Thinking CastError is 404. The id's very shape is wrong, so the request is wrong: 400. 404 is when the shape is right but no document exists.",
+"The same four-parameter error handler as Week 8.",
+"The id has a valid shape but no todo has it. findById gives:",["CastError","11000","ValidationError","null, and you answer 404"],"There is no error here; you must test for null yourself."],3);
+
+const cd=s=>`<code dir="ltr">${escH(s)}</code>`;
+const mk=(l,k)=>l.map(x=>({t:x[0],a:x[1],why:x[k]}));
+const VL=[[cd("{ }"),"V","[[title is required]].","title is required."],[cd('{ title: "  Study  " }'),"S","بيتحفظ [[Study]] و [[priority]] بقت [[medium]].","Stored as Study, with priority medium."],[cd('{ title: "Study", priority: "urgent" }'),"V","مش في الـ [[enum]].","Not in the enum."],[cd('{ title: "Study", completed: "maybe" }'),"V","مش [[Boolean]].","Not a Boolean."],[cd('{ title: "Study", color: "red" }'),"S","(إضافي) الحقل اللي مش في الـ [[schema]] بيتساب.","(Extra) A field not in the schema is dropped."]];
+const RT=[[cd("Todo.find({ completed: true })")+" (no match)","A","","" ],[cd("Todo.findById(id)")+" (no match)","N","",""],[cd("Todo.findOne({ title: \"x\" })")+" (no match)","N","",""],[cd("Todo.countDocuments()")+" (empty)","0","",""],[cd("Todo.findByIdAndDelete(id)")+" (found)","D","بترجع اللي اتمسح.","It returns the removed document."],[cd("Todo.create({ title: \"Study\" })"),"D","بترجع الجديد.","It returns the new document."]];
+const QR=[[cd("{ completed: true }"),"14"],[cd('{ priority: { $in: ["high", "medium"] } }'),"134"],[cd('{ dueDate: { $lt: new Date("2026-12-01") } }'),"13"],[cd('{ title: { $regex: "exam", $options: "i" } }'),"13"],[cd('{ completed: false, priority: "low" }'),"2"]];
+const QW={"14":["1 و 4","1 and 4"],"134":["من غير [[low]]","All except low"],"13":["1 و 3","1 and 3"],"2":["الشرطين مع بعض ([[AND]])","Both conditions together (AND)"]};
+const EM=[["Comments on a post","R","بتزيد.","Growing."],["A user's shipping address","E","تبع واحد وصغير.","One owner, small."],["The author of a post","R","بيكتب بوستات كتير.","Writes many posts."],["3 tags on an article","E","قايمة محدودة.","A bounded list."],["Orders of a customer","R","بتزيد مع الوقت.","Growing over time."],["Image URLs of a product","E","مثال السلايد.","The slide's example."]];
+const ER=[["POST with no title","400v"],["GET /todos/abc","400c"],["Sign-up with a used email","409"],["priority: \"urgent\"","400v"],["The database connection drops","500"]];
+const LECTURE=EX({key:"web-programming/09",title:"Web Programming - Week 9",course:CRS,number:9,
+meta:META("Week 9","Databases: MongoDB &amp; Mongoose","CSC3101 Week 9 slides"),parts:{ar:AR,en:EN},
+drills:{
+val:{choices:[{v:"S",label:{ar:"بيتحفظ",en:"Saved"}},{v:"V",label:"ValidationError"}],ar:mk(VL,2),en:mk(VL,3)},
+ret:{choices:[{v:"A",label:"[ ]"},{v:"N",label:"null"},{v:"0",label:"0"},{v:"D",label:"document"}],ar:mk(RT,2),en:mk(RT,3)},
+qry:{choices:[{v:"14",label:"<bdi dir=\"ltr\">1, 4</bdi>"},{v:"13",label:"<bdi dir=\"ltr\">1, 3</bdi>"},{v:"134",label:"<bdi dir=\"ltr\">1, 3, 4</bdi>"},{v:"2",label:"2"}],ar:QR.map(q=>({t:q[0],a:q[1],why:QW[q[1]][0]})),en:QR.map(q=>({t:q[0],a:q[1],why:QW[q[1]][1]}))},
+emb:{choices:[{v:"E",label:"Embed"},{v:"R",label:"Reference"}],ar:mk(EM,2),en:mk(EM,3)},
+err:{choices:[{v:"400v",label:"ValidationError · 400"},{v:"400c",label:"CastError · 400"},{v:"409",label:"11000 · 409"},{v:"500",label:"500"}],ar:ER.map(([t,a])=>({t,a})),en:ER.map(([t,a])=>({t,a}))}},
+final:{ar:[
+{text:"أكبر مشكلة في array الـ todos:",opts:["بطيء","مابيقبلش objects","بيضيع مع restart","محتاج npm"],correct:2,part:"p1",why:"مفيش [[persistence]]."},
+{text:"أنهي جملة عن SQL و NoSQL صح؟",opts:["NoSQL دايماً أسرع","كل واحد مناسب لشكل بيانات","SQL بيخزن JSON","NoSQL جداول"],correct:1,part:"p2",why:"[[Neither is universally better]]."},
+{text:"collection في MongoDB أقرب لـ:",opts:["table","row","column","database كاملة"],correct:0,part:"p3",why:"و [[document]] زي [[row]]."},
+{text:"الـ connection string اتكتبت في server.js واترفعت على GitHub. أول حاجة:",opts:["تمسح السطر بس","تعمل npm install","تغير اسم الملف","تغير الباسورد، وتنقلها لـ .env"],correct:3,part:"p5",why:"السر اتسرب فعلاً."},
+{text:"مين بيوصف الحقول وأنواعها؟",opts:["model","schema","document","populate"],correct:1,part:"p6",why:"والـ [[model]] بيشتغل بيها."},
+{text:"الترتيب الصح:",opts:["listen، connect، dotenv","connect، dotenv، listen","dotenv، connect، listen","dotenv، listen، connect"],correct:2,part:"p7",why:"متستقبلش طلبات قبل الـ [[database]]."},
+{text:"أنهي واحدة بترفض القيمة؟",opts:["enum","trim","default","timestamps"],correct:0,part:"p8",why:"الباقي بيعدل أو بيضيف."},
+{text:"Todo.find() على collection فاضية، وبعدها if (!todos) return 404:",opts:["بيرجع 404","بيطلع error","بيرجع null","بيرجع 200 و []"],correct:3,part:"p9",why:"الـ [[array]] الفاضية [[truthy]]."},
+{text:"findByIdAndUpdate رجعت القديم. الحل:",opts:["await مرتين","{ new: true }","populate()","sort()"],correct:1,part:"p9",why:"بترجع بعد التعديل."},
+{text:"الأحدث الأول:",opts:["find().sort({ createdAt: 1 })","find().limit(-1)","find().sort({ createdAt: -1 })","find().select(\"new\")"],correct:2,part:"p11",why:"[[-1]] تنازلي."},
+{text:"owner راجع كـ id مش اسم. ناقص:",opts:["populate(\"owner\")","ref","unique","trim"],correct:0,part:"p12",why:"[[ref]] موجودة وإلا [[populate]] مش هتعرف."},
+{text:"كاتب ليه 500 بوست وبيغير اسمه. الأحسن:",opts:["embed الاسم في كل بوست","الاسم في .env","بوست واحد كبير","reference للكاتب"],correct:3,part:"p13",why:"تعديل في مكان واحد."},
+{text:"GET /todos/abc:",opts:["404 لأن مفيش","400 CastError","409","500 دايماً"],correct:1,part:"p14",why:"شكل الـ [[id]] غلط."},
+{text:"إيميل متكرر مع unique: true:",opts:["400","404","409","201"],correct:2,part:"p14",why:"[[11000]]."}],
+en:[
+{text:"The main problem with the todos array:",opts:["It is slow","It cannot hold objects","It is lost on restart","It needs npm"],correct:2,part:"p1",why:"No persistence."},
+{text:"Which statement about SQL and NoSQL is right?",opts:["NoSQL is always faster","Each suits a different shape of data","SQL stores JSON","NoSQL has tables"],correct:1,part:"p2",why:"Neither is universally better."},
+{text:"A MongoDB collection is closest to a:",opts:["table","row","column","whole database"],correct:0,part:"p3",why:"And a document is like a row."},
+{text:"The connection string was written in server.js and pushed to GitHub. First:",opts:["Only delete the line","Run npm install","Rename the file","Change the password and move it to .env"],correct:3,part:"p5",why:"The secret has already leaked."},
+{text:"What describes the fields and their types?",opts:["model","schema","document","populate"],correct:1,part:"p6",why:"The model works with it."},
+{text:"The right order:",opts:["listen, connect, dotenv","connect, dotenv, listen","dotenv, connect, listen","dotenv, listen, connect"],correct:2,part:"p7",why:"No requests before the database."},
+{text:"Which one rejects a value?",opts:["enum","trim","default","timestamps"],correct:0,part:"p8",why:"The others change or add."},
+{text:"Todo.find() on an empty collection, then if (!todos) return 404:",opts:["Returns 404","Gives an error","Returns null","Returns 200 and []"],correct:3,part:"p9",why:"An empty array is truthy."},
+{text:"findByIdAndUpdate returned the old version. Fix:",opts:["await twice","{ new: true }","populate()","sort()"],correct:1,part:"p9",why:"It returns the updated one."},
+{text:"Newest first:",opts:["find().sort({ createdAt: 1 })","find().limit(-1)","find().sort({ createdAt: -1 })","find().select(\"new\")"],correct:2,part:"p11",why:"-1 is descending."},
+{text:"owner comes back as an id, not a name. Missing:",opts:["populate(\"owner\")","ref","unique","trim"],correct:0,part:"p12",why:"ref exists already; populate does the fetching."},
+{text:"An author has 500 posts and changes their name. Best design:",opts:["Embed the name in every post","The name in .env","One big post","A reference to the author"],correct:3,part:"p13",why:"One place to change."},
+{text:"GET /todos/abc:",opts:["404, none exists","400 CastError","409","Always 500"],correct:1,part:"p14",why:"The id's shape is wrong."},
+{text:"A repeated email with unique: true:",opts:["400","404","409","201"],correct:2,part:"p14",why:"11000."}]},
+keyPoints:{ar:["[[schema]] وصف · [[model]] شغل · [[document]] مستند · [[collection]] مجموعة.","الترتيب: [[dotenv, connect, listen]].","[[find]] بترجع [[array]] · [[findById / findOne]] بترجع [[null]].","[[{ new: true }]] للنسخة الجديدة.","[[$in]] قايمة · [[$lt / $gt]] مقارنة · [[sort -1]] الأحدث.","[[ref]] بتقول منين · [[populate()]] بتجيب.","[[embed]] صغير وتبع واحد · [[reference]] مشترك أو بيكبر.","[[Validation 400]] · [[Cast 400]] · [[11000 → 409]].","[[.env]] في [[.gitignore]] دايماً."],
+en:["Schema describes · model works · document = one record · collection = the group.","Order: dotenv, connect, listen.","find returns an array · findById / findOne return null.","{ new: true } for the updated version.","$in list · $lt / $gt comparison · sort -1 newest.","ref says where from · populate() fetches.","Embed small and owned by one · reference shared or growing.","Validation 400 · Cast 400 · 11000 = 409.",".env always in .gitignore."]},
+glossary:[["Database","برنامج بيحفظ ويدير البيانات","Software that stores and manages data"],["Collection","مجموعة documents","A group of documents"],["Document","سجل شبه JSON","A JSON-like record"],["_id","المعرف الفريد","The unique identifier"],["ObjectId","نوع الـ _id","The type of _id"],["Atlas","MongoDB على الـ cloud","MongoDB in the cloud"],[".env","ملف الأسرار","The file that holds secrets"],["Mongoose","مكتبة ODM لـ MongoDB","An ODM for MongoDB"],["Schema","وصف الحقول والقواعد","Fields, types and rules"],["Model","أدوات التعامل مع collection","The tool that reads and writes a collection"],["populate","بيبدل الـ id بالمستند","Replaces an id with its document"],["Embed","جوه المستند الأب","Stored inside the parent"],["Reference","_id لمستند تاني","An _id of another document"],["CastError","id شكله غلط","A badly shaped id"],["11000","قيمة unique متكررة","Duplicate unique value"]]
+});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
