@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Programming - Final Cheat Sheet</title>
+<style>
+:root{--ink:#111;--muted:#555;--line:#cfd4dc;--code:#eef0f3;--w1:#1f5fa8;--w2:#0f7a55;--w3:#8a4b0f;--w4:#7a2e9a;--w5:#1d4ed8;--bg:#fff}
+@media (prefers-color-scheme:dark){.h8c h3{color:#ff8fc0!important}.h9c h3{color:#8fb0ff!important}.h10c h3{color:#c9a4f5!important}.h11c h3{color:#8bd48b!important}.h6c h3{color:#5fd0d8!important}.h7c h3{color:#d6d65a!important}:root:not([data-print]){--ink:#e8ecf2;--muted:#9aa4b4;--line:#33405a;--code:#222b3c;--bg:#11161f;--w1:#6fa8ff;--w2:#4fd1a0;--w3:#f0a35e;--w4:#d39cf0;--w5:#ff7b8a}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:12.5px/1.38 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--w5);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:19px;margin:0}
+.top span{color:var(--muted);font-size:11.5px}
+.top .by{color:var(--ink)}
+.dl{display:inline-block;margin:6px 0 10px;padding:7px 14px;border-radius:8px;background:var(--w5);color:#fff;text-decoration:none;font-weight:600}
+.cols{column-count:3;column-gap:14px;column-rule:1px solid var(--line)}
+@media (max-width:900px){.cols{column-count:2}}
+@media (max-width:600px){.cols{column-count:1}body{font-size:14px}pre{white-space:pre-wrap}code{overflow-wrap:anywhere}}
+.wk{break-inside:avoid-column;break-after:avoid;color:#fff;font-weight:700;font-size:12.5px;padding:2px 7px;border-radius:4px;margin:6px 0 3px}
+.w8{background:#a3336b}.w9{background:#2b4fae}.w10{background:#6b3fa0}.w11{background:#2f6d2f}.h8c h3{color:#a3336b}.h9c h3{color:#2b4fae}.h10c h3{color:#6b3fa0}.h11c h3{color:#2f6d2f}
+.w6{background:#0b6e75}.w7{background:#5a5a00}.h6c h3{color:#0b6e75}.h7c h3{color:#5a5a00}
+.w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3)}.w4{background:var(--w4)}.w5{background:var(--w5)}.wt{background:#333}
+.b{break-inside:avoid;margin:0 0 5px}
+h3{font-size:11.8px;margin:5px 0 1px;text-transform:uppercase;letter-spacing:.02em}
+.h1c h3{color:var(--w1)}.h2c h3{color:var(--w2)}.h3c h3{color:var(--w3)}.h4c h3{color:var(--w4)}.h5c h3{color:var(--w5)}.htc h3{color:var(--ink)}
+p{margin:1px 0}
+ul{margin:1px 0;padding-left:13px}li{margin:0}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",ui-monospace,monospace;font-size:.92em}
+code{background:var(--code);padding:0 3px;border-radius:3px}
+pre{background:var(--code);padding:3px 5px;border-radius:4px;margin:2px 0;white-space:pre-wrap;line-height:1.28}
+table{border-collapse:collapse;width:100%;margin:1px 0 2px}
+td,th{border-bottom:1px solid var(--line);padding:1px 3px;text-align:left;vertical-align:top}
+th{font-size:.95em}
+.t{background:var(--code);border-left:3px solid var(--w5);padding:3px 6px;border-radius:0 4px 4px 0}
+.small{font-size:.92em;color:var(--muted)}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  :root{--ink:#000;--muted:#444;--line:#bbb;--code:#eceef1;--bg:#fff}
+  body{font-size:10pt;line-height:1.36}
+  .page{max-width:none;padding:0}
+  .h8c h3{color:#a3336b!important}.h9c h3{color:#2b4fae!important}.h10c h3{color:#6b3fa0!important}.h11c h3{color:#2f6d2f!important}.h6c h3{color:#0b6e75!important}.h7c h3{color:#5a5a00!important}
+  .dl,.noprint{display:none}
+  .cols{column-count:3;column-gap:3.2mm}
+  .top h1{font-size:12pt}.top span{font-size:7pt}
+  .wk{font-size:9pt;padding:.4mm 1.6mm;margin:1.2mm 0 .6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h3{font-size:8.4pt;margin:1.2mm 0 .2mm}
+  pre,code,.t,.wk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre{font-size:8pt;white-space:pre-wrap}
+  code{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>Web Programming · Final Cheat Sheet</h1><span><b class="by">Made by Sherif</b> · CSC3101 · Weeks 1–9 + Labs 6–7 · fix, compute, trace, fill, name</span></div>
+<a class="dl noprint" href="Web-final-cheat-sheet.pdf" download>Download the PDF (A4)</a> <a class="noprint small" href="../../index.html">← All pages</a>
+
+<div class="cols">
+<div class="wk w1">WEEK 1 · The Web</div>
+<div class="b h1c"><h3>Load a page</h3>
+<p>URL → <b>DNS</b> gives the IP → HTTP request → HTTP response → render.</p></div>
+<div class="b h1c"><h3>Protocols</h3>
+<table><tr><td><b>HTTP</b></td><td>web pages, over TCP/IP</td></tr><tr><td><b>TCP / IP</b></td><td>reliable + ordered / addressing + routing</td></tr><tr><td><b>SMTP / FTP</b></td><td>send mail / transfer files</td></tr></table></div>
+<div class="b h1c"><h3>Words</h3>
+<p>URL = location, URN = name only. Website = read, application = interact. <b>Accept</b> = wanted, <b>Content-Type</b> = sent.</p></div>
+
+<div class="wk w2">WEEK 2 · HTML</div>
+<div class="b h2c"><h3>Remember</h3>
+<table><tr><td><b>Void</b></td><td>br, img, input, hr: never closed</td></tr><tr><td><b>Skeleton</b></td><td>header, nav, main, footer</td></tr><tr><td><b>alt</b></td><td>meaning → description; decoration → <code>alt=""</code></td></tr><tr><td><b>New tab</b></td><td><code>&lt;a href="x.html" target="_blank"&gt;</code></td></tr><tr><td><b>Entities</b></td><td><code>&amp;lt; &amp;gt; &amp;amp; &amp;nbsp;</code></td></tr><tr><td><b>Inline</b></td><td>a, span, strong (block: p, div, h1, li)</td></tr><tr><td><b>Any size</b></td><td>SVG. Do not skip heading levels</td></tr></table></div>
+
+<div class="wk w3">WEEK 3 · Tables & forms</div>
+<div class="b h3c"><h3>Tables</h3>
+<p>rowspan = rows (next row has <b>one cell less</b>), colspan = columns, <code>&lt;caption&gt;</code> title, th <code>scope</code> col / row.</p></div>
+<div class="b h3c"><h3>Forms</h3>
+<table><tr><td><b>name</b></td><td>what is <b>sent</b> (no name = not sent)</td></tr><tr><td><b>id = for</b></td><td>links the label</td></tr><tr><td><b>radio</b></td><td>same name = choose one</td></tr><tr><td><b>GET</b></td><td>data in URL: search</td></tr><tr><td><b>POST</b></td><td>data in body: password, sign-up</td></tr><tr><td><b>File</b></td><td>post + <code>enctype="multipart/form-data"</code></td></tr></table></div>
+<div class="b h3c"><h3>Line</h3>
+<code>&lt;label for="email"&gt;Email&lt;/label&gt; &lt;input type="email" id="email" name="email" required&gt;</code></div>
+
+<div class="wk w4">WEEK 4 · CSS</div>
+<div class="b h4c"><h3>Width</h3>
+<p>content-box = width + 2·padding + 2·border (200, 10, 5 → <b>230</b>). border-box = <b>width</b>. Margin is outside.</p></div>
+<div class="b h4c"><h3>Strength</h3>
+<p>inline &gt; id &gt; class, :hover &gt; element. Equal → the last.</p></div>
+<div class="b h4c"><h3>Layout</h3>
+<table><tr><td><b>justify-content</b></td><td>main axis: <code>space-between</code></td></tr><tr><td><b>align-items</b></td><td>cross axis: <code>center</code></td></tr><tr><td><b>3 equal columns</b></td><td><code>grid-template-columns: repeat(3, 1fr);</code></td></tr><tr><td><b>min-width: 768px</b></td><td>768 and <b>wider</b> (mobile-first)</td></tr><tr><td><b>max-width: 768px</b></td><td>768 and narrower</td></tr><tr><td><b>Tiny page on phone</b></td><td>viewport meta is missing</td></tr></table></div>
+
+<div class="wk w5">WEEK 5 · JavaScript</div>
+<div class="b h5c"><h3>Output</h3>
+<table><tr><td><b>"10" + 5 · "10" * 5</b></td><td>105 · 50</td></tr><tr><td><b>"5" == 5 · "5" === 5</b></td><td>true · false</td></tr><tr><td><b>No return</b></td><td>undefined</td></tr><tr><td><b>const changed</b></td><td>TypeError</td></tr><tr><td><b>Outside its block</b></td><td>ReferenceError</td></tr><tr><td><b>i = 0; i &lt;= 5</b></td><td>6 times</td></tr><tr><td><b>case, no break</b></td><td>falls into the next case</td></tr></table></div>
+<div class="b h5c"><h3>DOM</h3>
+<code>querySelector</code> first or null · <code>querySelectorAll</code> list → forEach · <code>textContent</code> safe · <code>event.preventDefault()</code> stops the reload.</div>
+
+<div class="wk w6">WEEK 6 · HTTP, fetch, JSON</div>
+<div class="b h6c"><h3>Status</h3>
+<table><tr><td><b>200 · 201 · 204</b></td><td>OK · created · no content</td></tr><tr><td><b>400 · 401 · 403</b></td><td>bad data · not logged in · not allowed</td></tr><tr><td><b>404 · 409 · 500</b></td><td>missing · duplicate · server failed</td></tr></table></div>
+<div class="b h6c"><h3>Safe fetch</h3>
+<code>const r = await fetch(url);</code><br><code>if (!r.ok) throw new Error(r.status);</code><br><code>const data = await r.json();</code><br>fetch rejects only with <b>no response</b>.</div>
+<div class="b h6c"><h3>Send</h3>
+<code>method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj)</code></div>
+<div class="b h6c"><h3>JSON</h3>
+<p>Double quotes, no last comma. parse: text → object. stringify: object → text.</p></div>
+<div class="b h6c"><h3>Timers</h3>
+<p>setTimeout once · setInterval repeats · <code>clearInterval(id)</code>.</p></div>
+
+<div class="wk w7">WEEK 7 · Node & Express</div>
+<div class="b h7c"><h3>Node</h3>
+<p>Runtime on V8: files, network, processes; <b>no DOM</b>.</p></div>
+<div class="b h7c"><h3>Data</h3>
+<table><tr><td><b>req.params.id</b></td><td><code>/products/:id</code> → string</td></tr><tr><td><b>req.query.sort</b></td><td><code>?sort=price</code> → string</td></tr><tr><td><b>req.body.title</b></td><td>needs <code>express.json()</code></td></tr></table></div>
+<div class="b h7c"><h3>Server order</h3>
+<p>require → app → <code>express.json()</code> → <code>express.static("public")</code> → routes → <code>app.listen(3000)</code></p></div>
+<div class="b h7c"><h3>Modules</h3>
+<code>module.exports = { add }</code> · <code>require("./math")</code> (./ = local file) · <code>__dirname</code> = this file's folder.</div>
+<div class="b h7c"><h3>npm</h3>
+<table><tr><td><b>npm install</b></td><td>from package.json</td></tr><tr><td><b>-g</b></td><td>whole machine</td></tr><tr><td><b>--save-dev</b></td><td>development only: nodemon</td></tr><tr><td><b>npm run dev</b></td><td>the script named dev</td></tr><tr><td><b>^ · ~</b></td><td>same major · same minor</td></tr></table></div>
+
+<div class="wk w8">LABS 6–7 · Event loop</div>
+<div class="b h8c"><h3>Order</h3>
+<p>sync → <b>nextTick</b> → promises → timers → I/O → check (setImmediate) → close. Microtasks between stations.</p></div>
+<div class="b h8c"><h3>Also</h3>
+<p>REPL = Read, Evaluate, Print, Loop. A module runs <b>once</b> (cached). Without <code>res.end()</code> the page loads forever.</p></div>
+
+<div class="wk w9">WEEK 8 · REST & middleware</div>
+<div class="b h9c"><h3>Routes</h3>
+<table><tr><td><b>GET /todos</b></td><td>200</td></tr><tr><td><b>GET /todos/7</b></td><td>200 / 404</td></tr><tr><td><b>POST /todos</b></td><td>201 / 400</td></tr><tr><td><b>PATCH /todos/7</b></td><td>200 / 404: some fields</td></tr><tr><td><b>PUT /todos/7</b></td><td>200 / 404: replaces all</td></tr><tr><td><b>DELETE /todos/7</b></td><td>204 / 404 (twice → 404)</td></tr></table></div>
+<div class="b h9c"><h3>Middleware</h3>
+<p>Respond <b>or</b> <code>next()</code>; neither = hangs. Order: logger, json, routes, 404, <b>error handler last</b> <code>(err, req, res, next)</code>.</p></div>
+<div class="b h9c"><h3>Id</h3>
+<code>Number(req.params.id)</code> because "7" === 7 is false. findIndex -1 → 404.</div>
+
+<div class="wk w10">WEEK 9 · MongoDB & Mongoose</div>
+<div class="b h10c"><h3>Start</h3>
+<b>dotenv → connect → listen</b>; fail → <code>process.exit(1)</code>. Secrets in .env, .env in .gitignore.</div>
+<div class="b h10c"><h3>Schema → model</h3>
+<code>title: { type: String, required: true, trim: true }</code><br><code>priority: { type: String, enum: ["low","high"] }</code><br><code>mongoose.model("Todo", todoSchema)</code></div>
+<div class="b h10c"><h3>Lines</h3>
+<table><tr><td><b>All, newest</b></td><td><code>await Todo.find().sort({ createdAt: -1 })</code></td></tr><tr><td><b>Add</b></td><td><code>await Todo.create({ title: "Study" })</code></td></tr><tr><td><b>Update</b></td><td><code>findByIdAndUpdate(id, data, { new: true })</code></td></tr><tr><td><b>Any of</b></td><td><code>{ priority: { $in: ["high","medium"] } }</code></td></tr><tr><td><b>Fill owner</b></td><td><code>.populate("owner", "name email")</code></td></tr></table></div>
+<div class="b h10c"><h3>No match</h3>
+<p>find → <b>[]</b> · findById → <b>null</b> (you send 404).</p></div>
+<div class="b h10c"><h3>Errors</h3>
+<p>ValidationError 400 · CastError (bad id) 400 · 11000 duplicate <b>409</b>.</p></div>
+<div class="b h10c"><h3>Embed / reference</h3>
+<p>one parent, small / shared or growing (comments).</p></div>
+
+<div class="wk w3">CODING MODELS · 10 marks</div>
+<div class="b h3c"><h3>server.js</h3>
+<code>app.use(express.static("public"));</code><br><code>app.get("/api/student", (req, res) =&gt; res.json({ name: "Sara" }));</code><br><code>app.listen(3000);</code></div>
+<div class="b h3c"><h3>script.js</h3>
+<code>btn.addEventListener("click", async () =&gt; {</code> fetch → ok → json → <code>textContent</code> <code>});</code></div>
+<div class="b h3c"><h3>Run</h3>
+<code>npm init -y</code> · <code>npm install express</code> · <code>node server.js</code> · open localhost:3000, not the file.</div>
+<div class="wk wt">TOP TRAPS</div>
+<div class="b htc"><div class="t"><p><b>404</b> does not run catch. · <b>params, query</b>: always strings. · <b>[ ]</b> is truthy: use length. · <b>GET</b> cannot carry a password. · <b>Accept ≠ Content-Type.</b> · <b>min-width</b> = and wider. · <b>PUT</b> loses missing fields. · <b>await</b> before every Todo call. · <b>Find the mistake</b> = line number + corrected line.</p></div></div>
+</div>
+</div>
+</body>
+</html>

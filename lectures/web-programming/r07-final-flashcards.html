@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Programming - Final Flashcards & Quiz</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14181f;--muted:#5d6675;--line:#dfe3ea;--accent:#1d4ed8;--accent-soft:#e3eafd;--ok:#127a3f;--ok-soft:#e3f5ea;--bad:#b3261e;--bad-soft:#fbe4e2;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#8fb0ff;--accent-soft:#17233f;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2d;--text:#e7ecf3;--muted:#98a3b5;--line:#2a3449;--accent:#8fb0ff;--accent-soft:#17233f;--ok:#58c98a;--ok-soft:#14301f;--bad:#ff7b72;--bad-soft:#3a1c1c;--code:#222b3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:24px;margin:0;line-height:1.25}
+header small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+header a{color:var(--muted);font-size:14px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:none;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+.tab.on{color:var(--text);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin:12px 0;min-height:230px;cursor:pointer;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.flash .tag{display:block;margin:-8px 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.flash .front{font-size:20px;font-weight:600}
+.flash .back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.flash .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.grow>.btn{flex:1;min-width:120px;padding:12px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;overflow-x:auto;margin:10px 0;white-space:pre}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.q .qt{font-size:18px;font-weight:600}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:2px}
+.score{font-size:40px;font-weight:800;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.review{border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--card);border-radius:0 10px 10px 0}
+.muted{color:var(--muted)}
+.kbd{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Final Flashcards &amp; Quiz<small>Web Programming · CSC3101 · Weeks 1–9 · Made by Sherif</small></h1></div>
+  <div class="row"><a href="../../index.html">← All pages</a><button class="btn" id="theme" type="button">Theme</button></div>
+</header>
+
+<div class="tabs"><button class="tab on" data-tab="cards" type="button">Flashcards</button><button class="tab" data-tab="quiz" type="button">Quiz</button></div>
+<div class="chips" id="weeks"></div>
+
+<section id="cards">
+  <div class="meta"><span id="cMeta"></span><span id="cKnown"></span></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div id="cArea"></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="resetCards" type="button">Reset progress</button>
+    <label class="muted" style="font-size:14px"><input type="checkbox" id="hideKnown" checked> Hide cards I know</label></div>
+  <p class="kbd">Keyboard: Space = flip · ← or 1 = Again · → or 2 = Got it</p>
+</section>
+
+<section id="quiz" class="hide">
+  <div id="qArea"></div>
+</section>
+</div>
+
+<script>
+/* Markup in the data: {{code}} inline code, [[code block]], **bold**. Everything else is plain text. */
+const W = {"W1":"Week 1 · The Web","W2":"Week 2 · HTML","W3":"Week 3 · Tables & forms","W4":"Week 4 · CSS","W5":"Week 5 · JavaScript","W6":"Week 6 · HTTP & fetch","W7":"Week 7 · Node & Express","EL":"Labs 6–7 · Event loop","W8":"Week 8 · REST","W9":"Week 9 · MongoDB"};
+
+const CARDS = [
+["W1","HTTP vs TCP/IP","HTTP is the **Web's** protocol. Its messages travel over the Internet **on top of TCP/IP**."],
+["W1","What does DNS do?","Translates a **domain name** into an **IP address**, before any HTTP request."],
+["W1","TCP vs IP","TCP: **reliable, ordered** delivery. IP: **addressing and routing** packets."],
+["W1","SMTP and FTP","SMTP **sends email**. FTP **transfers files**."],
+["W1","Five steps of loading a page","1. Type the URL\n2. DNS gives the IP\n3. HTTP request\n4. HTTP response\n5. The browser renders"],
+["W1","Client and server","The client **requests**; the server **serves**."],
+["W1","URL vs URN","URL: **where** it is and how to get it. URN: a **name** with no location, e.g. {{urn:isbn:0451450523}}."],
+["W1","Website vs web application","Website: mainly **read**. Application: **interactive**, with log-in, data and server logic (online banking)."],
+["W1","Front end vs back end","Front end: what the user sees and clicks. Back end: passwords, totals, data."],
+["W1","Accept vs Content-Type","Accept: what the client **wants back**. Content-Type: what kind of body **is being sent**."],
+["W2","Void elements","No content and **no closing tag**: {{<br>}} {{<img>}} {{<input>}} {{<hr>}}."],
+["W2","Why not skip from h1 to h4?","It breaks the **outline** (accessibility, SEO). Use {{<h2>}} and set the size in CSS."],
+["W2","Open a link in a new tab","{{<a href=\"contact.html\" target=\"_blank\">Contact<\/a>}}"],
+["W2","Relative vs absolute URL","Relative: {{images/logo.png}}. Absolute: starts with {{https://}} and a domain."],
+["W2","Show <p> as text","{{&lt;p&gt;}}"],
+["W2","Image that scales to any size","**SVG** (vector). PNG, JPEG and WebP are pixels."],
+["W2","alt text: two cases","Meaningful image: a **description**. Decorative image: **alt=\"\"** (empty, not missing)."],
+["W2","Inline elements","{{<a>}} {{<span>}} {{<strong>}} {{<img>}}. Block: {{<p>}} {{<div>}} {{<h1>}} {{<ul>}} {{<li>}}."],
+["W2","Semantic page skeleton","{{<header>}} top · {{<nav>}} menu · {{<main>}} content · {{<footer>}} bottom."],
+["W2","A list inside a list","The inner {{<ol>}} goes **inside** the {{<li>}}, before {{<\/li>}}."],
+["W2","An image that is a link","{{<a href=\"index.html\"><img src=\"logo.png\" alt=\"ECU logo\"><\/a>}}"],
+["W3","rowspan vs colspan","rowspan covers **rows** (the next row has one cell less). colspan covers **columns**."],
+["W3","scope on <th>","Tells screen readers whether the header is for a **col** or a **row**."],
+["W3","Title of a table","{{<caption>}}, the first thing inside {{<table>}}."],
+["W3","How does a label link to an input?","The label's {{for}} equals the input's {{id}}."],
+["W3","A field with id but no name","It is **not sent** with the form."],
+["W3","Choose ONE of several","Radio buttons with the **same name**."],
+["W3","GET vs POST in forms","GET: data in the **URL** (search, can be bookmarked). POST: data in the **body** (passwords, sign-up, files)."],
+["W3","Form that uploads a file","{{method=\"post\" enctype=\"multipart/form-data\"}}"],
+["W3","Required email input with a label","[[<label for=\"email\">Email<\/label>\n<input type=\"email\" id=\"email\"\n  name=\"email\" required>]]"],
+["W4","Specificity order","**inline** > **id** (1,0,0) > **class, :hover** (0,1,0) > **element** (0,0,1). Equal strength: the last rule wins."],
+["W4","content-box total width","width + 2 × padding + 2 × border. (200, 10, 5 = **230px**.)"],
+["W4","border-box total width","Exactly the **width** written; padding and border are inside."],
+["W4","margin vs padding","margin: **outside** the border. padding: **inside**."],
+["W4","justify-content vs align-items","justify-content: **main** axis. align-items: **cross** axis."],
+["W4","Logo left, links right, centered","{{display: flex; justify-content: space-between; align-items: center;}}"],
+["W4","repeat(3, 1fr)","Three **equal-width columns**."],
+["W4","min-width vs max-width media query","{{min-width: 768px}} = 768 **and wider**. {{max-width: 768px}} = 768 **and narrower**."],
+["W4","Phone shows a tiny desktop page","The **viewport** meta tag is missing: {{width=device-width, initial-scale=1.0}}."],
+["W4","Mobile-first","Write the phone style first, then add {{@media (min-width: …)}} for larger screens."],
+["W5","\"10\" + 5 and \"10\" * 5","{{\"105\"}} (joined) and {{50}} (calculated)."],
+["W5","== vs ===","{{==}} converts types first; {{===}} compares **type and value**. \"5\" == 5 true, \"5\" === 5 false."],
+["W5","Changing a const","**TypeError**: Assignment to constant variable."],
+["W5","let outside its block","**ReferenceError**: not defined."],
+["W5","A function without return","Returns **undefined**. Printing is not returning."],
+["W5","for (let i = 0; i <= 5; i++)","Runs **6** times (0 to 5). With {{<}} it runs 5."],
+["W5","case without break","**Falls through** into the next case."],
+["W5","querySelector vs querySelectorAll","First match (or **null**) vs a **list** of all. The list needs {{forEach}} to add listeners."],
+["W5","textContent vs innerHTML","textContent shows **plain text**, so no HTML or script is injected."],
+["W5","event.preventDefault() on submit","Stops the browser from **reloading** so your code handles the form."],
+["W5","Listen for a form submit","[[form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n});]]"],
+["W6","Status families","2xx success · 3xx redirect · **4xx client** mistake · **5xx server** failed."],
+["W6","200, 201, 204","OK · **created** · OK with **no content**."],
+["W6","400, 401, 403, 404","Bad data · **not logged in** · known but **not allowed** · not found."],
+["W6","Does fetch reject on 404?","**No.** It rejects only when there is no response (network). Check {{response.ok}}."],
+["W6","The safe fetch","[[try {\n  const response = await fetch(url);\n  if (!response.ok)\n    throw new Error(response.status);\n  const data = await response.json();\n} catch (error) {\n  console.error(error.message);\n}]]"],
+["W6","Send JSON with fetch","[[await fetch(\"/api/messages\", {\n  method: \"POST\",\n  headers: { \"Content-Type\":\n    \"application/json\" },\n  body: JSON.stringify({ name })\n});]]"],
+["W6","JSON.parse vs JSON.stringify","parse: text → **object**. stringify: object → **text**."],
+["W6","Valid JSON rules","Double quotes on keys and strings; **no trailing comma**."],
+["W6","setTimeout vs setInterval","Once after N ms vs **every** N ms."],
+["W6","Stop a setInterval","{{clearInterval(id)}}, with the id that setInterval returned."],
+["W6","Asynchronous means","The request runs in the background and the page **keeps working**."],
+["W7","What is Node.js?","A **runtime** that runs JavaScript outside the browser, using V8. Not a language, not a framework."],
+["W7","Browser JS vs Node","Browser: DOM, no file access. Node: files, network, processes, **no DOM**."],
+["W7","Export and import a function","{{module.exports = { add };}} then {{const { add } = require(\"./math\");}}"],
+["W7","What does ./ mean in require?","A **local** file in the same folder. Without it, Node looks for a package."],
+["W7","__dirname","The folder of the **current file**."],
+["W7","npm install X / -g / --save-dev","This project / the whole machine / **development only** (nodemon)."],
+["W7","Why can you delete node_modules?","{{npm install}} rebuilds it from **package.json**."],
+["W7","npm run dev","Runs the script named **dev** in package.json, e.g. {{nodemon server.js}}."],
+["W7","params, query, body","{{/products/:id}} → req.params.id · {{?sort=price}} → req.query.sort · JSON body → req.body. Params and query are **strings**."],
+["W7","req.body is undefined","{{app.use(express.json());}} is missing, or comes after the route."],
+["W7","express.static(\"public\")","Sends any file inside **public** without a route."],
+["W7","Smallest Express server","[[const express = require(\"express\");\nconst app = express();\napp.get(\"/\", (req, res) =>\n  res.send(\"Hi\"));\napp.listen(3000);]]"],
+["W7","Why validate again on the server?","The user can **edit or skip** front-end code and call the API directly."],
+["EL","REPL","**R**ead, **E**valuate, **P**rint, **L**oop. Type {{node}} alone."],
+["EL","Module wrapper","Node wraps each file in a function with **exports, require, module, __filename, __dirname**."],
+["EL","Module caching","A file runs **once**, on the first require. Later ones get the stored exports."],
+["EL","^2.2.1 and ~2.2.1","^ same **major** (minor and patch update). ~ same **minor** (patch only)."],
+["EL","Event loop order","**sync → nextTick → promises → timers → I/O → check → close**. Microtasks run between stations."],
+["EL","setImmediate","Runs in the **check** queue, after I/O."],
+["EL","INDEX, SHOW, CREATE, EDIT, DELETE","GET all · GET one · POST · PUT · DELETE."],
+["W8","REST: URL and method","URL = **noun** ({{/todos/7}}). Method = **verb** (DELETE)."],
+["W8","POST /todos: success and error","**201** Created / **400** invalid data."],
+["W8","DELETE /todos/7 twice","First 204 (or 200), then **404**."],
+["W8","PUT vs PATCH","PUT **replaces** the whole resource. PATCH changes **some fields**."],
+["W8","Why Number(req.params.id)?","Params are **strings**; \"7\" === 7 is false."],
+["W8","findIndex returns -1","Not found → **404**."],
+["W8","Middleware has two choices","**Respond**, or call **next()**. Neither: the request hangs."],
+["W8","Error-handling middleware","Four parameters: {{(err, req, res, next)}}, registered **last**."],
+["W8","Order in server.js","logger → express.json() → routes → 404 → error handler."],
+["W8","return res.status(404)…: why return?","To **stop** the function, so it does not respond twice."],
+["W9","Why a database?","An array is lost at every **restart**. A database gives **persistence**."],
+["W9","SQL vs NoSQL","SQL: tables, strict predefined schema. NoSQL: flexible **JSON-like documents**."],
+["W9","Collection and document","A collection is a group of documents; each document gets a unique **_id**."],
+["W9","Where do secrets go?","In **.env**, loaded by dotenv, and .env in **.gitignore**."],
+["W9","Safe startup order","**dotenv → connect → listen**. On failure: log and {{process.exit(1)}}."],
+["W9","Schema vs model","Schema: **describes** fields and types. Model: **find, create, update, delete**."],
+["W9","required, enum, default, trim","Must exist · one of a list · value if missing · removes outer spaces."],
+["W9","{ timestamps: true }","Adds **createdAt** and **updatedAt**."],
+["W9","find vs findById with no match","find: **[]**. findById / findOne: **null**."],
+["W9","{ new: true }","findByIdAndUpdate returns the **updated** document."],
+["W9","All completed, newest first","{{await Todo.find({ completed: true }).sort({ createdAt: -1 });}}"],
+["W9","Create a todo","{{await Todo.create({ title: \"Study\" });}}"],
+["W9","$in, $lt, $gt, $regex","Any of a list · less than · greater than · contains."],
+["W9","ref and populate()","ref: **which model** the id points to. populate: **replaces** the id with the document."],
+["W9","Embed or reference?","Embed: belongs to one parent, small. Reference: **shared or growing** (comments)."],
+["W9","ValidationError, CastError, 11000","**400** · **400** (badly shaped id) · **409** duplicate."]
+];
+
+/* Quiz: [section, question, [correct, wrong, wrong, wrong], why]. Options are shuffled when shown. */
+const QUIZ = [
+["W1","Which happens first when you open a new site?",["DNS lookup","HTTP request","Rendering","Database query"],"The browser needs the IP address first."],
+["W1","Which protocol guarantees ordered delivery?",["TCP","IP","DNS","FTP"],"IP only addresses and routes packets."],
+["W1","urn:isbn:0451450523 is a:",["URN","URL","IP address","Domain name"],"It names a thing without a location."],
+["W1","Which task belongs to the back end?",["Checking a password","A hover colour","A drop-down menu","A page's font"],"Anything secret or trusted runs on the server."],
+["W1","Content-Length: 1256 counts:",["bytes","lines","words","tags"],"It is the size of the body in bytes."],
+["W2","Which tag has no closing tag?",["img","p","li","span"],"img is a void element."],
+["W2","Which URL is relative?",["images/logo.png","https://ecu.edu.eg/a","http://example.com","https://google.com"],"It has no scheme or domain."],
+["W2","Best format for a logo at any size?",["SVG","PNG","JPEG","WebP"],"SVG is vector."],
+["W2","A purely decorative line image should have:",["alt=\"\"","no alt","alt=\"image\"","title=\"line\""],"Screen readers then skip it."],
+["W2","Which list is all inline?",["a, span, strong","p, div, h1","ul, li, a","a, p, span"],"The others contain block elements."],
+["W2","Which element wraps the page's menu links?",["nav","main","header","footer"],"nav is for navigation."],
+["W3","<label for=\"mail\"> needs an input with:",["id=\"mail\"","name=\"mail\"","class=\"mail\"","value=\"mail\""],"for matches the id."],
+["W3","A text field with id=\"city\" and no name. GET form. In the URL:",["it is missing","city=…","id=city","city= (empty)"],"Only fields with a name are sent."],
+["W3","A user can select two radios. Why?",["Different names","No value","No fieldset","No id"],"The same name makes one group."],
+["W3","4 columns; a cell above has rowspan=\"2\". The next row needs:",["3 cells","4 cells","2 cells","5 cells"],"One cell hangs down from above."],
+["W3","Uploading a file needs:",["post + multipart/form-data","get + multipart/form-data","post only","get only"],"Both are required."],
+["W3","Which form should use GET?",["Search","Login","Sign-up","Photo upload"],"It only reads, and the URL can be shared."],
+["W4","#a {blue} and .a.b.c {red}. The colour is:",["blue","red","a mix","black"],"One id beats any number of classes."],
+["W4","width 300, padding 20, border-box. Total:",["300px","340px","260px","320px"],"The padding is inside."],
+["W4","width 250, padding 15, border 5, content-box. Total:",["290px","250px","270px","280px"],"250 + 30 + 10."],
+["W4","Space outside the border:",["margin","padding","gap","border-spacing"],"padding is inside."],
+["W4","Three columns from 768px up:",["@media (min-width: 768px)","@media (max-width: 768px)","@media (width: 768px)","@media (min-height: 768px)"],"min means this size and larger."],
+["W4","In a flex row, vertical centring uses:",["align-items","justify-content","flex-wrap","display"],"Vertical is the cross axis in a row."],
+["W4","Media queries are right, but phones show a tiny page. Missing:",["the viewport meta tag","charset","flex","a larger font"],"Without it the phone draws a desktop-wide page."],
+["W5","\"3\" + 4 and \"3\" * 4:",["34 and 12","7 and 12","34 and 34","7 and 7"],"+ joins, * calculates."],
+["W5","\"5\" === 5 is:",["false","true","undefined","an error"],"The types differ."],
+["W5","const x = 1; x = 2; gives:",["TypeError","2","1","undefined"],"A const cannot be reassigned."],
+["W5","const r = console.log(5); r is:",["undefined","5","null","\"5\""],"console.log returns nothing."],
+["W5","Adding a click listener to querySelectorAll's result:",["TypeError","works on all","works on the first","does nothing"],"A list has no addEventListener."],
+["W5","Safest way to show user text:",["textContent","innerHTML","document.write","outerHTML"],"It is never read as HTML."],
+["W5","total starts at \"\". Adding 1, then 2 gives:",["\"12\"","3","\"3\"","12"],"A string plus numbers joins."],
+["W5","for (let i = 1; i <= 4; i++) runs:",["4 times","5 times","3 times","forever"],"1, 2, 3, 4."],
+["W6","fetch gets a 500 response. The Promise:",["resolves","rejects","never ends","throws a TypeError"],"There was a response; check response.ok."],
+["W6","Which is valid JSON?",["{\"a\": 1}","{a: 1}","{'a': 1}","{\"a\": 1,}"],"Double quotes and no trailing comma."],
+["W6","typeof JSON.stringify({a: 1}):",["\"string\"","\"object\"","\"json\"","\"undefined\""],"It returns text."],
+["W6","Logged in but not allowed:",["403","401","404","400"],"401 is not logged in."],
+["W6","const data = response.json(); data.name is undefined. Why?",["await is missing","the URL is wrong","JSON has no name","fetch failed"],"data is still a Promise."],
+["W6","The body of a JSON POST must be:",["a string","an object","an array","a FormData"],"Use JSON.stringify."],
+["W6","setTimeout(A, 0); B(); The order:",["B, A","A, B","together","only B"],"The timer waits for the normal code."],
+["W7","document.title in a Node script gives:",["ReferenceError","an empty title","null","the file name"],"There is no document in Node."],
+["W7","You cloned a project and node_modules is not there. Run:",["npm install","npm init","npm start","npm audit"],"It reads package.json and installs everything."],
+["W7","GET /items/9?big=1. req.params.id is:",["\"9\"","9","\"1\"","undefined"],"Values from the URL are strings."],
+["W7","nodemon is a:",["devDependency","dependency","built-in module","framework"],"It is only for development."],
+["W7","req.body is undefined in a POST. Add:",["express.json()","express.static()","res.json()","app.listen()"],"It parses the JSON body."],
+["W7","localhost:3000 says Cannot GET / but the API works. Missing:",["express.static","express.json","res.json","module.exports"],"Nothing sends index.html."],
+["W7","require(\"math\") for your own math.js fails because:",["./ is missing",".js is missing","it needs npm","it needs export"],"Without ./ Node looks for a package."],
+["EL","log A, setTimeout B, nextTick C, log D prints:",["A D C B","A B C D","A C D B","A D B C"],"Sync, then nextTick, then the timer."],
+["EL","Which runs first?",["process.nextTick","Promise.then","setTimeout","setImmediate"],"nextTick is before promises."],
+["EL","A file is required 3 times. Its top-level log prints:",["once","3 times","never","twice"],"Modules are cached."],
+["EL","\"^4.19.2\" will not install:",["5.0.0","4.20.0","4.19.9","4.21.1"],"The major must stay 4."],
+["EL","What blocks a Node server?",["a long calculation loop","many waiting requests","a slow database","a 5-second timer"],"It occupies the only thread."],
+["W8","RESTful way to delete todo 7:",["DELETE /todos/7","POST /todos/delete/7","GET /deleteTodo?id=7","DELETE /deleteTodo/7"],"The verb is the method."],
+["W8","POST with an empty title:",["400","404","201","500"],"The data is invalid."],
+["W8","PATCH /todos/99, no such id:",["404","400","201","409"],"The resource is not there."],
+["W8","A logger prints but never calls next(). The client:",["waits forever","gets 404","gets 500","gets the todos"],"There is no response."],
+["W8","An error handler has how many parameters?",["4","3","2","1"],"err, req, res, next."],
+["W8","Where does the 404 middleware go?",["after the routes","before the routes","after the error handler","inside each route"],"It matches everything that was not answered."],
+["W8","PUT /users/3 with only a name. The old email:",["is lost","stays","causes 404","is doubled"],"PUT replaces the whole resource."],
+["W8","Who should create the new todo's id?",["the server","the client","the browser","express.json()"],"So that it is always unique."],
+["W9","Todo.find() with no match returns:",["[]","null","undefined","a 404"],"find always returns an array."],
+["W9","Todo.findById(id) with no match returns:",["null","[]","undefined","CastError"],"One document or null."],
+["W9","GET /todos/abc causes:",["CastError, 400","ValidationError, 400","11000, 409","null, 404"],"abc is not a valid ObjectId."],
+["W9","A repeated unique email:",["409","400","404","500"],"Code 11000."],
+["W9","The right startup order:",["dotenv, connect, listen","listen, connect, dotenv","connect, dotenv, listen","dotenv, listen, connect"],"No requests before the database is ready."],
+["W9","The updated document is returned with:",["{ new: true }","{ timestamps: true }","{ required: true }","{ unique: true }"],"The default returns the old one."],
+["W9","Newest first:",["sort({ createdAt: -1 })","sort({ createdAt: 1 })","limit(-1)","select(\"new\")"],"-1 is descending."],
+["W9","A post's thousands of comments should be:",["referenced","embedded","in .env","in an array in Node"],"They grow without limit."],
+["W9","owner comes back as an id only. Add:",["populate(\"owner\")","select(\"owner\")","sort(\"owner\")","ref(\"owner\")"],"populate replaces the id with the document."],
+["W9","Page 3, ten per page:",["skip(20).limit(10)","skip(30).limit(10)","skip(3).limit(10)","limit(30)"],"Skip two pages."],
+["W9","Which rule rejects a value?",["enum","default","trim","timestamps"],"The others change or add values."]
+];
+
+/* ---------------- engine ---------------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const md = s => esc(s).replace(/\[\[([\s\S]*?)\]\]/g,(m,c)=>`<pre>${c}</pre>`).replace(/\{\{([\s\S]*?)\}\}(?!\})/g,(m,c)=>`<code>${c}</code>`)
+  .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const plain = s => esc(s);
+const store = {get(k,d){try{const v=localStorage.getItem("webffc_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("webffc_"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $ = id => document.getElementById(id);
+
+let week = store.get("week","all"), tab = store.get("tab","cards");
+let known = new Set(store.get("known",[]));
+const cardId = c => CARDS.indexOf(c);
+
+/* theme */
+const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+applyTheme(store.get("theme",null));
+$("theme").onclick = () => { const dark = matchMedia("(prefers-color-scheme: dark)").matches; const cur = document.documentElement.dataset.theme || (dark?"dark":"light"); const n = cur==="dark"?"light":"dark"; applyTheme(n); store.set("theme",n); };
+
+/* week chips */
+function renderChips(){
+  const opts=[["all","Everything"],...Object.keys(W).map(k=>[k,W[k]])];
+  $("weeks").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${String(week)===v?" on":""}" data-w="${v}">${l}</button>`).join("");
+  $("weeks").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{week=b.dataset.w;store.set("week",week);renderChips();newDeck();newQuiz();});
+}
+const inWeek = w => week==="all" || String(w)===String(week);
+
+/* tabs */
+function showTab(t){tab=t;store.set("tab",t);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("cards").classList.toggle("hide",t!=="cards");$("quiz").classList.toggle("hide",t!=="quiz");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ---------- flashcards ---------- */
+let deck=[], flipped=false, seen=0;
+function pool(){return CARDS.filter(c=>inWeek(c[0]))}
+function newDeck(doShuffle=true){
+  const hide=$("hideKnown").checked;
+  deck=pool().filter(c=>!hide||!known.has(cardId(c)));
+  if(doShuffle) deck=shuffle(deck);
+  flipped=false; seen=0; renderCard();
+}
+function renderCard(){
+  const all=pool(), k=all.filter(c=>known.has(cardId(c))).length;
+  $("cKnown").textContent=`Known: ${k} / ${all.length}`;
+  $("cBar").style.width=(all.length?100*k/all.length:0)+"%";
+  if(!deck.length){
+    $("cMeta").textContent="Deck finished";
+    $("cArea").innerHTML=`<div class="flash" style="cursor:default"><div class="front">${k===all.length?"You know every card in this set.":"Deck finished."}</div><p class="muted">Cards you marked “Got it” are hidden while “Hide cards I know” is on.</p><div class="row"><button class="btn primary" id="again2" type="button">Study all cards again</button></div></div>`;
+    $("again2").onclick=()=>{$("hideKnown").checked=false;newDeck();};
+    return;
+  }
+  const c=deck[0];
+  $("cMeta").textContent=`${deck.length} card${deck.length>1?"s":""} left in this round`;
+  $("cArea").innerHTML=`<div class="flash" id="fc" role="button" tabindex="0" aria-label="Flip card"><span class="tag">${W[c[0]]}</span>
+    <div class="front">${md(c[1])}</div>
+    ${flipped?`<div class="back">${md(c[2])}</div>`:`<div class="hint">Think of the answer, then tap to flip.</div>`}</div>
+    <div class="row grow">${flipped?`<button class="btn bad" id="bAgain" type="button">Again</button><button class="btn ok" id="bGot" type="button">Got it</button>`:`<button class="btn primary" id="bFlip" type="button">Show answer</button>`}</div>`;
+  $("fc").onclick=flip;
+  if(flipped){$("bAgain").onclick=again;$("bGot").onclick=got;} else $("bFlip").onclick=flip;
+}
+function flip(){flipped=!flipped;renderCard();}
+function again(){const c=deck.shift();const pos=Math.min(deck.length,3+Math.floor(Math.random()*4));deck.splice(pos,0,c);flipped=false;renderCard();}
+function got(){const c=deck.shift();known.add(cardId(c));store.set("known",[...known]);flipped=false;renderCard();}
+$("shuffle").onclick=()=>newDeck(true);
+$("resetCards").onclick=()=>{if(confirm("Forget which cards you marked as known?")){known=new Set();store.set("known",[]);newDeck();}};
+$("hideKnown").onchange=()=>newDeck();
+document.addEventListener("keydown",e=>{
+  if(tab!=="cards"||!deck.length||e.target.tagName==="INPUT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="ArrowLeft"||e.key==="1"))again();
+  else if(flipped&&(e.key==="ArrowRight"||e.key==="2"))got();
+});
+
+/* ---------- quiz ---------- */
+let qs=[], qi=0, answers=[];
+function newQuiz(list){
+  const src=list||QUIZ.filter(q=>inWeek(q[0]));
+  qs=shuffle(src).map(q=>({q,order:shuffle([0,1,2,3])}));
+  qi=0; answers=[]; renderQuiz();
+}
+function renderQuiz(){
+  if(!qs.length){$("qArea").innerHTML=`<p class="muted">No questions for this filter.</p>`;return;}
+  if(qi>=qs.length) return renderResults();
+  const {q,order}=qs[qi], done=answers[qi]!==undefined;
+  const right=answers.filter(a=>a.ok).length;
+  $("qArea").innerHTML=`<div class="meta"><span>Question ${qi+1} of ${qs.length} · ${W[q[0]]}</span><span>Score: ${right} / ${answers.length}</span></div>
+   <div class="bar"><i style="width:${100*qi/qs.length}%"></i></div>
+   <div class="q"><div class="qt">${plain(q[1])}</div><div class="opts">${order.map(j=>{
+     let cls=""; if(done){ if(j===0) cls=" right"; else if(answers[qi].pick===j) cls=" wrong"; }
+     return `<button type="button" class="opt${cls}" data-j="${j}"${done?" disabled":""}>${plain(q[2][j])}</button>`;}).join("")}</div>
+   ${done?`<div class="why"><b>${answers[qi].ok?"Correct.":"Not quite. Answer: "+plain(q[2][0])}</b>${plain(q[3])}</div>
+     <div class="row" style="margin-top:12px"><button class="btn primary" id="qNext" type="button">${qi+1<qs.length?"Next question":"See results"}</button></div>`:""}</div>
+   <div class="row"><button class="btn" id="qRestart" type="button">Restart quiz</button></div>`;
+  $("qArea").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;answers[qi]={pick:j,ok:j===0};renderQuiz();});
+  if(done) $("qNext").onclick=()=>{qi++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});};
+  $("qRestart").onclick=()=>newQuiz();
+}
+function renderResults(){
+  const right=answers.filter(a=>a.ok).length, pct=Math.round(100*right/qs.length);
+  const byW={}; qs.forEach((x,i)=>{const w=x.q[0];byW[w]=byW[w]||[0,0];byW[w][1]++;if(answers[i].ok)byW[w][0]++;});
+  const wrong=qs.filter((x,i)=>!answers[i].ok);
+  const hist=store.get("best",{}); const key=String(week); if(!hist[key]||pct>hist[key]){hist[key]=pct;store.set("best",hist);}
+  $("qArea").innerHTML=`<div class="q"><div class="muted">Your score</div><div class="score">${right} / ${qs.length} (${pct}%)</div>
+   <table><tr><th>Section</th><th>Correct</th></tr>${Object.keys(byW).sort().map(w=>`<tr><td>${W[w]}</td><td>${byW[w][0]} / ${byW[w][1]}</td></tr>`).join("")}</table>
+   <div class="row">${wrong.length?`<button class="btn primary" id="qRetry" type="button">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" id="qAll" type="button">New quiz</button></div></div>
+   ${wrong.length?`<h3>Review your mistakes</h3>`+wrong.map(x=>`<div class="review"><b>${plain(x.q[1])}</b><br>Answer: ${plain(x.q[2][0])}<br><span class="muted">${plain(x.q[3])}</span></div>`).join(""):`<p>Perfect score.</p>`}`;
+  if(wrong.length) $("qRetry").onclick=()=>newQuiz(wrong.map(x=>x.q));
+  $("qAll").onclick=()=>newQuiz();
+}
+
+renderChips(); showTab(tab); newDeck(); newQuiz();
+</script>
+</body>
+</html>

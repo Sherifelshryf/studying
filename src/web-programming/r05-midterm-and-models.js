@@ -267,7 +267,7 @@ const FN=[["p1","كام ملف بتكتبه في كل model؟","How many files d
 ["p4","الـ Product محتاج حقل:","The Product app needs the field:",["genre","country","availability","university"],2,"[[in stock / out of stock]].","in stock / out of stock."],
 ["p5","السيرفر بيرد بس الـ app.listen ناقصة. لما تشغل node server.js:","app.listen is missing. When you run node server.js:",["البرنامج بيخلص على طول|The program ends at once","بيشتغل على 80|It runs on port 80","بيفتح المتصفح|It opens the browser","بيطلع 404|It gives 404"],0,"مفيش حاجة مستنية.","Nothing is waiting."],
 ["p6","صورة لوجو الجامعة في الصفحة. alt:","The university's logo on the page. alt:",["alt=\"\"","من غير alt|no alt","alt=\"image\"","alt=\"ECU logo\""],3,"ليها معنى.","It has meaning."],
-["p6","جدول 5 أعمدة وخلية colspan=\"3\" في الصف. باقي كام td؟","A 5-column table has a colspan=\"3\" cell in the row. How many td remain?",["1","2","3","5"],1,"5 − 3.","5 − 3."],
+["p6","جدول 5 أعمدة وخلية colspan=\"3\" في الصف. باقي كام td؟","A 5-column table has a colspan=\"3\" cell in the row. How many td remain?",["1","2","3","5"],1,IC("5 - 3"),"5 − 3."],
 ["p7","\"5\" == 5 و \"5\" === 5:","\"5\" == 5 and \"5\" === 5:",["true, false","false, true","true, true","false, false"],0,"زي سؤال 3.","As in question 3."]];
 const pk=(s,i)=>{const a=s.split("|");return a.length>1?a[i]:s;};
 FN[4][5]="تتأكد قبل ما تحول.";
