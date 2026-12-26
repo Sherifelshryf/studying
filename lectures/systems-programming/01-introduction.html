@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems Programming - Lecture 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#ffffff;--surface-2:#f0f0ee;--text:#1c1c1a;--muted:#6b6b66;--line:#e0e0db;
+  --accent:#4f46c9;--accent-soft:#eceafb;--ok:#17795e;--ok-soft:#e3f3ee;--warn:#9a5b12;--warn-soft:#fbf0e2;
+  --bad:#b03030;--bad-soft:#fbe9e9;--link-soft:#e7f1f7;--link-ink:#1c5d80;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+    --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+    --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131316;--surface:#1b1b20;--surface-2:#232329;--text:#ececf0;--muted:#9d9da8;--line:#2f2f37;
+  --accent:#9c93ff;--accent-soft:#272343;--ok:#5fd3ad;--ok-soft:#14302a;--warn:#e8b069;--warn-soft:#332616;
+  --bad:#f08a8a;--bad-soft:#381d1d;--link-soft:#172b36;--link-ink:#8ec8e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.85}
+html[lang="en"] body{font-family:'Inter',system-ui,'Segoe UI',sans-serif;line-height:1.7}
+.en,code{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:.92em;font-variant-ligatures:none}
+.en{font-weight:500;color:var(--accent)}
+table.mat{width:auto;margin:6px 0;font-family:var(--mono,monospace)}table.mat td{padding:3px 9px;text-align:center;min-width:2.2em}
+.qt{direction:ltr;unicode-bidi:isolate;font-style:italic}.qt::before{content:"\201C"}.qt::after{content:"\201D"}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--text)}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.6;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.katex{direction:ltr;unicode-bidi:isolate}
+:not(.katex-display)>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;position:relative}
+.katex{position:relative}
+
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;margin-inline-end:auto;line-height:1.3;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.brand a{color:var(--muted);text-decoration:none;font-weight:500}
+.brand a:hover{color:var(--accent)}
+.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.lang{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.on{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.icon{padding:8px 11px;min-width:40px}
+.progress-wrap{height:4px;background:var(--surface-2)}
+.progress{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 16px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav.toc{position:sticky;top:78px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 110px);overflow:auto}
+nav.toc summary{font-size:.78rem;color:var(--muted);margin:4px 6px 10px;letter-spacing:.02em;font-weight:700;list-style:none;cursor:default}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px;font-size:.84rem;line-height:1.5}
+nav.toc a:hover{background:var(--surface-2)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.locked{color:var(--muted);opacity:.6}
+nav.toc .num{font-size:.72rem;color:var(--muted);min-width:1.2em}
+nav.toc a.done .num::after{content:" ✓";color:var(--ok)}
+
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;scroll-margin-top:86px}
+section.part.locked{opacity:.55}
+.part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:.72rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:99px;font-weight:700}
+h1{font-size:1.9rem;line-height:1.35;margin:.1em 0 .5em}
+h2.part-title{font-size:1.35rem;margin:.15em 0 .7em;line-height:1.45}
+h3{font-size:1rem;margin:1.6em 0 .4em;color:var(--muted);font-weight:700}
+p{margin:.7em 0}
+ul,ol{margin:.6em 0;padding-inline-start:1.3em}
+li{margin:.35em 0}
+[dir=rtl] li[data-bd]{margin-left:1.3em}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.box .lbl{font-weight:800;font-size:.82rem;display:block;margin-bottom:4px}
+.idea{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.idea .lbl{color:var(--accent)}
+.ex{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.ex .lbl{color:var(--ok)}
+.mistake{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.mistake .lbl{color:var(--warn)}
+.linkback{background:var(--link-soft);border-color:color-mix(in srgb,var(--link-ink) 25%,transparent)}
+.linkback .lbl{color:var(--link-ink)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+figure.fig{margin:16px 0;text-align:center}
+figure.fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.quiz{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.q-text{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:.93rem;cursor:pointer;line-height:1.6}
+.q-text,.opt,.drill,.why,.box{overflow-wrap:anywhere;min-width:0}
+:not(pre)>code{overflow-wrap:anywhere}
+.fig svg{direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.picked{outline:2px solid var(--accent)}
+[dir=rtl] .opt[data-bd]{text-align:right}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:11px;font-size:.92rem;padding:11px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.feedback.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.feedback a{color:inherit;font-weight:700}
+.next-btn{margin-top:12px;display:none}
+.next-btn.show{display:inline-block}
+
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 10px;color:var(--muted);font-size:.92rem;text-align:center}
+.lock svg{opacity:.5}
+
+.drill{display:grid;gap:10px;margin-top:10px}
+.drill-row{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.drill-row p{margin:0 0 9px;font-size:.93rem}
+.drill-btns{display:flex;gap:8px;flex-wrap:wrap}
+.drill-btns button{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 16px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.drill-btns button:disabled{cursor:default}
+.drill-btns button.right{background:var(--ok-soft);border-color:var(--ok)}
+.drill-btns button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.drill-note{font-size:.85rem;color:var(--muted);margin-top:7px;display:none}
+.drill-note.show{display:block}
+
+#final .q-block{border-bottom:1px solid var(--line);padding:16px 0}
+#final .q-block:last-of-type{border-bottom:none}
+.score{font-size:1.05rem;font-weight:700;margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2);display:none}
+.score.show{display:block}
+.final-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ol.keypoints{padding-inline-start:1.5em}
+ol.keypoints li{margin:.5em 0}
+
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .layout{grid-template-columns:minmax(0,1fr);padding:16px 16px 60px;gap:16px}
+  nav.toc{position:static;max-height:none}
+  nav.toc summary{cursor:pointer;margin:2px 4px;font-size:.88rem;color:var(--text)}
+  nav.toc summary::after{content:" ▾";color:var(--muted)}
+  nav.toc details[open] summary{margin-bottom:10px}
+  section.part{padding:18px 16px}
+  h1{font-size:1.5rem}
+  h2.part-title{font-size:1.18rem}
+  .brand{width:100%}
+  .btn{padding:7px 11px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" id="brand"></div>
+    <button class="btn lang" id="langBtn" type="button"></button>
+    <button class="btn" id="reviewBtn" type="button"></button>
+    <button class="btn" id="resetBtn" type="button"></button>
+    <button class="btn icon" id="themeBtn" type="button"></button>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc"><details id="tocDetails" open><summary id="tocTitle"></summary><div id="tocList"></div></details></nav>
+  <main>
+    <section class="part" id="intro"></section>
+    <div id="parts"></div>
+    <section class="part" id="final"></section>
+    <section class="part" id="summary"></section>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<script>
+/* ============ محتوى المحاضرة / lecture content (generated from src/) ============ */
+/* Systems Programming (CSC4041) · Lecture 1 · Introduction to System Programming. Source: Lect_1.pptx (23 slides). */
+const EX=o=>typeof o==="string"?o.replace(/\[\[(.+?)\]\]/g,'<span class="en" dir="ltr">$1</span>'):Array.isArray(o)?o.map(EX):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,EX(v)])):o;
+const FG=(s,c)=>`<figure class="fig">${s}<figcaption>${c}</figcaption></figure>`;
+const TB=(h,r)=>`<table${/[\u0600-\u06ff]/.test(JSON.stringify([h,r]))?"":' dir="ltr"'}><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const CRS={ar:"Systems Programming",en:"Systems Programming"};
+const META=(n,topic,src)=>({
+ ar:{title:"مذاكرة Systems Programming · "+n,sub:topic+" · CSC4041 · شرح بالعامية والمصطلحات بالإنجليزي",foot:'المحتوى مأخوذ من [['+src+']] (ECU)، والإضافات مكتوب جنبها إنها إضافية.'},
+ en:{title:"Systems Programming · "+n,sub:topic+" · CSC4041 · study guide",foot:"Content comes from "+src+" (ECU); anything extra is marked."}});
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PC=s=>`<pre dir="ltr"><code>${escH(s)}</code></pre>`;
+const IC=s=>`<code dir="ltr">${escH(s)}</code>`;
+const P=s=>`<p>${s}</p>`;
+const H3=s=>`<h3>${s}</h3>`;
+const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const OL=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const DR=k=>`<div class="drill" data-drill="${k}"></div>`;
+/* flow diagram: rows of boxes joined by arrows; "a|b" breaks a line; a leading * highlights the box, a trailing ~ drops the arrow after it */
+let flN=0;
+const FL=(rows,label,bw=132)=>{const bh=48,gx=30,gy=34,n=Math.max(...rows.map(r=>r.length)),w=n*bw+(n-1)*gx+8,h=rows.length*bh+(rows.length-1)*gy+8,id="fl"+(++flN);let s="";
+ rows.forEach((r,j)=>{const x0=(w-(r.length*bw+(r.length-1)*gx))/2,y=4+j*(bh+gy);
+  r.forEach((t,i)=>{const nx=t.endsWith("~");if(nx)t=t.slice(0,-1);const hi=t[0]==="*",x=x0+i*(bw+gx),ls=(hi?t.slice(1):t).split("|");
+   s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${hi?"var(--accent-soft)":"none"}" stroke="${hi?"var(--accent)":"currentColor"}" stroke-width="${hi?1.8:1}"/>`+ls.map((l,k)=>`<text x="${x+bw/2}" y="${y+bh/2+4+(k-(ls.length-1)/2)*15}" text-anchor="middle" font-size="12" ${k===0?'font-weight="600"':""} fill="currentColor">${escH(l)}</text>`).join("");
+   if(i<r.length-1&&!nx)s+=`<path d="M${x+bw+3} ${y+bh/2}h${gx-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+  if(j<rows.length-1)s+=`<path d="M${w/2} ${y+bh+3}v${gy-8}" stroke="currentColor" fill="none" marker-end="url(#${id})"/>`;});
+ return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="${w}" style="min-width:${Math.min(w,560)}px;max-width:100%;height:auto" role="img" aria-label="${escH(label)}" direction="ltr"><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${s}</svg></div>`;};
+const pk=(s,i)=>{const a=String(s).split("|");return a.length>1?a[i]:s;};
+/* final questions: [part, ar, en, ["same" or "ar|en"], correct, why ar, why en] */
+const FQ=F=>({ar:F.map(([p,a,,o,c,w])=>({text:a,opts:o.map(x=>pk(x,0)),correct:c,part:p,why:w})),en:F.map(([p,,e,o,c,,w])=>({text:e,opts:o.map(x=>pk(x,1)),correct:c,part:p,why:w}))});
+/* drill rows: [ar, en, answer, why ar, why en] */
+const DQ=(choices,R)=>({choices,ar:R.map(([a,,v,w])=>({t:a,a:v,why:w})),en:R.map(([,e,v,,w])=>({t:e,a:v,why:w}))});
+const AR=[],EN=[];
+/* one part: [title, idea, body, example, mistake, linkback, question, options, why] in Arabic then English, then the index of the right option */
+const PT=(ar,en,correct)=>{const id="p"+(AR.length+1),f=a=>({id,title:a[0],idea:a[1],body:a[2],example:a[3],mistake:a[4],linkback:a[5],q:{text:a[6],opts:a[7],correct,why:a[8]}});AR.push(f(ar));EN.push(f(en));};
+/* tree: node = [label, child, child, …]; "a|b" breaks the label, a leading * highlights it */
+const TR=(root,label,bw=92)=>{const gx=12,bh=36,gy=30;let nx=0,mx=0,s="";
+ const lay=(n,d)=>{mx=Math.max(mx,d);const k=n.slice(1).map(c=>lay(c,d+1));const x=k.length?(k[0].x+k[k.length-1].x)/2:nx++*(bw+gx);return {t:n[0],d,x,k};};
+ const r=lay(root,0),w=nx*(bw+gx)-gx+8,h=(mx+1)*bh+mx*gy+8;
+ const dr=n=>{const x=n.x+4,y=4+n.d*(bh+gy),hi=n.t[0]==="*",ls=(hi?n.t.slice(1):n.t).split("|");
+  n.k.forEach(c=>{s+=`<path d="M${x+bw/2} ${y+bh}L${c.x+4+bw/2} ${y+bh+gy}" stroke="currentColor" fill="none"/>`;});
+  s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="7" fill="${hi?"var(--accent-soft)":"none"}" stroke="${hi?"var(--accent)":"currentColor"}" stroke-width="${hi?1.8:1}"/>`+ls.map((l,i)=>`<text x="${x+bw/2}" y="${y+bh/2+4+(i-(ls.length-1)/2)*13}" text-anchor="middle" font-size="11.5" ${i===0?'font-weight="600"':""} fill="currentColor">${escH(l)}</text>`).join("");n.k.forEach(dr);};dr(r);
+ return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="${w}" style="min-width:${Math.min(w,540)}px;max-width:100%;height:auto" role="img" aria-label="${escH(label)}" direction="ltr">${s}</svg></div>`;};
+/* vertical stack of boxes: [name, note, highlight?] */
+const VS=(rows,label,top,bot)=>{const w=430,bh=38;let s="",y=22;if(top)s+=`<text x="4" y="14" font-size="11.5" fill="currentColor">${escH(top)}</text>`;
+ rows.forEach(([n,t,hi])=>{s+=`<rect x="4" y="${y}" width="${w-8}" height="${bh-4}" rx="6" fill="${hi?"var(--accent-soft)":"none"}" stroke="${hi?"var(--accent)":"currentColor"}" ${n?"":'stroke-dasharray="4 4"'}/><text x="16" y="${y+22}" font-size="13" font-weight="700" fill="currentColor">${escH(n)}</text><text x="${w-14}" y="${y+22}" text-anchor="end" font-size="12" fill="currentColor">${escH(t)}</text>`;y+=bh;});
+ if(bot)s+=`<text x="4" y="${y+12}" font-size="11.5" fill="currentColor">${escH(bot)}</text>`;
+ return `<svg viewBox="0 0 ${w} ${y+18}" width="${w}" style="max-width:100%;height:auto" role="img" aria-label="${escH(label)}" direction="ltr">${s}</svg>`;};
+PT(["الـ System Programming يعني إيه","برمجة بتدير الهاردوير وتستخدمه مباشرة وبكفاءة.",P("تعريف السلايد:")+P("[[System programming is the development of software that directly manages and utilizes computer hardware resources efficiently.]]")+UL(["الموارد: [[CPU, memory, I/O devices]] وغيرها.","محتاجة [[hardware awareness]]: تبقى فاهم الجهاز نفسه.","ليه الكفاءة مهمة؟ يا إما البرنامج نفسه [[performance-critical]]، يا إما تحسين صغير بيوفر وقت وفلوس كتير."]),
+"عامل توصيل عادي بيمشي بالـ [[GPS]]. اللي حافظ المدينة عارف أنهي شارع بيقفل الساعة 3. الاتنين بيوصلوا، بس التاني بيوفر بنزين كل يوم.",
+"مش معناها \"برمجة أنظمة الشركات\". الموقع بتاع البنك [[application]]، حتى لو كبير جداً.",
+"دي أول محاضرة. كل اللي بعدها تفصيل للجملة دي: [[compiler]]، [[memory]]، [[threads]]، [[files]].",
+"أنهي سبب بيخلي الكفاءة مهمة في البرامج دي بالذات؟",["عشان شكل البرنامج يبقى أحسن","عشان المستخدم يفهم الكود","تحسين بسيط بيتكرر كتير فيوفر وقت أو فلوس","عشان الكود يبقى أقصر"],"البرامج دي شغالة تحت كل حاجة، فأي توفير صغير بيتضرب في عدد مرات التشغيل."],
+["What system programming is","Programming that manages and uses the hardware directly and efficiently.",P("The slide's definition:")+P("System programming is the development of software that directly manages and utilizes computer hardware resources efficiently.")+UL(["The resources: CPU, memory, I/O devices and others.","It needs hardware awareness: you must understand the machine itself.","Why does efficiency matter? Either the software is performance-critical, or a small improvement saves a lot of time or money."]),
+"An ordinary courier follows the GPS. One who knows the city knows which street jams at 3 pm. Both arrive, but the second saves petrol every day.",
+"It does not mean \"programming company systems\". A bank's website is an application, however large it is.",
+"This is the first lecture. Everything after it details this one sentence: compiler, memory, threads, files.",
+"Which reason makes efficiency matter in this kind of software?",["The program looks better","The user understands the code","A small gain repeated many times saves time or money","The code becomes shorter"],"This software runs beneath everything, so a small saving is multiplied by every run."],2);
+
+const VOC=TB(["Word","Meaning"],[["Program","Instructions in computer memory to make it do something"],["Programmer","Person who writes instructions to make the computer perform a task"],["Programming","A process of problem solving"],["Computer","Programmable machine designed to follow instructions"]]);
+PT(["ليه بنبرمج أصلاً","من غير مبرمجين مفيش برامج، ومن غير برامج الكمبيوتر مش بيعمل حاجة.",VOC+P("لاحظ تعريف [[Programming]]: حل مشاكل، مش كتابة كود. الكود آخر خطوة."),
+"مكنة قهوة من غير زراير مبرمجة = صندوق حديد.",
+"سؤال \"[[What is programming?]]\" إجابته [[a process of problem solving]]. ماتكتبش \"كتابة كود\" بس.",
+"الأربع كلمات دول جايين في [[Sheet 1]] أسئلة [[11]] و [[12]].",
+"الجهاز شغال والكهربا واصلة ومفيش عليه أي برنامج. يقدر يعمل إيه؟",["ولا حاجة مفيدة","يفتح الملفات بس","يحسب عمليات بسيطة","يتصل بالنت"],"الجهاز بينفذ تعليمات، ومفيش تعليمات."],
+["Why we program at all","Without programmers there are no programs, and without programs a computer cannot do anything.",VOC+P("Notice the definition of programming: problem solving, not writing code. Code is the last step."),
+"A coffee machine with no programmed buttons is a metal box.",
+"The answer to \"What is programming?\" is a process of problem solving. Do not write only \"writing code\".",
+"These four words are Sheet 1 questions 11 and 12.",
+"A machine is on, has power, and has no program at all. What can it do?",["Nothing useful","Only open files","Simple arithmetic","Connect to the internet"],"It follows instructions, and there are none."],0);
+
+const HWT=TB(["Category","Job","Example"],[["CPU","Executes the instructions","Intel, ARM"],["Main memory (RAM)","Holds running programs and their data","8 GB RAM"],["Secondary storage","Keeps data when the power is off","SSD, hard disk"],["Input devices","Send data in","Keyboard, mouse"],["Output devices","Show results","Screen, printer"]]);
+PT(["مكونات الـ Hardware","خمس مجموعات: [[CPU]]، ذاكرة، تخزين، إدخال، وإخراج.",P("أي نظام كمبيوتر = [[hardware]] + [[software]]. والهاردوير خمس فئات في السلايد (الوظيفة والمثال إضافة للتوضيح):")+HWT+P("شكل [[1-2]] في السلايد: الـ [[CPU]] والـ [[main memory]] في النص، والإدخال من ناحية والإخراج من الناحية التانية، والتخزين تحت."),
+"مطبخ: الشيف ([[CPU]])، الرخامة قدامه ([[RAM]])، المخزن ([[storage]])، شباك الطلبات ([[input]])، وشباك التسليم ([[output]]).",
+"[[RAM]] بتفضى لما الكهربا تقطع. الهارد لأ. كلمة [[memory]] لوحدها غالباً قصدهم بيها الـ [[RAM]].",
+"محاضرة [[4]] كلها عن السطر التاني في الجدول.",
+"فتحت ملف Word وعدلت ومحفظتش، والكهربا قطعت. التعديل كان فين؟",["في الـ SSD","في الـ CPU بس","في الـ RAM","في الشاشة"],"الـ [[RAM]] مؤقتة، والحفظ بينقل للتخزين."],
+["Hardware components","Five groups: CPU, memory, storage, input and output.",P("Any computer system = hardware + software. The hardware falls into five categories on the slide (the job and example columns are added to explain):")+HWT+P("Figure 1-2 on the slide: the CPU and main memory sit in the middle, input on one side, output on the other, storage below."),
+"A kitchen: the chef (CPU), the worktop (RAM), the storeroom (storage), the order window (input) and the serving window (output).",
+"RAM is emptied when the power goes. A disk is not. \"Memory\" on its own usually means RAM.",
+"Lecture 4 is entirely about the second row.",
+"You edited a Word file, did not save, and the power failed. Where were the edits?",["On the SSD","Only in the CPU","In RAM","On the screen"],"RAM is temporary; saving moves the data to storage."],2);
+
+const SAT=TB(["","System software","Application software"],[["Used for","Operating the computer hardware","A specific user task"],["Installed","When the operating system is installed","According to the user's needs"],["User interaction","In general none; works in the background","The user interacts with it"],["Runs alone?","Yes, it provides the platform","No, it needs system software"],["Examples","Compiler, assembler, debugger, driver","Word processor, browser, media player"]]);
+PT(["الـ System Software والـ Application Software","[[Application]] بيخدم المستخدم. [[System]] بيخدم الجهاز والبرامج.",FG(FL([["Users","*Application|software","*Operating +|systems software","Hardware"]],"Layers from users to hardware",126),"المستخدم مش بيوصل للهاردوير غير عن طريق الطبقتين")+SAT+P("الـ [[application]] بيطلب، والـ [[system software]] هو اللي بيوجه الهاردوير ينفذ.")+H3("صنف")+DR("sw"),
+"في المطعم: الجرسون ([[application]]) بيتعامل معاك. الكهربا والغاز والتهوية ([[system]]) محدش بيشوفهم بس من غيرهم مفيش أكل.",
+"الـ [[compiler]] بيستخدمه المبرمج بإيده، ومع ذلك هو [[system software]]. المقياس: بيخدم مين؟ مش مين بيشغله.",
+"الجزء اللي فات كان الهاردوير، وده النص التاني من المعادلة.",
+"أنهي واحد منهم System software؟",["متصفح","تعريف كارت الشاشة","لعبة","برنامج محاسبة"],"الـ [[driver]] بيتحكم في هاردوير."],
+["System software and application software","Application software serves the user. System software serves the machine and other programs.",FG(FL([["Users","*Application|software","*Operating +|systems software","Hardware"]],"Layers from users to hardware",126),"The user reaches the hardware only through the two layers")+SAT+P("The application asks, and system software directs the hardware to do it.")+H3("Sort them")+DR("sw"),
+"In a restaurant the waiter (application) deals with you. Electricity, gas and ventilation (system) go unseen, but without them there is no food.",
+"A programmer runs the compiler by hand, yet it is system software. The test is whom it serves, not who starts it.",
+"The last part was hardware; this is the other half of the equation.",
+"Which of these is system software?",["A browser","A graphics card driver","A game","An accounting program"],"A driver controls hardware."],1);
+
+const SPT=TB(["","System programming","Application programming"],[["Produces","Assemblers, compilers, editors","Information systems, MS Word"],["Debugging","Difficult","Not difficult"],["Fault fixing","Not easy, but reliable","Easy and reliable"],["Builds","Operating system, DBMS","Website, video games"],["Effect","Makes the machine do work","Makes the system program do work"]]);
+PT(["الـ System Programming والـ Application Programming","نفس المقارنة، بس عن الكتابة نفسها مش عن البرنامج الجاهز.",SPT+P("في صف [[4]] السلايد كاتب إن مبرمج الـ [[system]] \"بيستخدمها عشان يبني [[application]]\" والمثال [[Operating System, DBMS]]. المقصود إنه بيبني الحاجة اللي البرامج بتقوم عليها."),
+"غلطة في لعبة: اللعبة تقفل. غلطة في [[kernel]]: الجهاز كله يقف. عشان كده الـ [[debugging]] أصعب.",
+"جدولين شبه بعض: واحد عن [[software]] (الناتج) وواحد عن [[programming]] (الشغل). اقرا رأس السؤال كويس.",
+"الجدول اللي فات قارن البرامج، وده بيقارن كتابتها.",
+"ليه الـ debugging أصعب في الـ system programming؟ (تفسير منطقي)",["لأن الكود دايماً أطول","لأن الغلطة ممكن توقف النظام اللي بتتابع منه","لأنه بيتكتب بلغات قديمة","لأنه من غير compiler"],"أنت بتصلح الأرضية اللي واقف عليها."],
+["System programming and application programming","The same comparison, but about writing the software rather than the finished product.",SPT+P("In row 4 the slide says the system programmer \"used to build application\" with the examples Operating System and DBMS. What is meant is building the thing applications stand on."),
+"A bug in a game closes the game. A bug in a kernel stops the whole machine. That is why debugging is harder.",
+"Two similar tables: one about software (the product) and one about programming (the work). Read the question's heading.",
+"The last table compared the programs; this one compares writing them.",
+"Why is debugging harder in system programming? (a reasoned answer)",["The code is always longer","A bug can stop the very system you are watching from","It uses old languages","It has no compiler"],"You are repairing the floor you stand on."],1);
+
+const ALG=PC(`1. Display "How many hours did you work?"
+2. Wait for the number of hours; store it in memory.
+3. Display "How much do you get paid per hour?"
+4. Wait for the hourly pay rate; store it in memory.
+5. Multiply hours by rate; store the result in memory.
+6. Display the amount of money earned.`);
+PT(["الـ Algorithm والـ Machine Language","[[Algorithm]] = خطوات واضحة. الكمبيوتر بينفذ [[machine language]] بس.",P("[[Algorithm: a set of well-defined steps.]] مثال السلايد: حساب [[gross pay]]:")+ALG+P("الخطوات دي واضحة ليك، بس الجهاز مش بيفهمها. هو بيفهم أرقام ثنائية:")+PC("1011010000000101")+P("محدش بيكتب كده، فاتعملت لغات البرمجة، وفي حاجة بتترجم."),
+"وصفة أكل بالعربي مظبوطة، بس الشيف ياباني. الوصفة هي الـ [[algorithm]]، والترجمة شغل الـ [[compiler]].",
+"[[Algorithm]] مش [[program]]. الأول خطوات بأي لغة، والتاني تعليمات الجهاز يقدر ينفذها.",
+"تعريف [[Program]] من الجزء [[2]].",
+"40 ساعة × 50 جنيه، والبرنامج طبع 2000 من غير ما يسأل عن السعر. أنهي خطوات ناقصة؟",["1 و 2","5 و 6","2 و 5","3 و 4"],"سؤال السعر وقراءته هما [[3]] و [[4]]."],
+["Algorithms and machine language","An algorithm is clear steps. The computer executes only machine language.",P("Algorithm: a set of well-defined steps. The slide's example calculates gross pay:")+ALG+P("These steps are clear to you, but the machine does not understand them. It understands binary numbers:")+PC("1011010000000101")+P("Nobody writes that, so programming languages were made, and something translates them."),
+"A correct recipe in Arabic for a Japanese chef. The recipe is the algorithm; translating it is the compiler's job.",
+"An algorithm is not a program. The first is steps in any language; the second is instructions the machine can execute.",
+"\"Program\" was defined in part 2.",
+"40 hours at 50 pounds: the program printed 2000 without asking for the rate. Which steps are missing?",["1 and 2","5 and 6","2 and 5","3 and 4"],"Asking for and reading the rate are steps 3 and 4."],3);
+
+PT(["الـ Low-level والـ High-level","[[Low]] قريب من الجهاز. [[High]] قريب من البني آدم.",TB(["","Low-level","High-level"],[["Close to","Hardware","Human language"],["Written as","Often binary, 0s and 1s","Words and symbols"],["Examples","Machine code, assembly","C++, Java, Python, C#"]])+P("لغات مشهورة في السلايد: [[C, C++, C#, Java, JavaScript, Python, Ruby, Visual Basic, BASIC, FORTRAN, COBOL]].")+P("(إضافي) [[C]] متصنفة [[high-level]]، بس بتديك [[pointers]] ووصول للذاكرة، عشان كده هي لغة المادة دي."),
+"[[Low-level]]: \"حرك الدركسيون 12 درجة\". [[High-level]]: \"لف يمين\".",
+"السلايد بيقول الـ [[low-level]] \"غالباً\" [[binary]]. الـ [[assembly]] كمان [[low-level]] مع إنها كلمات.",
+"محاضرة [[2]] فيها [[assembly]] بالتفصيل.",
+"أنهي سبب بيخلي المبرمج يختار High-level؟",["أقرب لتفكيره وأسهل في القراءة","الـ CPU بينفذها مباشرة","مش محتاجة ترجمة","بتشتغل من غير ذاكرة"],"الـ [[CPU]] مش بينفذها مباشرة: لازم تتترجم."],
+["Low-level and high-level languages","Low is close to the machine. High is close to people.",TB(["","Low-level","High-level"],[["Close to","Hardware","Human language"],["Written as","Often binary, 0s and 1s","Words and symbols"],["Examples","Machine code, assembly","C++, Java, Python, C#"]])+P("Well-known languages on the slide: C, C++, C#, Java, JavaScript, Python, Ruby, Visual Basic, BASIC, FORTRAN, COBOL.")+P("(Extra) C is classed as high-level, but it gives you pointers and access to memory, which is why it is this course's language."),
+"Low-level: \"turn the wheel 12 degrees\". High-level: \"turn right\".",
+"The slide says low-level is \"often\" binary. Assembly is low-level too, although it is made of words.",
+"Lecture 2 covers assembly in detail.",
+"Which reason makes a programmer choose a high-level language?",["Closer to human thinking and easier to read","The CPU executes it directly","It needs no translation","It runs without memory"],"The CPU does not execute it directly: it must be translated."],0);
+
+const PIPE=FG(FL([["Source code|main.cpp","*Preprocessor","Modified source"],["*Compiler","Assembly code","*Assembler"],["Object code|main.o","*Linker","Executable"],["*Loader","Main memory|running"]],"From source code to main memory",138),"PIPECAP");
+const PIT=TB(["Step","Tool","In","Out"],[["a","Text editor","You","Source code"],["b","Preprocessor","Source code","Modified source code"],["c","Compiler","Modified source","Assembly code"],["d","Assembler","Assembly code","Object code"],["e","Linker","Object files","Executable file"],["f","Loader","Executable file","Program in main memory"]]);
+const ZX=PC(`z = x + y;                    C++ code
+        | compiler
+ADD z, x, y                   assembly code
+        | assembler
+00001  0011  0001  0010       machine code`);
+PT(["من الـ Source لـ Executable","[[Preprocessor → Compiler → Assembler → Linker → Loader]].",PIPE.replace("PIPECAP","الملون أدوات، والباقي ملفات")+PIT+UL(["الـ [[object]] والـ [[executable]] الاتنين [[binary]].","الخطوات [[b]] لـ [[f]] غالباً بتحصل بأمر واحد أو ضغطة زرار.","أي غلطة في خطوة بتوقف اللي بعدها."])+H3("مثال السلايد")+ZX+P("في الرقم: [[00001]] هو [[ADD]]، و [[0011]] = [[3]]، و [[0001]] = [[1]]، و [[0010]] = [[2]]: أرقام أماكن [[z]] و [[x]] و [[y]] (تفسيرنا)."),
+"كتاب مترجم: مراجعة المسودة ([[preprocessor]])، ترجمة ([[compiler]])، صف حروف ([[assembler]])، تجليد الفصول مع بعض ([[linker]])، وحطه على المكتب عشان تقراه ([[loader]]).",
+"الـ [[linker]] قبل الـ [[loader]]. الأول بيعمل الملف، والتاني بيشغله.",
+"محاضرة [[2]] بتاخد كل أداة لوحدها، ومحاضرة [[3]] بتفتح الـ [[compiler]] من جوه.",
+"نسيت ; في السطر 5. أنهي ملف مش هيتعمل أول واحد؟",["الـ modified source","الـ assembly","الـ source","ولا واحد، كله هيتعمل"],"الـ [[preprocessor]] مش بيراجع القواعد، فالغلطة بتظهر عند الـ [[compiler]] ومش هيطلع [[assembly]]."],
+["From source to executable","Preprocessor → Compiler → Assembler → Linker → Loader.",PIPE.replace("PIPECAP","Shaded boxes are tools; the others are files")+PIT+UL(["Object and executable files are both binary.","Steps b to f are often performed by a single command or button click.","An error at any step prevents the following steps."])+H3("The slide's example")+ZX+P("In the number: 00001 is ADD, and 0011 = 3, 0001 = 1, 0010 = 2 are the locations of z, x and y (our reading)."),
+"A translated book: tidy the draft (preprocessor), translate (compiler), typeset (assembler), bind the chapters together (linker), put it on the desk to read (loader).",
+"The linker comes before the loader. The first makes the file; the second puts it in memory to run.",
+"Lecture 2 takes each tool on its own, and Lecture 3 opens up the compiler.",
+"You forgot a ; on line 5. Which file is the first not to be produced?",["The modified source","The assembly","The source","None, all are produced"],"The preprocessor does not check grammar, so the error shows at the compiler and no assembly comes out."],1);
+
+PT(["الـ IDE","برنامج واحد فيه كل الأدوات: كتابة، ترجمة، و [[debugging]].",P("تعريف السلايد: [[An IDE combines all the tools needed to write, compile, and debug a program into a single software application.]]")+P("أمثلة السلايد: [[Microsoft Visual C++, Turbo C++ Explorer, CodeWarrior]].")+P("(إضافي) النهارده: [[Visual Studio, CLion, Code::Blocks]]."),
+"سكينة سويسري: مقص ومفك وسكينة في جيب واحد. كل أداة موجودة لوحدها برضه.",
+"الـ [[IDE]] مش [[compiler]]. هو بينادي عليه. ممكن نفس الـ [[compiler]] تشغله من الـ [[terminal]].",
+"زرار [[Run]] بينفذ الخطوات [[b]] لـ [[f]] من الجزء اللي فات.",
+"ضغطت Run في الـ IDE وطلع undefined reference. مين اللي طلع الغلطة؟",["الـ editor","الـ loader","الـ linker","الـ IDE نفسه"],"مش لاقي تعريف دالة في الملفات: شغل الـ [[linker]]. الـ [[IDE]] بيعرض الرسالة بس."],
+["The IDE","One program with all the tools: writing, compiling and debugging.",P("The slide's definition: an IDE combines all the tools needed to write, compile, and debug a program into a single software application.")+P("The slide's examples: Microsoft Visual C++, Turbo C++ Explorer, CodeWarrior.")+P("(Extra) Today: Visual Studio, CLion, Code::Blocks."),
+"A Swiss army knife: scissors, screwdriver and blade in one pocket. Each tool also exists on its own.",
+"An IDE is not a compiler. It calls one. You can run the same compiler from the terminal.",
+"The Run button performs steps b to f of the last part.",
+"You press Run in the IDE and get \"undefined reference\". Who raised the error?",["The editor","The loader","The linker","The IDE itself"],"A function's definition was not found in the files: that is the linker's job. The IDE only shows the message."],2);
+
+const LECTURE=EX({key:"systems-programming/01",title:"Systems Programming - Lecture 1",course:CRS,number:1,meta:META("Lecture 1","Introduction to System Programming","Lect_1.pptx"),parts:{ar:AR,en:EN},
+drills:{sw:DQ([{v:"S",label:"System"},{v:"A",label:"Application"}],[
+["Linux","Linux","S","[[operating system]].","An operating system."],["Microsoft Word","Microsoft Word","A","مهمة للمستخدم.","A user's task."],["GCC","GCC","S","[[compiler]].","A compiler."],["مشغل فيديو","A video player","A","للمستخدم.","For the user."],["الـ Linker","The linker","S","أداة بناء برامج.","A program-building tool."],["تعريف الطابعة","A printer driver","S","بيتحكم في هاردوير.","It controls hardware."],["نظام إدارة طلبة","A student management system","A","[[information system]].","An information system."],["الـ Debugger","A debugger","S","في جدول السلايد.","In the slide's table."]])},
+final:FQ([
+["p1","الهدف الأساسي لـ systems programming:","The primary purpose of systems programming:",["إدارة واستخدام موارد الجهاز|Managing and using system resources","تصميم مواقع|Designing websites","عمل عروض|Making presentations","تصميم واجهات بس|GUI design only"],0,"[[Sheet 1]] سؤال [[21]].","Sheet 1 question 21."],
+["p2","تعريف السلايد لـ Programming:","The slide's definition of programming:",["كتابة كود|Writing code","ترجمة|Translating","عملية حل مشاكل|A process of problem solving","تشغيل برامج|Running programs"],2,"الكود وسيلة.","Code is only the means."],
+["p3","أنهي واحد Hardware؟","Which one is hardware?",["Compiler","CPU","Operating system","Word processor"],1,"الباقي [[software]].","The others are software."],
+["p3","البرنامج وهو شغال موجود فين؟","Where is a program while it runs?",["Main memory","الهارد بس|Only on the disk","الشاشة|The screen","الكيبورد|The keyboard"],0,"الـ [[loader]] بيحطه هناك.","The loader puts it there."],
+["p4","برنامج من غيره الـ applications متشتغلش:","Applications cannot run without:",["متصفح|A browser","لعبة|A game","IDE","System software"],3,"هو المنصة.","It is the platform."],
+["p4","أنهي واحد Application؟","Which one is an application?",["Assembler","Device driver","Media player","Compiler"],2,"للمستخدم.","It serves the user."],
+["p5","في جدول السلايد، DBMS ناتج:","In the slide's table a DBMS is a product of:",["Application programming","System programming","الاتنين|Both","ولا واحد|Neither"],1,"مع الـ [[operating system]].","Listed with the operating system."],
+["p6","Algorithm هو:","An algorithm is:",["جزء هاردوير|A hardware part","لغة|A language","ملف ثنائي|A binary file","خطوات محددة كويس|A set of well-defined steps"],3,"قبل أي كود.","It comes before any code."],
+["p6","الكمبيوتر بينفذ مباشرة:","The computer directly executes:",["Machine language","C++","Assembly","Python"],0,"حتى الـ [[assembly]] لازم تتترجم.","Even assembly must be translated."],
+["p8","بيحول assembly لـ object file:","Converts assembly to an object file:",["Compiler","Linker","Assembler","Preprocessor"],2,"[[Sheet 1]] سؤال [[27]].","Sheet 1 question 27."],
+["p8","بيحط الملف التنفيذي في الـ RAM:","Puts the executable in RAM:",["Linker","Loader","Editor","Assembler"],1,"آخر خطوة.","The last step."],
+["p8","خطوات b لـ f:","Steps b to f:",["لازم تتعمل يدوي|Must be done by hand","بتحصل كلها في الـ editor|Happen in the editor","مالهاش ترتيب|Have no order","غالباً بأمر واحد|Often run with one command"],3,"زي "+IC("gcc main.c")+".","As with gcc main.c."],
+["p9","IDE هي:","An IDE is:",["أدوات الكتابة والترجمة والـ debug في برنامج واحد|Write, compile and debug tools in one program","لغة|A language","قطعة هاردوير|A hardware part","نوع object file|A kind of object file"],0,"مثال: [[Visual C++]].","Example: Visual C++."]]),
+keyPoints:{ar:["التعريف: [[directly manages and utilizes hardware resources efficiently]].","الكمبيوتر = [[hardware]] + [[software]].","خمس فئات: [[CPU, main memory, storage, input, output]].","[[System]] بيخدم الجهاز · [[application]] بيخدم المستخدم.","[[Algorithm]] = خطوات محددة.","[[Preprocessor → Compiler → Assembler → Linker → Loader]].","الـ [[object]] والـ [[executable]] ثنائيين.","غلطة في خطوة توقف اللي بعدها."],
+en:["Definition: directly manages and utilizes hardware resources efficiently.","Computer = hardware + software.","Five categories: CPU, main memory, storage, input, output.","System software serves the machine · application software serves the user.","Algorithm = well-defined steps.","Preprocessor → Compiler → Assembler → Linker → Loader.","Object and executable files are binary.","An error in one step stops the next."]},
+glossary:[["System programming","برمجة بتدير موارد الجهاز","Software that manages hardware resources"],["Hardware awareness","فهم الجهاز نفسه","Understanding the machine itself"],["Algorithm","خطوات محددة","Well-defined steps"],["Source code","اللي كتبته","The text you wrote"],["Modified source","بعد الـ preprocessor","After the preprocessor"],["Object file","كود آلة لملف واحد، ناقص الربط","Machine code for one file, not yet linked"],["Executable","ملف جاهز للتشغيل","A file ready to run"],["Loader","بيحط البرنامج في الذاكرة","Places the program in memory"],["IDE","كل الأدوات في برنامج","All tools in one program"]],tables:[]});
+
+const ASSETS={};
+</script>
+<script>
+/* ============ Study engine (engine/template.html) ============ */
+const HOME="../../index.html";
+const UI={
+ar:{
+  dir:"rtl", lang:"ar", other:"English",
+  themeDark:"الوضع الداكن", themeLight:"الوضع الفاتح", reset:"إعادة من الأول",
+  reviewOff:"فتح كل الأجزاء", reviewOn:"رجوع لوضع المذاكرة", home:"كل المحاضرات",
+  tocTitle:"أجزاء المحاضرة", tocFinal:"الامتحان النهائي", tocSummary:"مراجعة سريعة",
+  introTitle:"ابدأ من هنا",
+  introBody:(n,bi,nf)=>`<p>المحاضرة متقسمة لـ ${n} جزء صغير. كل جزء فيه الفكرة الأساسية، شرح بلغة بسيطة، مثال واقعي، الخطأ اللي الطلبة بيقعوا فيه، وربط باللي قبله.</p>
+  <p>آخر كل جزء في سؤال. الجزء اللي بعده مش هيفتح غير لما تجاوب صح، عشان متعديش على حاجة قبل ما تكون واضحة. تقدمك محفوظ في المتصفح، فلو قفلت الصفحة ورجعت تلاقي نفسك مكمل من مكانك. ولو بتراجع قبل الامتحان، زرار <strong>فتح كل الأجزاء</strong> بيفتح كل حاجة مرة واحدة.</p>
+  ${bi?`<p>زرار <strong>English</strong> فوق بيقلب الصفحة كلها للإنجليزي بنفس التقدم، فتقدر تقرا نفس الجزء باللغتين وتقارن.</p>`:""}
+  ${nf?`<p>في الآخر فيه امتحان من ${nf} سؤال على المحاضرة كلها، ومعاه ملخص سريع للمراجعة قبل الـ quiz.</p>`:`<p>في الآخر فيه ملخص سريع للمراجعة قبل الـ quiz.</p>`}`,
+  partChip:n=>"الجزء "+n, lockMsg:n=>"الجزء ده هيفتح لما تجاوب صح على سؤال الجزء "+n+".",
+  ideaLbl:"الفكرة الأساسية", exLbl:"مثال واقعي", mistakeLbl:"الخطأ اللي الطلبة بيقعوا فيه", linkLbl:"الربط باللي فات",
+  qPrefix:"سؤال للتأكد:", right:"<strong>كده صح.</strong> ", wrong:"<strong>مش دي.</strong> اقرا الفكرة الأساسية فوق تاني وجرب إجابة تانية.",
+  next:"يلا على الجزء اللي بعده", toFinal:"يلا على الامتحان النهائي",
+  drillRight:"صح. ", drillWrong:a=>"لأ، الإجابة "+a+". ",
+  finalChip:"الامتحان النهائي", finalTitle:n=>n+" سؤال على المحاضرة كلها", scoreBtn:"احسب الدرجة", retry:"حل تاني",
+  finalLocked:"الامتحان هيفتح لما تخلّص كل الأجزاء، أو لما تدوس فتح كل الأجزاء.",
+  score:(s,n)=>"درجتك "+s+" من "+n+". ",
+  scoreFull:"المحاضرة مظبوطة معاك.", scoreGood:"كويس. راجع الأسئلة اللي باللون الأحمر وشوف الجزء بتاعها فوق.",
+  scoreLow:"ارجع للأجزاء من الأول وركز في صناديق الفكرة الأساسية.",
+  goPart:(n,t)=>`ارجع للجزء ${n}: ${t}`,
+  summaryChip:"مراجعة سريعة", summaryTitle:"اللي لازم تفتكره قبل الامتحان", keyPoints:"لو هتفتكر حاجات قليلة بس",
+  termCol:"المصطلح", meaningCol:"المعنى في سطر"
+},
+en:{
+  dir:"ltr", lang:"en", other:"العربية",
+  themeDark:"Dark mode", themeLight:"Light mode", reset:"Start over",
+  reviewOff:"Unlock all parts", reviewOn:"Back to study mode", home:"All lectures",
+  tocTitle:"Lecture parts", tocFinal:"Final quiz", tocSummary:"Quick review",
+  introTitle:"Start here",
+  introBody:(n,bi,nf)=>`<p>The lecture is split into ${n} small parts. Each one gives you the core idea, a plain explanation, a real example, the mistake students usually make, and the link back to what came before.</p>
+  <p>Every part ends with a question. The next part stays locked until you answer it correctly, so nothing passes you by before it is clear. Your progress is saved in the browser, so you can close the page and pick up where you stopped. Revising the night before? <strong>Unlock all parts</strong> opens everything at once.</p>
+  ${bi?`<p>The <strong>العربية</strong> button at the top flips the whole page to Egyptian Arabic with the same progress, so you can read the same part in both languages and compare.</p>`:""}
+  ${nf?`<p>At the end there is a ${nf}-question quiz on the whole lecture, plus a short review sheet for the night before.</p>`:`<p>At the end there is a short review sheet for the night before.</p>`}`,
+  partChip:n=>"Part "+n, lockMsg:n=>"This part unlocks once you answer the question in part "+n+" correctly.",
+  ideaLbl:"Core idea", exLbl:"Real example", mistakeLbl:"The mistake students make", linkLbl:"Link to what came before",
+  qPrefix:"Check yourself:", right:"<strong>Correct.</strong> ", wrong:"<strong>Not this one.</strong> Read the core idea above again and try another answer.",
+  next:"On to the next part", toFinal:"On to the final quiz",
+  drillRight:"Correct. ", drillWrong:a=>"No, the answer is "+a+". ",
+  finalChip:"Final quiz", finalTitle:n=>n+" questions on the whole lecture", scoreBtn:"Show my score", retry:"Try again",
+  finalLocked:"The quiz opens once you finish every part, or when you press Unlock all parts.",
+  score:(s,n)=>"You scored "+s+" out of "+n+". ",
+  scoreFull:"You have this lecture down.", scoreGood:"Good. Review the questions marked in red and reread their part above.",
+  scoreLow:"Go back through the parts and focus on the core idea boxes.",
+  goPart:(n,t)=>`Go back to part ${n}: ${t}`,
+  summaryChip:"Quick review", summaryTitle:"What to remember before the exam", keyPoints:"If you only remember a few things",
+  termCol:"Term", meaningCol:"Meaning in one line"
+}};
+
+const LANGS=Object.keys(LECTURE.parts).filter(l=>UI[l]);
+const NPARTS=LECTURE.parts[LANGS[0]].length;
+const KEY=LECTURE.key;
+let lang=LANGS[0], unlocked=0, review=false;
+try{
+  const s=localStorage.getItem(KEY); if(s!==null) unlocked=Math.min(parseInt(s,10)||0,NPARTS);
+  const l=localStorage.getItem(KEY+"_lang"); if(LANGS.includes(l)) lang=l;
+  review=localStorage.getItem(KEY+"_review")==="1";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,String(unlocked));localStorage.setItem(KEY+"_lang",lang);localStorage.setItem(KEY+"_review",review?"1":"0");}catch(e){}}
+const T=()=>UI[lang];
+const D=()=>LECTURE.parts[lang];
+const L=x=>(x&&typeof x==="object"&&!Array.isArray(x))?(x[lang]??x[LANGS[0]]??""):(x??"");
+const num=n=>lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
+const isOpen=i=>review||i<=unlocked;
+const finalOpen=()=>review||unlocked>=NPARTS;
+
+/* ترتيب ثابت للاختيارات عشان الإجابة الصح متبقاش في نفس المكان دايماً
+   stable option shuffle so the right answer is not always in the same slot */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function order(n,seed){
+  const a=[...Array(n).keys()]; if(LECTURE.shuffle===false) return a;
+  let x=hash(KEY+"|"+seed)||1;
+  for(let i=n-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+const partsEl=document.getElementById("parts");
+const tocEl=document.getElementById("tocList");
+
+function partHTML(p,i){
+  const t=T();
+  if(!isOpen(i)){
+    return `<section class="part locked" id="${p.id}">
+      <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+      <h2 class="part-title">${p.title}</h2>
+      <div class="lock">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div>${t.lockMsg(num(i))}</div>
+      </div></section>`;
+  }
+  const solved=i<unlocked, last=i===NPARTS-1;
+  return `<section class="part" id="${p.id}">
+    <div class="part-head"><span class="chip">${t.partChip(num(i+1))}</span></div>
+    <h2 class="part-title">${p.title}</h2>
+    <div class="box idea"><span class="lbl">${t.ideaLbl}</span>${p.idea}</div>
+    ${p.body}
+    ${p.example?`<div class="box ex"><span class="lbl">${t.exLbl}</span>${p.example}</div>`:""}
+    ${p.mistake?`<div class="box mistake"><span class="lbl">${t.mistakeLbl}</span>${p.mistake}</div>`:""}
+    ${p.linkback?`<div class="box linkback"><span class="lbl">${t.linkLbl}</span>${p.linkback}</div>`:""}
+    <div class="quiz">
+      <div class="q-text">${t.qPrefix} ${p.q.text}</div>
+      <div class="opts" data-part="${i}">
+        ${order(p.q.opts.length,p.id).map(j=>`<button class="opt${solved&&j===p.q.correct?" right":""}" type="button" data-j="${j}"${solved?" disabled":""}>${p.q.opts[j]}</button>`).join("")}
+      </div>
+      <div class="feedback${solved?" show good":""}" id="fb-${i}">${solved?t.right+p.q.why:""}</div>
+      <button class="btn primary next-btn${solved?" show":""}" id="nx-${i}" type="button">${last?t.toFinal:t.next}</button>
+    </div></section>`;
+}
+
+function renderToc(){
+  const t=T(), hasFinal=(LECTURE.final?.[lang]||[]).length>0;
+  tocEl.innerHTML=D().map((p,i)=>{
+    const st=i<unlocked?"done":(isOpen(i)?"":"locked");
+    return `<a href="#${p.id}" class="${st}"><span class="num">${num(i+1)}</span><span>${p.title}</span></a>`;
+  }).join("")
+  +(hasFinal?`<a href="#final" class="${finalOpen()?"":"locked"}"><span class="num">★</span><span>${t.tocFinal}</span></a>`:"")
+  +`<a href="#summary"><span class="num">≡</span><span>${t.tocSummary}</span></a>`;
+  document.getElementById("prog").style.width=(unlocked/NPARTS*100)+"%";
+}
+
+function renderDrills(){
+  const t=T();
+  document.querySelectorAll(".drill[data-drill]").forEach(d=>{
+    const dr=LECTURE.drills?.[d.dataset.drill]; if(!dr) return;
+    const items=dr[lang]||[], label=v=>L(dr.choices.find(c=>c.v===v)?.label);
+    d.innerHTML=items.map((it,i)=>`
+      <div class="drill-row"><p>${it.t}</p>
+        <div class="drill-btns" data-i="${i}">${dr.choices.map(c=>`<button type="button" data-v="${c.v}">${L(c.label)}</button>`).join("")}</div>
+        <div class="drill-note"></div></div>`).join("");
+    d.querySelectorAll(".drill-btns").forEach(g=>{
+      const it=items[+g.dataset.i];
+      g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+        const ok=b.dataset.v===it.a;
+        g.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.v===it.a)x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        const n=g.nextElementSibling; n.className="drill-note show";
+        n.innerHTML=(ok?t.drillRight:t.drillWrong(label(it.a)))+(it.why||"");
+      }));
+    });
+  });
+}
+
+function bindParts(){
+  const t=T(), data=D();
+  partsEl.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.part;
+    box.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const j=+btn.dataset.j, p=data[i], fb=document.getElementById("fb-"+i);
+        if(j===p.q.correct){
+          btn.classList.add("right");
+          box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+          fb.className="feedback show good"; fb.innerHTML=t.right+p.q.why;
+          if(unlocked===i){unlocked=i+1; save(); renderAll(true);}
+          else{const nb=document.getElementById("nx-"+i); if(nb) nb.classList.add("show");}
+        }else{
+          btn.classList.add("wrong"); btn.disabled=true;
+          fb.className="feedback show bad"; fb.innerHTML=t.wrong;
+        }
+      });
+    });
+  });
+  partsEl.querySelectorAll(".next-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const i=+b.id.split("-")[1];
+      const target=(i+1<data.length)?data[i+1].id:"final";
+      document.getElementById(target).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+
+function renderIntro(){
+  const t=T(), m=L(LECTURE.meta);
+  document.getElementById("intro").innerHTML=`<h1>${t.introTitle}</h1>${m.intro||""}${t.introBody(num(NPARTS),LANGS.length>1,(LECTURE.final?.[lang]||[]).length&&num(LECTURE.final[lang].length))}`;
+}
+
+function renderFinal(){
+  const t=T(), qs=LECTURE.final?.[lang]||[], el=document.getElementById("final");
+  if(!qs.length){el.style.display="none";return;}
+  el.style.display="";
+  const head=`<div class="part-head"><span class="chip">${t.finalChip}</span></div><h2 class="part-title">${t.finalTitle(num(qs.length))}</h2>`;
+  if(!finalOpen()){el.innerHTML=head+`<div class="lock"><div>${t.finalLocked}</div></div>`;return;}
+  el.innerHTML=head+`
+    <div id="finalQs">${qs.map((q,i)=>`
+      <div class="q-block"><div class="q-text">${num(i+1)}. ${q.text}</div>
+      <div class="opts" data-fq="${i}">${order(q.opts.length,"final"+i).map(j=>`<button class="opt" type="button" data-j="${j}">${q.opts[j]}</button>`).join("")}</div>
+      <div class="feedback" id="ffb-${i}"></div></div>`).join("")}</div>
+    <div class="final-btns"><button class="btn primary" id="scoreBtn" type="button">${t.scoreBtn}</button>
+    <button class="btn" id="retryBtn" type="button" style="display:none">${t.retry}</button></div>
+    <div class="score" id="scoreBox"></div>`;
+  const answers={}, fq=document.getElementById("finalQs");
+  let scored=false;
+  fq.querySelectorAll(".opts").forEach(box=>{
+    const i=+box.dataset.fq;
+    box.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(scored) return;
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));
+      btn.classList.add("picked"); answers[i]=+btn.dataset.j;
+    }));
+  });
+  document.getElementById("scoreBtn").addEventListener("click",()=>{
+    if(scored) return; scored=true;
+    let s=0;
+    qs.forEach((q,i)=>{
+      const box=fq.querySelector('.opts[data-fq="'+i+'"]'), ok=answers[i]===q.correct;
+      box.querySelectorAll(".opt").forEach(b=>{
+        const j=+b.dataset.j; b.classList.remove("picked"); b.disabled=true;
+        if(j===q.correct) b.classList.add("right"); else if(answers[i]===j) b.classList.add("wrong");
+      });
+      if(ok) s++;
+      const pi=q.part?D().findIndex(p=>p.id===q.part):-1;
+      const link=pi>=0?` <a href="#${D()[pi].id}">${t.goPart(num(pi+1),D()[pi].title)}</a>`:"";
+      if(q.why||(!ok&&link)){
+        const fb=document.getElementById("ffb-"+i);
+        fb.className="feedback show "+(ok?"good":"bad");
+        fb.innerHTML=(q.why||"")+(ok?"":link);
+      }
+    });
+    const box=document.getElementById("scoreBox");
+    box.classList.add("show");
+    const msg=s===qs.length?t.scoreFull:(s>=qs.length-3?t.scoreGood:t.scoreLow);
+    box.textContent=t.score(num(s),num(qs.length))+msg;
+    document.getElementById("scoreBtn").style.display="none";
+    document.getElementById("retryBtn").style.display="";
+  });
+  document.getElementById("retryBtn").addEventListener("click",()=>{renderFinal();typeset();document.getElementById("final").scrollIntoView({behavior:"smooth"});});
+}
+
+function renderSummary(){
+  const t=T(), col=LANGS.indexOf(lang)+1, kp=LECTURE.keyPoints?.[lang]||[];
+  const g=LECTURE.glossary||[];
+  document.getElementById("summary").innerHTML=`
+    <div class="part-head"><span class="chip">${t.summaryChip}</span></div>
+    <h2 class="part-title">${t.summaryTitle}</h2>
+    ${kp.length?`<h3>${t.keyPoints}</h3><ol class="keypoints">${kp.map(k=>`<li>${k}</li>`).join("")}</ol>`:""}
+    ${g.length?`<table><tr><th>${t.termCol}</th><th>${t.meaningCol}</th></tr>
+    ${g.map(r=>`<tr><td class="en">${r[0]}</td><td>${r[col]??r[1]}</td></tr>`).join("")}</table>`:""}
+    ${(LECTURE.tables||[]).map(tb=>`<h3>${L(tb.title)}</h3>
+      <table><tr>${L(tb.head).map(h=>`<th>${h}</th>`).join("")}</tr>
+      ${tb.rows.map(r=>`<tr>${r.map((c,k)=>`<td${(tb.en||[]).includes(k)?' class="en"':""}>${L(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}`;
+}
+
+function wrapTables(){
+  document.querySelectorAll("main table").forEach(tb=>{
+    if(tb.parentElement.classList.contains("table-wrap")) return;
+    const w=document.createElement("div"); w.className="table-wrap"; if(tb.dir) w.dir=tb.dir;   // an English table scrolls from its first column
+    tb.parentNode.insertBefore(w,tb); w.appendChild(tb);
+  });
+}
+function loadAssets(){
+  if(typeof ASSETS==="undefined") return;
+  document.querySelectorAll("img[data-asset]").forEach(i=>{if(ASSETS[i.dataset.asset]) i.src=ASSETS[i.dataset.asset];});
+}
+function typeset(){
+  if(LECTURE.math&&window.renderMathInElement){
+    renderMathInElement(document.querySelector("main"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+  }
+}
+
+/* Arabic pages: code and English runs typed straight into Arabic text (questions, options,
+   feedback) get their brackets and quotes shuffled by the RTL algorithm. Isolate each Latin run.
+   Number tuples and sums count as Latin too: "(4، 6)" would read as (6, 4) and "8 − 3 = 5" backwards.
+   A run stops at ← so the steps of "z ← ŷ ← L" keep following the arrow. */
+const BIDI_RUN=/[^\u0600-\u06FF\s←](?:[^\u0600-\u06FF←]*[^\u0600-\u06FF\s←])?/g;
+const BIDI_TUPLE=/[(\[{](?:[^\u0600-\u06FF()\[\]{}\s]{1,9}[،,]\s*)+[^\u0600-\u06FF()\[\]{}\s]{1,9}[)\]}]/;
+const BIDI_SUM=/[\d)%]\s*[+−×÷=≈<>≤≥·*]\s*[−√(\[|\d]/;
+/* 1–6, > 20, −5: without a letter they flip in RTL text */
+const BIDI_RANGE=/\d\s*[–-]\s*\d|[<>≤≥]\s*[−-]?\d|(?:^|[\s(])[−-]\d/;
+const isLatin=t=>/[A-Za-z]/.test(t)||BIDI_SUM.test(t)||BIDI_TUPLE.test(t)||BIDI_RANGE.test(t);
+// only tuples of short values: word lists such as "(cleaning، split)" keep their Arabic order
+const fixTuples=t=>t.includes("،")?t.replace(new RegExp(BIDI_TUPLE.source,"g"),m=>/[A-Za-z]{3}/.test(m)?m:m.replace(/،/g,",")):t;
+function fixBidi(root){
+  if(document.documentElement.dir!=="rtl"||!root) return;
+  // an all-English block (no Arabic) reads left to right, or its words and final period get scrambled;
+  // headings and short phrases only when they end in punctuation; list items follow their whole list, so a list keeps one alignment
+  const blk="p,li,figcaption,h3,h4,td,th,.why,.opt,.q-text,.idea", loose="h3,h4";
+  [...(root.matches&&root.matches(blk)?[root]:[]),...root.querySelectorAll(blk)].forEach(e=>{
+    const s=e.textContent.trim(), list=e.tagName==="LI"&&e.parentElement, ls=list?list.textContent.trim():"";
+    const eng=t=>!/[؀-ۿ]/.test(t)&&/[A-Za-z]/.test(t);
+    const en=s.includes("←")?false:list&&eng(ls)?ls.length>40||/[.?!:]/.test(ls):eng(s)&&(/[.?!:]$/.test(s)||!list&&!e.matches(loose)&&s.length>40);
+    const neg=!/[؀-ۿ]/.test(s)&&/^[−+-]\s?\d/.test(s);   // "−1" alone would show as "1−"
+    if((en||neg)&&!e.hasAttribute("dir")){e.dir="ltr";e.dataset.bd="1";}
+    else if(!en&&!neg&&e.dataset.bd){e.removeAttribute("dir");delete e.dataset.bd;}
+  });
+  const skip="pre,code,.en,bdi,script,style,svg,.katex,[data-bd]";
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    isLatin(n.data)&&!n.parentElement.closest(skip)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const count=(s,c)=>s.split(c).length-1;
+  nodes.forEach(n=>{
+    const frag=document.createDocumentFragment(); let last=0;
+    const data=fixTuples(n.data);
+    data.replace(BIDI_RUN,(m,off)=>{
+      if(!isLatin(m)) return m;
+      let a=0,b=m.length;   // sentence punctuation and unmatched brackets at the edges stay with the Arabic text
+      for(let k=0;k<3;k++){
+        while(a<b&&" .,:;!?".includes(m[a])) a++;
+        while(b>a&&" .,:;!?".includes(m[b-1])) b--;
+        const r=m.slice(a,b), o=r[0], c=r[r.length-1];
+        if(")]}".includes(o)||"([{".includes(o)&&count(r,o)>count(r,")]}"["([{".indexOf(o)])) a++;
+        if("([{".includes(c)||")]}".includes(c)&&count(r,c)>count(r,"([{"[")]}".indexOf(c)])) b--;
+      }
+      if(!isLatin(m.slice(a,b))) return m;
+      frag.append(data.slice(last,off+a));
+      const el=document.createElement("bdi"); el.dir="ltr"; el.textContent=m.slice(a,b);
+      if(b-a<=24&&!n.parentElement.closest("table")&&/[=+−×÷≥≤≈,]/.test(el.textContent)) el.style.whiteSpace="nowrap";   // keep a short formula on one line
+      frag.append(el);
+      last=off+b; return m;
+    });
+    if(!last) return;
+    frag.append(data.slice(last)); n.replaceWith(frag);
+  });
+  // "x → y" between Arabic words or isolated terms runs right to left, so the arrow has to point left
+  const aw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.data.includes("→")&&!n.parentElement.closest("pre,code,.en,bdi,script,style,svg,.katex,[dir=ltr]")?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const arrows=[]; while(aw.nextNode()) arrows.push(aw.currentNode);
+  arrows.forEach(n=>{n.data=n.data.replace(/→/g,"←");});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>fixBidi(n.nodeType===1?n:n.parentElement))))
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+
+function renderAll(keepScroll){
+  const y=window.scrollY, t=T(), m=L(LECTURE.meta);
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById("brand").innerHTML=`${HOME?`<small><a href="${HOME}">${lang==="ar"?"→":"←"} ${t.home}</a></small>`:""}${m.title}<small>${m.sub||""}</small>`;
+  const lb=document.getElementById("langBtn");
+  lb.style.display=LANGS.length>1?"":"none";
+  lb.textContent=t.other;
+  const rb=document.getElementById("reviewBtn");
+  rb.textContent=review?t.reviewOn:t.reviewOff; rb.classList.toggle("on",review);
+  document.getElementById("resetBtn").textContent=t.reset;
+  document.getElementById("tocTitle").textContent=t.tocTitle;
+  document.getElementById("foot").innerHTML=m.foot||"";
+  renderIntro();
+  partsEl.innerHTML=D().map((p,i)=>partHTML(p,i)).join("");
+  bindParts(); renderDrills(); renderToc(); renderFinal(); renderSummary(); setThemeLabel();
+  wrapTables(); loadAssets(); typeset(); observe();
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* الثيم / theme */
+function isDark(){
+  const a=document.documentElement.getAttribute("data-theme");
+  return a==="dark"||(!a&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function setThemeLabel(){
+  const b=document.getElementById("themeBtn"), lbl=isDark()?T().themeLight:T().themeDark;
+  b.textContent=isDark()?"☀":"☾"; b.title=lbl; b.setAttribute("aria-label",lbl);
+}
+try{const th=localStorage.getItem("study_theme"); if(th) document.documentElement.setAttribute("data-theme",th);}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const next=isDark()?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("study_theme",next);}catch(e){}
+  setThemeLabel();
+});
+
+/* زرار اللغة / language button */
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const anchor=[...document.querySelectorAll("section.part")].find(s=>s.getBoundingClientRect().top>-60);
+  lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];
+  save(); renderAll(false);
+  if(anchor){const el=document.getElementById(anchor.id); if(el) el.scrollIntoView({block:"start"});}
+  else window.scrollTo(0,0);
+});
+document.getElementById("reviewBtn").addEventListener("click",()=>{review=!review; save(); renderAll(true);});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  unlocked=0; review=false; save(); renderAll(false);
+  document.getElementById("intro").scrollIntoView({behavior:"smooth"});
+});
+
+/* تتبع الجزء الحالي / active section in the sidebar */
+let obs=null;
+function observe(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        tocEl.querySelectorAll("a").forEach(a=>a.classList.remove("active"));
+        const a=tocEl.querySelector('a[href="#'+e.target.id+'"]');
+        if(a) a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-80px 0px -70% 0px"});
+  setTimeout(()=>{document.querySelectorAll("section.part").forEach(s=>obs.observe(s));},60);
+}
+/* على الموبايل الفهرس بيبقى مقفول / collapse the contents list on phones */
+const phone=()=>window.matchMedia("(max-width:860px)").matches;
+if(phone()) document.getElementById("tocDetails").open=false;
+document.getElementById("tocTitle").addEventListener("click",e=>{if(!phone()) e.preventDefault();});
+tocEl.addEventListener("click",e=>{if(e.target.closest("a")&&phone()) document.getElementById("tocDetails").open=false;});
+
+renderAll(false);
+window.addEventListener("load",typeset);
+</script>
+</body>
+</html>
